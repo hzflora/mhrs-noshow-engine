@@ -1,0 +1,10 @@
+{
+  "model_name": "LogisticRegression",
+  "min_calibration_rows": 500,
+  "min_calibration_class": 50,
+  "min_selection_class": 50,
+  "min_brier_gain": 0.002,
+  "min_relative_brier_gain": 0.05,
+  "bootstrap_repeats": 2000,
+  "seed": 42
+}

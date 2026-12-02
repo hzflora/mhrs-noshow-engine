@@ -1,0 +1,33 @@
+{
+  "tarih": "2026-11-28",
+  "python": "3.12.14",
+  "yerel_pytest": {
+    "gecen": 19,
+    "basarisiz": 0,
+    "komut": ".venv/Scripts/python.exe -m pytest -q -W error"
+  },
+  "referans_unittest": {
+    "gecen": 106,
+    "basarisiz": 0,
+    "bootstrap_calistirma": 2
+  },
+  "lint": "Ruff: All checks passed",
+  "bicim": "Ruff: 16 files already formatted",
+  "syntax": "compileall: exit 0",
+  "bagimlilik": "pip check: No broken requirements found",
+  "deterministik_uretim": {
+    "csv_adedi": 13,
+    "iki_manifest_ayni": true
+  },
+  "kaynak_depo_temiz": true,
+  "pdf_kopyasi_ayni_sha256": true,
+  "model_veritabani_sha256_uyumlu": true,
+  "varsayilan_ornek_tahmin": "Uygun 24 saatlik BEKLIYOR yok; beklenen acik hata",
+  "dondurulmus_simulasyon": {
+    "randevu_id": 5512,
+    "probability": 0.14597048117125863,
+    "risk_level": "dusuk",
+    "model_version": "0.1.0-b256ccce5fd0"
+  },
+  "kapsam": "Yalniz ilk asama; FastAPI, arayuz, overbooking ve push yok"
+}

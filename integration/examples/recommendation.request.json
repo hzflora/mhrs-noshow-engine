@@ -1,0 +1,9 @@
+{
+  "patient_id": 556,
+  "doctor_id": 15,
+  "branch_id": 9,
+  "date": "2026-11-09",
+  "decision_time": "2026-11-06T09:00:00+03:00",
+  "risk_aware": true,
+  "limit": 3
+}

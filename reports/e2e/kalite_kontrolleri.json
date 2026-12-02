@@ -1,0 +1,40 @@
+[
+  {
+    "command": ".venv/Scripts/python.exe -m ruff check src scripts tests",
+    "exit_code": 0,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m ruff format --check src scripts tests",
+    "exit_code": 0,
+    "stdout": "48 files already formatted\n",
+    "stderr": ""
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m compileall -q src scripts tests",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pip check",
+    "exit_code": 0,
+    "stdout": "No broken requirements found.\n",
+    "stderr": ""
+  },
+  {
+    "command": ".venv/Scripts/python.exe -m pytest -q -W error",
+    "exit_code": 0,
+    "stdout": "157 passed in 20.77s",
+    "log_sha256": "362639ca9d910c04e0df8fb7541ea19b3b09294c6133a61b1c4ecad219975b84",
+    "log_path": "tmp/e2e/pytest.log"
+  },
+  {
+    "command": "../../.venv/Scripts/python.exe -B -m unittest discover tests -v",
+    "exit_code": 0,
+    "stdout": "Ran 106 tests in 63.412s\r\n\r\nOK",
+    "log_sha256": "37d60a4d6028277aecca88307bd538fa507796819f331044c3056be9d90fcf9c",
+    "log_path": "tmp/e2e/referans-test.log"
+  }
+]

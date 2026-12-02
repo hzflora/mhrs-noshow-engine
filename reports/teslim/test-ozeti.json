@@ -1,0 +1,30 @@
+{
+  "passed": 201,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "modules": {
+    "tests.test_api": 46,
+    "tests.test_assessment": 13,
+    "tests.test_contracts": 19,
+    "tests.test_data": 6,
+    "tests.test_demo_e2e": 20,
+    "tests.test_release_audit": 3,
+    "tests.test_release_http": 22,
+    "tests.test_scheduling": 29,
+    "tests.test_scheduling_simulation": 30,
+    "tests.test_training_prediction": 13
+  },
+  "mock_consumer_tests": 19,
+  "real_http_tests": 22,
+  "release_audit_tests": 3,
+  "pytest_log_sha256": "53b96df271bdec6ad6cefe93bfd46aacd3ef51a54de1ceae64773ba90638f616",
+  "reference_log_sha256": "7021dc7b345a9e04c6dc5aa012490fa81cf71cbd3b10325786e108902227a76d",
+  "pytest_tail": "201 passed in 24.05s",
+  "reference_tail": [
+    "----------------------------------------------------------------------",
+    "Ran 106 tests in 18.976s",
+    "",
+    "OK"
+  ]
+}

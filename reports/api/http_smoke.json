@@ -1,0 +1,4408 @@
+{
+  "transport": "real_http_loopback",
+  "base_url": "http://127.0.0.1:54021",
+  "uvicorn_stopped": true,
+  "scenario_repeat_identical": true,
+  "observations": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "request": null,
+      "status": 200,
+      "response": {
+        "status": "ok",
+        "service": "mhrs-noshow",
+        "system_time": "2026-11-28T11:16:23.593931+03:00",
+        "data_snapshot_time": "2026-11-06T09:00:00+03:00",
+        "timezone": "Europe/Istanbul",
+        "model_loaded": true,
+        "database_ready": true,
+        "simulation_only": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/model/info",
+      "request": null,
+      "status": 200,
+      "response": {
+        "model_version": "0.1.0-b256ccce5fd0",
+        "model_name": "LogisticRegression",
+        "supported_features": [
+          "yas",
+          "kronik_var",
+          "bekleme_gun",
+          "saat",
+          "tatil_yakin",
+          "mesafe_km",
+          "onceki_randevu_sayisi",
+          "onceki_gelmeme_sayisi",
+          "onceki_iptal_sayisi",
+          "cinsiyet",
+          "brans_id",
+          "hastane_id",
+          "haftanin_gunu",
+          "kaynak"
+        ],
+        "prediction_horizon_hours": 24,
+        "risk_labels": {
+          "low_threshold": 0.3,
+          "high_threshold": 0.65,
+          "low_label": "dusuk",
+          "medium_label": "orta",
+          "high_label": "yuksek",
+          "clinically_validated": false
+        },
+        "evaluation_date": "2026-11-28",
+        "contract_status": "onerilen",
+        "limitations": [
+          "Yalnız sentetik eğitim ve demonstrasyon; gerçek MHRS bağlantısı yok.",
+          "24 saatlik tahmin ve sabit veri anı; eksik risk sayısal tahminle doldurulmaz.",
+          "Risk etiketleri klinik eşik değildir; otomatik overbooking onayı yok.",
+          "Sonuç olay zamanı ve profil sürümleri eksik; kalibrasyon sınırlamaları sürer."
+        ],
+        "provenance": {
+          "source": "model",
+          "data_source": "sqlite_sentetik",
+          "data_time": "2026-11-06T09:00:00+03:00",
+          "decision_time": "2026-11-06T09:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "model_version": "0.1.0-b256ccce5fd0",
+          "simulation_only": true
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/appointments/5512/risk",
+      "request": null,
+      "status": 200,
+      "response": {
+        "appointment_id": 5512,
+        "prediction_time": "2026-11-08T08:20:00+03:00",
+        "status": "risk_unknown",
+        "probability": null,
+        "risk_level": null,
+        "model_version": "0.1.0-b256ccce5fd0",
+        "reason_code": "PREDICTION_WINDOW_NOT_REACHED",
+        "reason": "24 saat önceki tahmin anına henüz ulaşılmadı.",
+        "provenance": {
+          "source": "bilinmiyor",
+          "data_source": "sqlite_sentetik",
+          "data_time": "2026-11-06T09:00:00+03:00",
+          "decision_time": "2026-11-06T09:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "model_version": "0.1.0-b256ccce5fd0",
+          "simulation_only": true
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/doctors/15/schedule?date=2026-11-09",
+      "request": null,
+      "status": 200,
+      "response": {
+        "doctor_id": 15,
+        "date": "2026-11-09",
+        "working": true,
+        "active": true,
+        "hours": {
+          "start": "2026-11-09T08:00:00+03:00",
+          "end": "2026-11-09T16:00:00+03:00"
+        },
+        "breaks": [
+          {
+            "start": "2026-11-09T12:00:00+03:00",
+            "end": "2026-11-09T13:00:00+03:00"
+          }
+        ],
+        "slot_minutes": 10,
+        "capacity": {
+          "computed_slots": 42,
+          "declared_slots": 42,
+          "declared_capacity_matches": true,
+          "active_bookings": 30,
+          "cancelled_bookings": 1,
+          "occupied_slots": 30,
+          "free_slots": 12,
+          "scheduled_occupancy": 0.7142857142857143,
+          "conflict_count": 0,
+          "outside_or_off_grid_count": 0
+        },
+        "slots": [
+          {
+            "start": "2026-11-09T08:00:00+03:00",
+            "end": "2026-11-09T08:10:00+03:00",
+            "status": "free",
+            "booking_count": 0,
+            "available_for_booking": true
+          },
+          {
+            "start": "2026-11-09T08:10:00+03:00",
+            "end": "2026-11-09T08:20:00+03:00",
+            "status": "free",
+            "booking_count": 0,
+            "available_for_booking": true
+          },
+          {
+            "start": "2026-11-09T08:20:00+03:00",
+            "end": "2026-11-09T08:30:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T08:30:00+03:00",
+            "end": "2026-11-09T08:40:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T08:40:00+03:00",
+            "end": "2026-11-09T08:50:00+03:00",
+            "status": "free",
+            "booking_count": 0,
+            "available_for_booking": true
+          },
+          {
+            "start": "2026-11-09T08:50:00+03:00",
+            "end": "2026-11-09T09:00:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T09:00:00+03:00",
+            "end": "2026-11-09T09:10:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T09:10:00+03:00",
+            "end": "2026-11-09T09:20:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T09:20:00+03:00",
+            "end": "2026-11-09T09:30:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T09:30:00+03:00",
+            "end": "2026-11-09T09:40:00+03:00",
+            "status": "free",
+            "booking_count": 0,
+            "available_for_booking": true
+          },
+          {
+            "start": "2026-11-09T09:40:00+03:00",
+            "end": "2026-11-09T09:50:00+03:00",
+            "status": "free",
+            "booking_count": 0,
+            "available_for_booking": true
+          },
+          {
+            "start": "2026-11-09T09:50:00+03:00",
+            "end": "2026-11-09T10:00:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T10:00:00+03:00",
+            "end": "2026-11-09T10:10:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T10:10:00+03:00",
+            "end": "2026-11-09T10:20:00+03:00",
+            "status": "free",
+            "booking_count": 0,
+            "available_for_booking": true
+          },
+          {
+            "start": "2026-11-09T10:20:00+03:00",
+            "end": "2026-11-09T10:30:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T10:30:00+03:00",
+            "end": "2026-11-09T10:40:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T10:40:00+03:00",
+            "end": "2026-11-09T10:50:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T10:50:00+03:00",
+            "end": "2026-11-09T11:00:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T11:00:00+03:00",
+            "end": "2026-11-09T11:10:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T11:10:00+03:00",
+            "end": "2026-11-09T11:20:00+03:00",
+            "status": "free",
+            "booking_count": 0,
+            "available_for_booking": true
+          },
+          {
+            "start": "2026-11-09T11:20:00+03:00",
+            "end": "2026-11-09T11:30:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T11:30:00+03:00",
+            "end": "2026-11-09T11:40:00+03:00",
+            "status": "free",
+            "booking_count": 0,
+            "available_for_booking": true
+          },
+          {
+            "start": "2026-11-09T11:40:00+03:00",
+            "end": "2026-11-09T11:50:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T11:50:00+03:00",
+            "end": "2026-11-09T12:00:00+03:00",
+            "status": "free",
+            "booking_count": 0,
+            "available_for_booking": true
+          },
+          {
+            "start": "2026-11-09T13:00:00+03:00",
+            "end": "2026-11-09T13:10:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T13:10:00+03:00",
+            "end": "2026-11-09T13:20:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T13:20:00+03:00",
+            "end": "2026-11-09T13:30:00+03:00",
+            "status": "free",
+            "booking_count": 0,
+            "available_for_booking": true
+          },
+          {
+            "start": "2026-11-09T13:30:00+03:00",
+            "end": "2026-11-09T13:40:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T13:40:00+03:00",
+            "end": "2026-11-09T13:50:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T13:50:00+03:00",
+            "end": "2026-11-09T14:00:00+03:00",
+            "status": "free",
+            "booking_count": 0,
+            "available_for_booking": true
+          },
+          {
+            "start": "2026-11-09T14:00:00+03:00",
+            "end": "2026-11-09T14:10:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T14:10:00+03:00",
+            "end": "2026-11-09T14:20:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T14:20:00+03:00",
+            "end": "2026-11-09T14:30:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T14:30:00+03:00",
+            "end": "2026-11-09T14:40:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T14:40:00+03:00",
+            "end": "2026-11-09T14:50:00+03:00",
+            "status": "free",
+            "booking_count": 0,
+            "available_for_booking": true
+          },
+          {
+            "start": "2026-11-09T14:50:00+03:00",
+            "end": "2026-11-09T15:00:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T15:00:00+03:00",
+            "end": "2026-11-09T15:10:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T15:10:00+03:00",
+            "end": "2026-11-09T15:20:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T15:20:00+03:00",
+            "end": "2026-11-09T15:30:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T15:30:00+03:00",
+            "end": "2026-11-09T15:40:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T15:40:00+03:00",
+            "end": "2026-11-09T15:50:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          },
+          {
+            "start": "2026-11-09T15:50:00+03:00",
+            "end": "2026-11-09T16:00:00+03:00",
+            "status": "occupied",
+            "booking_count": 1,
+            "available_for_booking": false
+          }
+        ],
+        "reason": "Plan doluluğu; gerçek hekim hizmet kullanımı değildir. Süre doktor-gün slot_dk alanından çıkarıldı.",
+        "provenance": {
+          "source": "bilinmiyor",
+          "data_source": "sqlite_sentetik",
+          "data_time": "2026-11-06T09:00:00+03:00",
+          "decision_time": "2026-11-06T09:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "model_version": "0.1.0-b256ccce5fd0",
+          "simulation_only": true
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/scheduling/recommendations",
+      "request": {
+        "patient_id": 556,
+        "doctor_id": 15,
+        "branch_id": 9,
+        "date": "2026-11-09",
+        "decision_time": "2026-11-06T09:00:00+03:00",
+        "limit": 3
+      },
+      "status": 200,
+      "response": {
+        "mode": "alternatives",
+        "proposals": [
+          {
+            "request_id": "patient-alternatives",
+            "doctor_id": 15,
+            "window": {
+              "start": "2026-11-09T08:00:00+03:00",
+              "end": "2026-11-09T08:10:00+03:00"
+            },
+            "kind": "NORMAL",
+            "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+            "provenance": {
+              "source": "bilinmiyor",
+              "data_source": "sqlite_sentetik",
+              "data_time": "2026-11-06T09:00:00+03:00",
+              "decision_time": "2026-11-06T09:00:00+03:00",
+              "timezone": "Europe/Istanbul",
+              "model_version": "0.1.0-b256ccce5fd0",
+              "simulation_only": true
+            },
+            "pressure": null,
+            "pair_analysis": null,
+            "requires_human_approval": true,
+            "automatically_approved": false,
+            "simulation_only": true
+          },
+          {
+            "request_id": "patient-alternatives",
+            "doctor_id": 15,
+            "window": {
+              "start": "2026-11-09T08:10:00+03:00",
+              "end": "2026-11-09T08:20:00+03:00"
+            },
+            "kind": "NORMAL",
+            "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+            "provenance": {
+              "source": "bilinmiyor",
+              "data_source": "sqlite_sentetik",
+              "data_time": "2026-11-06T09:00:00+03:00",
+              "decision_time": "2026-11-06T09:00:00+03:00",
+              "timezone": "Europe/Istanbul",
+              "model_version": "0.1.0-b256ccce5fd0",
+              "simulation_only": true
+            },
+            "pressure": null,
+            "pair_analysis": null,
+            "requires_human_approval": true,
+            "automatically_approved": false,
+            "simulation_only": true
+          },
+          {
+            "request_id": "patient-alternatives",
+            "doctor_id": 15,
+            "window": {
+              "start": "2026-11-09T08:40:00+03:00",
+              "end": "2026-11-09T08:50:00+03:00"
+            },
+            "kind": "NORMAL",
+            "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+            "provenance": {
+              "source": "bilinmiyor",
+              "data_source": "sqlite_sentetik",
+              "data_time": "2026-11-06T09:00:00+03:00",
+              "decision_time": "2026-11-06T09:00:00+03:00",
+              "timezone": "Europe/Istanbul",
+              "model_version": "0.1.0-b256ccce5fd0",
+              "simulation_only": true
+            },
+            "pressure": null,
+            "pair_analysis": null,
+            "requires_human_approval": true,
+            "automatically_approved": false,
+            "simulation_only": true
+          }
+        ],
+        "unassigned_request_ids": [],
+        "reason": "Normal, çakışmasız öneriler; mevcut kayıtlar değiştirilmedi.",
+        "provenance": {
+          "source": "bilinmiyor",
+          "data_source": "sqlite_sentetik",
+          "data_time": "2026-11-06T09:00:00+03:00",
+          "decision_time": "2026-11-06T09:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "model_version": "0.1.0-b256ccce5fd0",
+          "simulation_only": true
+        },
+        "automatically_approved": false,
+        "requires_human_approval": true,
+        "simulation_only": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/simulations/compare",
+      "request": {
+        "scenario_id": "independent-day-v1",
+        "seed": 42,
+        "repeats": 10
+      },
+      "status": 200,
+      "response": {
+        "schema_version": "mhrs-api/v1",
+        "scenario_id": "independent-day-v1",
+        "seed": 42,
+        "repeats": 10,
+        "capacity": 1,
+        "risk_offset": 0.0,
+        "common_shock": 0.0,
+        "service_scale": 1.0,
+        "planning": [
+          {
+            "strategy": "A",
+            "proposals": [
+              {
+                "request_id": "Q01",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T08:30:00+03:00",
+                  "end": "2030-01-07T08:45:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.4,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q02",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T09:15:00+03:00",
+                  "end": "2030-01-07T09:30:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.9,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q03",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T10:30:00+03:00",
+                  "end": "2030-01-07T10:45:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.05,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q04",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T13:45:00+03:00",
+                  "end": "2030-01-07T14:00:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.9,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q05",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T15:15:00+03:00",
+                  "end": "2030-01-07T15:30:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.0999999999999996,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              }
+            ],
+            "unassigned_count": 3
+          },
+          {
+            "strategy": "B",
+            "proposals": [
+              {
+                "request_id": "Q01",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T10:30:00+03:00",
+                  "end": "2030-01-07T10:45:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.05,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q02",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T15:15:00+03:00",
+                  "end": "2030-01-07T15:30:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.0999999999999996,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q03",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T08:30:00+03:00",
+                  "end": "2030-01-07T08:45:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.4,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q04",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T09:15:00+03:00",
+                  "end": "2030-01-07T09:30:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.9,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q05",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T13:45:00+03:00",
+                  "end": "2030-01-07T14:00:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.9,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              }
+            ],
+            "unassigned_count": 3
+          },
+          {
+            "strategy": "C",
+            "proposals": [
+              {
+                "request_id": "Q01",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T10:30:00+03:00",
+                  "end": "2030-01-07T10:45:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.05,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q02",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T15:15:00+03:00",
+                  "end": "2030-01-07T15:30:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.0999999999999996,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q03",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T08:30:00+03:00",
+                  "end": "2030-01-07T08:45:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.4,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q04",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T09:15:00+03:00",
+                  "end": "2030-01-07T09:30:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.9,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q05",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T13:45:00+03:00",
+                  "end": "2030-01-07T14:00:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.9,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q06",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T08:15:00+03:00",
+                  "end": "2030-01-07T08:30:00+03:00"
+                },
+                "kind": "YEDEK_SIMULASYON",
+                "reason": "Yalnız deneysel taslak; mevcut randevu değiştirilmedi. En kötü birlikte gelme sınırı ve demo maliyeti kontrol edildi. İnsan onayı gerekli; otomatik onay verilmedi.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": null,
+                "pair_analysis": {
+                  "both_show": 0.18999999999999995,
+                  "exactly_one": 0.77,
+                  "neither_show": 0.040000000000000036,
+                  "joint_upper": 0.19999999999999996,
+                  "expected_cost": 7.724999999999998,
+                  "cost_difference": -4.275000000000002,
+                  "independence_assumed": true,
+                  "costs_are_demo": true
+                },
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q07",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T10:00:00+03:00",
+                  "end": "2030-01-07T10:15:00+03:00"
+                },
+                "kind": "YEDEK_SIMULASYON",
+                "reason": "Yalnız deneysel taslak; mevcut randevu değiştirilmedi. En kötü birlikte gelme sınırı ve demo maliyeti kontrol edildi. İnsan onayı gerekli; otomatik onay verilmedi.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": null,
+                "pair_analysis": {
+                  "both_show": 0.17999999999999997,
+                  "exactly_one": 0.7400000000000001,
+                  "neither_show": 0.07999999999999999,
+                  "joint_upper": 0.19999999999999996,
+                  "expected_cost": 7.9499999999999975,
+                  "cost_difference": -4.0500000000000025,
+                  "independence_assumed": true,
+                  "costs_are_demo": true
+                },
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              }
+            ],
+            "unassigned_count": 1
+          }
+        ],
+        "metrics": [
+          {
+            "strateji": "A",
+            "metrik": "kapasite_kullanim_orani",
+            "ortalama": 0.7114285714285714,
+            "mc_standart_hata": 0.022916589362887547,
+            "gun_p05": 0.6107142857142858,
+            "gun_p95": 0.8049999999999999
+          },
+          {
+            "strateji": "A",
+            "metrik": "bos_doktor_dk",
+            "ortalama": 121.2,
+            "mc_standart_hata": 9.624967532412771,
+            "gun_p05": 81.9,
+            "gun_p95": 163.49999999999997
+          },
+          {
+            "strateji": "A",
+            "metrik": "cakisma_sayisi",
+            "ortalama": 6.7,
+            "mc_standart_hata": 1.4910846164230027,
+            "gun_p05": 0.0,
+            "gun_p95": 12.099999999999998
+          },
+          {
+            "strateji": "A",
+            "metrik": "cakisma_orani",
+            "ortalama": 0.3580778371954842,
+            "mc_standart_hata": 0.0767733852356537,
+            "gun_p05": 0.0,
+            "gun_p95": 0.5959090909090909
+          },
+          {
+            "strateji": "A",
+            "metrik": "fazla_mesai_dk",
+            "ortalama": 0.6,
+            "mc_standart_hata": 0.6,
+            "gun_p05": 0.0,
+            "gun_p95": 3.2999999999999936
+          },
+          {
+            "strateji": "A",
+            "metrik": "ortalama_bekleme_dk",
+            "ortalama": 3.9036424617693966,
+            "mc_standart_hata": 1.0736515266904325,
+            "gun_p05": 0.0,
+            "gun_p95": 9.232499999999998
+          },
+          {
+            "strateji": "A",
+            "metrik": "toplam_bekleme_dk",
+            "ortalama": 75.3,
+            "mc_standart_hata": 22.6514900172152,
+            "gun_p05": 0.0,
+            "gun_p95": 195.14999999999998
+          },
+          {
+            "strateji": "A",
+            "metrik": "katilan_hasta",
+            "ortalama": 18.7,
+            "mc_standart_hata": 0.5972157622389639,
+            "gun_p05": 15.9,
+            "gun_p95": 21.099999999999998
+          },
+          {
+            "strateji": "A",
+            "metrik": "yedek_oneri_sayisi",
+            "ortalama": 0.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 0.0,
+            "gun_p95": 0.0
+          },
+          {
+            "strateji": "A",
+            "metrik": "atanamayan_talep",
+            "ortalama": 3.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 3.0,
+            "gun_p95": 3.0
+          },
+          {
+            "strateji": "A",
+            "metrik": "planli_cakisma_cifti",
+            "ortalama": 0.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 0.0,
+            "gun_p95": 0.0
+          },
+          {
+            "strateji": "A",
+            "metrik": "ayni_saat_cift_gelme",
+            "ortalama": 0.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 0.0,
+            "gun_p95": 0.0
+          },
+          {
+            "strateji": "A",
+            "metrik": "demo_maliyet",
+            "ortalama": 259.95,
+            "mc_standart_hata": 28.1203218331512,
+            "gun_p05": 137.1,
+            "gun_p95": 360.975
+          },
+          {
+            "strateji": "B",
+            "metrik": "kapasite_kullanim_orani",
+            "ortalama": 0.7114285714285714,
+            "mc_standart_hata": 0.022916589362887547,
+            "gun_p05": 0.6107142857142858,
+            "gun_p95": 0.8049999999999999
+          },
+          {
+            "strateji": "B",
+            "metrik": "bos_doktor_dk",
+            "ortalama": 121.2,
+            "mc_standart_hata": 9.624967532412771,
+            "gun_p05": 81.9,
+            "gun_p95": 163.49999999999997
+          },
+          {
+            "strateji": "B",
+            "metrik": "cakisma_sayisi",
+            "ortalama": 6.0,
+            "mc_standart_hata": 1.5129074290546956,
+            "gun_p05": 0.0,
+            "gun_p95": 13.199999999999996
+          },
+          {
+            "strateji": "B",
+            "metrik": "cakisma_orani",
+            "ortalama": 0.3119984676486224,
+            "mc_standart_hata": 0.07093018570910144,
+            "gun_p05": 0.0,
+            "gun_p95": 0.6224999999999998
+          },
+          {
+            "strateji": "B",
+            "metrik": "fazla_mesai_dk",
+            "ortalama": 0.6,
+            "mc_standart_hata": 0.6,
+            "gun_p05": 0.0,
+            "gun_p95": 3.2999999999999936
+          },
+          {
+            "strateji": "B",
+            "metrik": "ortalama_bekleme_dk",
+            "ortalama": 4.155308190261751,
+            "mc_standart_hata": 1.6864467195817547,
+            "gun_p05": 0.0,
+            "gun_p95": 13.861363636363631
+          },
+          {
+            "strateji": "B",
+            "metrik": "toplam_bekleme_dk",
+            "ortalama": 82.5,
+            "mc_standart_hata": 34.98642593921248,
+            "gun_p05": 0.0,
+            "gun_p95": 286.7999999999999
+          },
+          {
+            "strateji": "B",
+            "metrik": "katilan_hasta",
+            "ortalama": 18.7,
+            "mc_standart_hata": 0.5972157622389639,
+            "gun_p05": 15.9,
+            "gun_p95": 21.099999999999998
+          },
+          {
+            "strateji": "B",
+            "metrik": "yedek_oneri_sayisi",
+            "ortalama": 0.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 0.0,
+            "gun_p95": 0.0
+          },
+          {
+            "strateji": "B",
+            "metrik": "atanamayan_talep",
+            "ortalama": 3.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 3.0,
+            "gun_p95": 3.0
+          },
+          {
+            "strateji": "B",
+            "metrik": "planli_cakisma_cifti",
+            "ortalama": 0.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 0.0,
+            "gun_p95": 0.0
+          },
+          {
+            "strateji": "B",
+            "metrik": "ayni_saat_cift_gelme",
+            "ortalama": 0.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 0.0,
+            "gun_p95": 0.0
+          },
+          {
+            "strateji": "B",
+            "metrik": "demo_maliyet",
+            "ortalama": 253.05,
+            "mc_standart_hata": 31.66942531843608,
+            "gun_p05": 137.1,
+            "gun_p95": 421.49999999999994
+          },
+          {
+            "strateji": "C",
+            "metrik": "kapasite_kullanim_orani",
+            "ortalama": 0.78,
+            "mc_standart_hata": 0.02325058212520705,
+            "gun_p05": 0.6707142857142857,
+            "gun_p95": 0.8757142857142857
+          },
+          {
+            "strateji": "C",
+            "metrik": "bos_doktor_dk",
+            "ortalama": 92.4,
+            "mc_standart_hata": 9.76524449258696,
+            "gun_p05": 52.2,
+            "gun_p95": 138.29999999999998
+          },
+          {
+            "strateji": "C",
+            "metrik": "cakisma_sayisi",
+            "ortalama": 8.2,
+            "mc_standart_hata": 1.5762120556715853,
+            "gun_p05": 1.8,
+            "gun_p95": 14.749999999999995
+          },
+          {
+            "strateji": "C",
+            "metrik": "cakisma_orani",
+            "ortalama": 0.3954433878814684,
+            "mc_standart_hata": 0.06883421165185065,
+            "gun_p05": 0.09000000000000001,
+            "gun_p95": 0.6595833333333332
+          },
+          {
+            "strateji": "C",
+            "metrik": "fazla_mesai_dk",
+            "ortalama": 0.6,
+            "mc_standart_hata": 0.6,
+            "gun_p05": 0.0,
+            "gun_p95": 3.2999999999999936
+          },
+          {
+            "strateji": "C",
+            "metrik": "ortalama_bekleme_dk",
+            "ortalama": 5.017261167624945,
+            "mc_standart_hata": 1.5372684916001655,
+            "gun_p05": 0.3375,
+            "gun_p95": 13.311607142857136
+          },
+          {
+            "strateji": "C",
+            "metrik": "toplam_bekleme_dk",
+            "ortalama": 105.9,
+            "mc_standart_hata": 33.905899191733575,
+            "gun_p05": 6.75,
+            "gun_p95": 293.5499999999999
+          },
+          {
+            "strateji": "C",
+            "metrik": "katilan_hasta",
+            "ortalama": 20.5,
+            "mc_standart_hata": 0.582141639885766,
+            "gun_p05": 17.9,
+            "gun_p95": 23.099999999999998
+          },
+          {
+            "strateji": "C",
+            "metrik": "yedek_oneri_sayisi",
+            "ortalama": 2.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 2.0,
+            "gun_p95": 2.0
+          },
+          {
+            "strateji": "C",
+            "metrik": "atanamayan_talep",
+            "ortalama": 1.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 1.0,
+            "gun_p95": 1.0
+          },
+          {
+            "strateji": "C",
+            "metrik": "planli_cakisma_cifti",
+            "ortalama": 2.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 2.0,
+            "gun_p95": 2.0
+          },
+          {
+            "strateji": "C",
+            "metrik": "ayni_saat_cift_gelme",
+            "ortalama": 0.1,
+            "mc_standart_hata": 0.09999999999999999,
+            "gun_p05": 0.0,
+            "gun_p95": 0.5499999999999989
+          },
+          {
+            "strateji": "C",
+            "metrik": "demo_maliyet",
+            "ortalama": 268.95,
+            "mc_standart_hata": 32.3913954623755,
+            "gun_p05": 131.7,
+            "gun_p95": 417.975
+          }
+        ],
+        "differences": [
+          {
+            "strateji": "B-A",
+            "metrik": "kapasite_kullanim_orani",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "bos_doktor_dk",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "cakisma_sayisi",
+            "ortalama_fark": -0.7,
+            "mc_alt95": -2.1912610621737416,
+            "mc_ust95": 0.7912610621737415
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "cakisma_orani",
+            "ortalama_fark": -0.046079369546861815,
+            "mc_alt95": -0.1372686295303046,
+            "mc_ust95": 0.04510989043658099
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "fazla_mesai_dk",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "ortalama_bekleme_dk",
+            "ortalama_fark": 0.2516657284923539,
+            "mc_alt95": -1.5315232647219266,
+            "mc_ust95": 2.0348547217066346
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "toplam_bekleme_dk",
+            "ortalama_fark": 7.2,
+            "mc_alt95": -27.110638350226015,
+            "mc_ust95": 41.51063835022602
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "katilan_hasta",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "yedek_oneri_sayisi",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "atanamayan_talep",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "planli_cakisma_cifti",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "ayni_saat_cift_gelme",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "demo_maliyet",
+            "ortalama_fark": -6.9,
+            "mc_alt95": -40.63592174522581,
+            "mc_ust95": 26.83592174522581
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "kapasite_kullanim_orani",
+            "ortalama_fark": 0.06857142857142857,
+            "mc_alt95": 0.05485428601184278,
+            "mc_ust95": 0.08228857113101437
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "bos_doktor_dk",
+            "ortalama_fark": -28.8,
+            "mc_alt95": -34.561199875026034,
+            "mc_ust95": -23.038800124973967
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "cakisma_sayisi",
+            "ortalama_fark": 1.5,
+            "mc_alt95": -0.02522202391068995,
+            "mc_ust95": 3.0252220239106897
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "cakisma_orani",
+            "ortalama_fark": 0.037365550685984114,
+            "mc_alt95": -0.04383956107223319,
+            "mc_ust95": 0.11857066244420142
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "fazla_mesai_dk",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "ortalama_bekleme_dk",
+            "ortalama_fark": 1.1136187058555478,
+            "mc_alt95": -0.19369947513146513,
+            "mc_ust95": 2.4209368868425605
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "toplam_bekleme_dk",
+            "ortalama_fark": 30.6,
+            "mc_alt95": 2.3896143946949984,
+            "mc_ust95": 58.810385605305
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "katilan_hasta",
+            "ortalama_fark": 1.8,
+            "mc_alt95": 1.5386666666666668,
+            "mc_ust95": 2.0613333333333332
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "yedek_oneri_sayisi",
+            "ortalama_fark": 2.0,
+            "mc_alt95": 2.0,
+            "mc_ust95": 2.0
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "atanamayan_talep",
+            "ortalama_fark": -2.0,
+            "mc_alt95": -2.0,
+            "mc_ust95": -2.0
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "planli_cakisma_cifti",
+            "ortalama_fark": 2.0,
+            "mc_alt95": 2.0,
+            "mc_ust95": 2.0
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "ayni_saat_cift_gelme",
+            "ortalama_fark": 0.1,
+            "mc_alt95": -0.09599999999999997,
+            "mc_ust95": 0.296
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "demo_maliyet",
+            "ortalama_fark": 9.0,
+            "mc_alt95": -19.905847159355144,
+            "mc_ust95": 37.90584715935515
+          }
+        ],
+        "assumptions": [
+          "Bağımsız fixture; DB/test kohortu kullanılmadı. Riskler senaryo girdisidir.",
+          "Planlar çekilişten önce üretildi; stratejiler ortak rastgele sayılar kullanır.",
+          "Hizmet slotun 0.8/1.0/1.4 katı (0.25/0.50/0.25), sonra service_scale uygulanır.",
+          "common_shock=0 bağımsız katılım; pozitif değer ortak gün şoku karışımıdır.",
+          "capacity=2 iki sanal hekimdir; kaynak doktor kaydı değiştirilmez.",
+          "C deneysel yedek taslağıdır; bütün öneriler insan onayı ister.",
+          "Maliyetler demo birimleridir; klinik başarı kanıtı değildir."
+        ],
+        "provenance": {
+          "source": "senaryo",
+          "data_source": "bagimsiz_fixture",
+          "data_time": null,
+          "decision_time": "2030-01-06T08:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "model_version": null,
+          "simulation_only": true
+        },
+        "new_forward_holdout": false,
+        "automatically_approved": false,
+        "requires_human_approval": true,
+        "simulation_only": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/simulations/compare",
+      "request": {
+        "scenario_id": "independent-day-v1",
+        "seed": 42,
+        "repeats": 10
+      },
+      "status": 200,
+      "response": {
+        "schema_version": "mhrs-api/v1",
+        "scenario_id": "independent-day-v1",
+        "seed": 42,
+        "repeats": 10,
+        "capacity": 1,
+        "risk_offset": 0.0,
+        "common_shock": 0.0,
+        "service_scale": 1.0,
+        "planning": [
+          {
+            "strategy": "A",
+            "proposals": [
+              {
+                "request_id": "Q01",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T08:30:00+03:00",
+                  "end": "2030-01-07T08:45:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.4,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q02",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T09:15:00+03:00",
+                  "end": "2030-01-07T09:30:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.9,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q03",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T10:30:00+03:00",
+                  "end": "2030-01-07T10:45:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.05,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q04",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T13:45:00+03:00",
+                  "end": "2030-01-07T14:00:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.9,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q05",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T15:15:00+03:00",
+                  "end": "2030-01-07T15:30:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.0999999999999996,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              }
+            ],
+            "unassigned_count": 3
+          },
+          {
+            "strategy": "B",
+            "proposals": [
+              {
+                "request_id": "Q01",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T10:30:00+03:00",
+                  "end": "2030-01-07T10:45:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.05,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q02",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T15:15:00+03:00",
+                  "end": "2030-01-07T15:30:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.0999999999999996,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q03",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T08:30:00+03:00",
+                  "end": "2030-01-07T08:45:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.4,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q04",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T09:15:00+03:00",
+                  "end": "2030-01-07T09:30:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.9,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q05",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T13:45:00+03:00",
+                  "end": "2030-01-07T14:00:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.9,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              }
+            ],
+            "unassigned_count": 3
+          },
+          {
+            "strategy": "C",
+            "proposals": [
+              {
+                "request_id": "Q01",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T10:30:00+03:00",
+                  "end": "2030-01-07T10:45:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.05,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q02",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T15:15:00+03:00",
+                  "end": "2030-01-07T15:30:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.0999999999999996,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q03",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T08:30:00+03:00",
+                  "end": "2030-01-07T08:45:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.4,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q04",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T09:15:00+03:00",
+                  "end": "2030-01-07T09:30:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.9,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q05",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T13:45:00+03:00",
+                  "end": "2030-01-07T14:00:00+03:00"
+                },
+                "kind": "NORMAL",
+                "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": 2.9,
+                "pair_analysis": null,
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q06",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T08:15:00+03:00",
+                  "end": "2030-01-07T08:30:00+03:00"
+                },
+                "kind": "YEDEK_SIMULASYON",
+                "reason": "Yalnız deneysel taslak; mevcut randevu değiştirilmedi. En kötü birlikte gelme sınırı ve demo maliyeti kontrol edildi. İnsan onayı gerekli; otomatik onay verilmedi.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": null,
+                "pair_analysis": {
+                  "both_show": 0.18999999999999995,
+                  "exactly_one": 0.77,
+                  "neither_show": 0.040000000000000036,
+                  "joint_upper": 0.19999999999999996,
+                  "expected_cost": 7.724999999999998,
+                  "cost_difference": -4.275000000000002,
+                  "independence_assumed": true,
+                  "costs_are_demo": true
+                },
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              },
+              {
+                "request_id": "Q07",
+                "doctor_id": 1,
+                "window": {
+                  "start": "2030-01-07T10:00:00+03:00",
+                  "end": "2030-01-07T10:15:00+03:00"
+                },
+                "kind": "YEDEK_SIMULASYON",
+                "reason": "Yalnız deneysel taslak; mevcut randevu değiştirilmedi. En kötü birlikte gelme sınırı ve demo maliyeti kontrol edildi. İnsan onayı gerekli; otomatik onay verilmedi.",
+                "provenance": {
+                  "source": "senaryo",
+                  "data_source": "bagimsiz_fixture",
+                  "data_time": null,
+                  "decision_time": "2030-01-06T08:00:00+03:00",
+                  "timezone": "Europe/Istanbul",
+                  "model_version": null,
+                  "simulation_only": true
+                },
+                "pressure": null,
+                "pair_analysis": {
+                  "both_show": 0.17999999999999997,
+                  "exactly_one": 0.7400000000000001,
+                  "neither_show": 0.07999999999999999,
+                  "joint_upper": 0.19999999999999996,
+                  "expected_cost": 7.9499999999999975,
+                  "cost_difference": -4.0500000000000025,
+                  "independence_assumed": true,
+                  "costs_are_demo": true
+                },
+                "requires_human_approval": true,
+                "automatically_approved": false,
+                "simulation_only": true
+              }
+            ],
+            "unassigned_count": 1
+          }
+        ],
+        "metrics": [
+          {
+            "strateji": "A",
+            "metrik": "kapasite_kullanim_orani",
+            "ortalama": 0.7114285714285714,
+            "mc_standart_hata": 0.022916589362887547,
+            "gun_p05": 0.6107142857142858,
+            "gun_p95": 0.8049999999999999
+          },
+          {
+            "strateji": "A",
+            "metrik": "bos_doktor_dk",
+            "ortalama": 121.2,
+            "mc_standart_hata": 9.624967532412771,
+            "gun_p05": 81.9,
+            "gun_p95": 163.49999999999997
+          },
+          {
+            "strateji": "A",
+            "metrik": "cakisma_sayisi",
+            "ortalama": 6.7,
+            "mc_standart_hata": 1.4910846164230027,
+            "gun_p05": 0.0,
+            "gun_p95": 12.099999999999998
+          },
+          {
+            "strateji": "A",
+            "metrik": "cakisma_orani",
+            "ortalama": 0.3580778371954842,
+            "mc_standart_hata": 0.0767733852356537,
+            "gun_p05": 0.0,
+            "gun_p95": 0.5959090909090909
+          },
+          {
+            "strateji": "A",
+            "metrik": "fazla_mesai_dk",
+            "ortalama": 0.6,
+            "mc_standart_hata": 0.6,
+            "gun_p05": 0.0,
+            "gun_p95": 3.2999999999999936
+          },
+          {
+            "strateji": "A",
+            "metrik": "ortalama_bekleme_dk",
+            "ortalama": 3.9036424617693966,
+            "mc_standart_hata": 1.0736515266904325,
+            "gun_p05": 0.0,
+            "gun_p95": 9.232499999999998
+          },
+          {
+            "strateji": "A",
+            "metrik": "toplam_bekleme_dk",
+            "ortalama": 75.3,
+            "mc_standart_hata": 22.6514900172152,
+            "gun_p05": 0.0,
+            "gun_p95": 195.14999999999998
+          },
+          {
+            "strateji": "A",
+            "metrik": "katilan_hasta",
+            "ortalama": 18.7,
+            "mc_standart_hata": 0.5972157622389639,
+            "gun_p05": 15.9,
+            "gun_p95": 21.099999999999998
+          },
+          {
+            "strateji": "A",
+            "metrik": "yedek_oneri_sayisi",
+            "ortalama": 0.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 0.0,
+            "gun_p95": 0.0
+          },
+          {
+            "strateji": "A",
+            "metrik": "atanamayan_talep",
+            "ortalama": 3.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 3.0,
+            "gun_p95": 3.0
+          },
+          {
+            "strateji": "A",
+            "metrik": "planli_cakisma_cifti",
+            "ortalama": 0.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 0.0,
+            "gun_p95": 0.0
+          },
+          {
+            "strateji": "A",
+            "metrik": "ayni_saat_cift_gelme",
+            "ortalama": 0.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 0.0,
+            "gun_p95": 0.0
+          },
+          {
+            "strateji": "A",
+            "metrik": "demo_maliyet",
+            "ortalama": 259.95,
+            "mc_standart_hata": 28.1203218331512,
+            "gun_p05": 137.1,
+            "gun_p95": 360.975
+          },
+          {
+            "strateji": "B",
+            "metrik": "kapasite_kullanim_orani",
+            "ortalama": 0.7114285714285714,
+            "mc_standart_hata": 0.022916589362887547,
+            "gun_p05": 0.6107142857142858,
+            "gun_p95": 0.8049999999999999
+          },
+          {
+            "strateji": "B",
+            "metrik": "bos_doktor_dk",
+            "ortalama": 121.2,
+            "mc_standart_hata": 9.624967532412771,
+            "gun_p05": 81.9,
+            "gun_p95": 163.49999999999997
+          },
+          {
+            "strateji": "B",
+            "metrik": "cakisma_sayisi",
+            "ortalama": 6.0,
+            "mc_standart_hata": 1.5129074290546956,
+            "gun_p05": 0.0,
+            "gun_p95": 13.199999999999996
+          },
+          {
+            "strateji": "B",
+            "metrik": "cakisma_orani",
+            "ortalama": 0.3119984676486224,
+            "mc_standart_hata": 0.07093018570910144,
+            "gun_p05": 0.0,
+            "gun_p95": 0.6224999999999998
+          },
+          {
+            "strateji": "B",
+            "metrik": "fazla_mesai_dk",
+            "ortalama": 0.6,
+            "mc_standart_hata": 0.6,
+            "gun_p05": 0.0,
+            "gun_p95": 3.2999999999999936
+          },
+          {
+            "strateji": "B",
+            "metrik": "ortalama_bekleme_dk",
+            "ortalama": 4.155308190261751,
+            "mc_standart_hata": 1.6864467195817547,
+            "gun_p05": 0.0,
+            "gun_p95": 13.861363636363631
+          },
+          {
+            "strateji": "B",
+            "metrik": "toplam_bekleme_dk",
+            "ortalama": 82.5,
+            "mc_standart_hata": 34.98642593921248,
+            "gun_p05": 0.0,
+            "gun_p95": 286.7999999999999
+          },
+          {
+            "strateji": "B",
+            "metrik": "katilan_hasta",
+            "ortalama": 18.7,
+            "mc_standart_hata": 0.5972157622389639,
+            "gun_p05": 15.9,
+            "gun_p95": 21.099999999999998
+          },
+          {
+            "strateji": "B",
+            "metrik": "yedek_oneri_sayisi",
+            "ortalama": 0.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 0.0,
+            "gun_p95": 0.0
+          },
+          {
+            "strateji": "B",
+            "metrik": "atanamayan_talep",
+            "ortalama": 3.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 3.0,
+            "gun_p95": 3.0
+          },
+          {
+            "strateji": "B",
+            "metrik": "planli_cakisma_cifti",
+            "ortalama": 0.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 0.0,
+            "gun_p95": 0.0
+          },
+          {
+            "strateji": "B",
+            "metrik": "ayni_saat_cift_gelme",
+            "ortalama": 0.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 0.0,
+            "gun_p95": 0.0
+          },
+          {
+            "strateji": "B",
+            "metrik": "demo_maliyet",
+            "ortalama": 253.05,
+            "mc_standart_hata": 31.66942531843608,
+            "gun_p05": 137.1,
+            "gun_p95": 421.49999999999994
+          },
+          {
+            "strateji": "C",
+            "metrik": "kapasite_kullanim_orani",
+            "ortalama": 0.78,
+            "mc_standart_hata": 0.02325058212520705,
+            "gun_p05": 0.6707142857142857,
+            "gun_p95": 0.8757142857142857
+          },
+          {
+            "strateji": "C",
+            "metrik": "bos_doktor_dk",
+            "ortalama": 92.4,
+            "mc_standart_hata": 9.76524449258696,
+            "gun_p05": 52.2,
+            "gun_p95": 138.29999999999998
+          },
+          {
+            "strateji": "C",
+            "metrik": "cakisma_sayisi",
+            "ortalama": 8.2,
+            "mc_standart_hata": 1.5762120556715853,
+            "gun_p05": 1.8,
+            "gun_p95": 14.749999999999995
+          },
+          {
+            "strateji": "C",
+            "metrik": "cakisma_orani",
+            "ortalama": 0.3954433878814684,
+            "mc_standart_hata": 0.06883421165185065,
+            "gun_p05": 0.09000000000000001,
+            "gun_p95": 0.6595833333333332
+          },
+          {
+            "strateji": "C",
+            "metrik": "fazla_mesai_dk",
+            "ortalama": 0.6,
+            "mc_standart_hata": 0.6,
+            "gun_p05": 0.0,
+            "gun_p95": 3.2999999999999936
+          },
+          {
+            "strateji": "C",
+            "metrik": "ortalama_bekleme_dk",
+            "ortalama": 5.017261167624945,
+            "mc_standart_hata": 1.5372684916001655,
+            "gun_p05": 0.3375,
+            "gun_p95": 13.311607142857136
+          },
+          {
+            "strateji": "C",
+            "metrik": "toplam_bekleme_dk",
+            "ortalama": 105.9,
+            "mc_standart_hata": 33.905899191733575,
+            "gun_p05": 6.75,
+            "gun_p95": 293.5499999999999
+          },
+          {
+            "strateji": "C",
+            "metrik": "katilan_hasta",
+            "ortalama": 20.5,
+            "mc_standart_hata": 0.582141639885766,
+            "gun_p05": 17.9,
+            "gun_p95": 23.099999999999998
+          },
+          {
+            "strateji": "C",
+            "metrik": "yedek_oneri_sayisi",
+            "ortalama": 2.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 2.0,
+            "gun_p95": 2.0
+          },
+          {
+            "strateji": "C",
+            "metrik": "atanamayan_talep",
+            "ortalama": 1.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 1.0,
+            "gun_p95": 1.0
+          },
+          {
+            "strateji": "C",
+            "metrik": "planli_cakisma_cifti",
+            "ortalama": 2.0,
+            "mc_standart_hata": 0.0,
+            "gun_p05": 2.0,
+            "gun_p95": 2.0
+          },
+          {
+            "strateji": "C",
+            "metrik": "ayni_saat_cift_gelme",
+            "ortalama": 0.1,
+            "mc_standart_hata": 0.09999999999999999,
+            "gun_p05": 0.0,
+            "gun_p95": 0.5499999999999989
+          },
+          {
+            "strateji": "C",
+            "metrik": "demo_maliyet",
+            "ortalama": 268.95,
+            "mc_standart_hata": 32.3913954623755,
+            "gun_p05": 131.7,
+            "gun_p95": 417.975
+          }
+        ],
+        "differences": [
+          {
+            "strateji": "B-A",
+            "metrik": "kapasite_kullanim_orani",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "bos_doktor_dk",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "cakisma_sayisi",
+            "ortalama_fark": -0.7,
+            "mc_alt95": -2.1912610621737416,
+            "mc_ust95": 0.7912610621737415
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "cakisma_orani",
+            "ortalama_fark": -0.046079369546861815,
+            "mc_alt95": -0.1372686295303046,
+            "mc_ust95": 0.04510989043658099
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "fazla_mesai_dk",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "ortalama_bekleme_dk",
+            "ortalama_fark": 0.2516657284923539,
+            "mc_alt95": -1.5315232647219266,
+            "mc_ust95": 2.0348547217066346
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "toplam_bekleme_dk",
+            "ortalama_fark": 7.2,
+            "mc_alt95": -27.110638350226015,
+            "mc_ust95": 41.51063835022602
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "katilan_hasta",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "yedek_oneri_sayisi",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "atanamayan_talep",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "planli_cakisma_cifti",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "ayni_saat_cift_gelme",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "B-A",
+            "metrik": "demo_maliyet",
+            "ortalama_fark": -6.9,
+            "mc_alt95": -40.63592174522581,
+            "mc_ust95": 26.83592174522581
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "kapasite_kullanim_orani",
+            "ortalama_fark": 0.06857142857142857,
+            "mc_alt95": 0.05485428601184278,
+            "mc_ust95": 0.08228857113101437
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "bos_doktor_dk",
+            "ortalama_fark": -28.8,
+            "mc_alt95": -34.561199875026034,
+            "mc_ust95": -23.038800124973967
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "cakisma_sayisi",
+            "ortalama_fark": 1.5,
+            "mc_alt95": -0.02522202391068995,
+            "mc_ust95": 3.0252220239106897
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "cakisma_orani",
+            "ortalama_fark": 0.037365550685984114,
+            "mc_alt95": -0.04383956107223319,
+            "mc_ust95": 0.11857066244420142
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "fazla_mesai_dk",
+            "ortalama_fark": 0.0,
+            "mc_alt95": 0.0,
+            "mc_ust95": 0.0
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "ortalama_bekleme_dk",
+            "ortalama_fark": 1.1136187058555478,
+            "mc_alt95": -0.19369947513146513,
+            "mc_ust95": 2.4209368868425605
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "toplam_bekleme_dk",
+            "ortalama_fark": 30.6,
+            "mc_alt95": 2.3896143946949984,
+            "mc_ust95": 58.810385605305
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "katilan_hasta",
+            "ortalama_fark": 1.8,
+            "mc_alt95": 1.5386666666666668,
+            "mc_ust95": 2.0613333333333332
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "yedek_oneri_sayisi",
+            "ortalama_fark": 2.0,
+            "mc_alt95": 2.0,
+            "mc_ust95": 2.0
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "atanamayan_talep",
+            "ortalama_fark": -2.0,
+            "mc_alt95": -2.0,
+            "mc_ust95": -2.0
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "planli_cakisma_cifti",
+            "ortalama_fark": 2.0,
+            "mc_alt95": 2.0,
+            "mc_ust95": 2.0
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "ayni_saat_cift_gelme",
+            "ortalama_fark": 0.1,
+            "mc_alt95": -0.09599999999999997,
+            "mc_ust95": 0.296
+          },
+          {
+            "strateji": "C-A",
+            "metrik": "demo_maliyet",
+            "ortalama_fark": 9.0,
+            "mc_alt95": -19.905847159355144,
+            "mc_ust95": 37.90584715935515
+          }
+        ],
+        "assumptions": [
+          "Bağımsız fixture; DB/test kohortu kullanılmadı. Riskler senaryo girdisidir.",
+          "Planlar çekilişten önce üretildi; stratejiler ortak rastgele sayılar kullanır.",
+          "Hizmet slotun 0.8/1.0/1.4 katı (0.25/0.50/0.25), sonra service_scale uygulanır.",
+          "common_shock=0 bağımsız katılım; pozitif değer ortak gün şoku karışımıdır.",
+          "capacity=2 iki sanal hekimdir; kaynak doktor kaydı değiştirilmez.",
+          "C deneysel yedek taslağıdır; bütün öneriler insan onayı ister.",
+          "Maliyetler demo birimleridir; klinik başarı kanıtı değildir."
+        ],
+        "provenance": {
+          "source": "senaryo",
+          "data_source": "bagimsiz_fixture",
+          "data_time": null,
+          "decision_time": "2030-01-06T08:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "model_version": null,
+          "simulation_only": true
+        },
+        "new_forward_holdout": false,
+        "automatically_approved": false,
+        "requires_human_approval": true,
+        "simulation_only": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/appointments/2147483647/risk",
+      "request": null,
+      "status": 404,
+      "response": {
+        "error": {
+          "code": "APPOINTMENT_NOT_FOUND",
+          "message": "Randevu bulunamadı.",
+          "details": []
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/doctors/15/schedule?date=2026-02-30",
+      "request": null,
+      "status": 422,
+      "response": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "İstek doğrulanamadı.",
+          "details": [
+            {
+              "location": [
+                "query",
+                "date"
+              ],
+              "message": "Input should be a valid date or datetime, day value is outside expected range",
+              "type": "date_from_datetime_parsing"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/scheduling/recommendations",
+      "request": {
+        "patient_id": 556,
+        "doctor_id": 15,
+        "branch_id": 9,
+        "date": "2026-11-09",
+        "decision_time": "2030-01-01T09:00:00+03:00",
+        "limit": 3
+      },
+      "status": 409,
+      "response": {
+        "error": {
+          "code": "DECISION_TIME_MISMATCH",
+          "message": "Karar zamanı sentetik veri anıyla aynı olmalı; gelecekteki olaylar varsayılmadı.",
+          "details": []
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/simulations/compare",
+      "request": {
+        "scenario_id": "real-database"
+      },
+      "status": 422,
+      "response": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "İstek doğrulanamadı.",
+          "details": [
+            {
+              "location": [
+                "body",
+                "scenario_id"
+              ],
+              "message": "Input should be 'independent-day-v1'",
+              "type": "literal_error"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/openapi.json",
+      "request": null,
+      "status": 200,
+      "response": {
+        "openapi": "3.1.0",
+        "info": {
+          "title": "MHRS No-Show ve Çizelgeleme Demo API",
+          "description": "Önerilen grup 5/6 sözleşmesi. Yalnız sentetik eğitim/simülasyon; hiçbir randevu yazılmaz veya otomatik onaylanmaz.",
+          "version": "1.0.0"
+        },
+        "paths": {
+          "/health": {
+            "get": {
+              "tags": [
+                "Sağlık"
+              ],
+              "summary": "Servis canlılığı ve ayrı sistem/veri zamanı",
+              "operationId": "health_health_get",
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/HealthResponse"
+                      }
+                    }
+                  }
+                },
+                "400": {
+                  "description": "Bad Request",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "404": {
+                  "description": "Not Found",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "409": {
+                  "description": "Conflict",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Unprocessable Entity",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "503": {
+                  "description": "Service Unavailable",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "500": {
+                  "description": "Internal Server Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/v1/model/info": {
+            "get": {
+              "tags": [
+                "Model"
+              ],
+              "summary": "Mevcut model ve demo sınırları",
+              "operationId": "model_info_api_v1_model_info_get",
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ModelInfoResponse"
+                      }
+                    }
+                  }
+                },
+                "400": {
+                  "description": "Bad Request",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "404": {
+                  "description": "Not Found",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "409": {
+                  "description": "Conflict",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Unprocessable Entity",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "503": {
+                  "description": "Service Unavailable",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "500": {
+                  "description": "Internal Server Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/v1/appointments/{appointment_id}/risk": {
+            "get": {
+              "tags": [
+                "Model"
+              ],
+              "summary": "Bilinen veya açıkça bilinmeyen randevu riski",
+              "operationId": "appointment_risk_api_v1_appointments__appointment_id__risk_get",
+              "parameters": [
+                {
+                  "name": "appointment_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "title": "Appointment Id"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/RiskResponse"
+                      }
+                    }
+                  }
+                },
+                "400": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  },
+                  "description": "Bad Request"
+                },
+                "404": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  },
+                  "description": "Not Found"
+                },
+                "409": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  },
+                  "description": "Conflict"
+                },
+                "422": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  },
+                  "description": "Unprocessable Entity"
+                },
+                "503": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  },
+                  "description": "Service Unavailable"
+                },
+                "500": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  },
+                  "description": "Internal Server Error"
+                }
+              }
+            }
+          },
+          "/api/v1/doctors/{doctor_id}/schedule": {
+            "get": {
+              "tags": [
+                "Çizelgeleme"
+              ],
+              "summary": "Salt okunur doktor-gün takvimi",
+              "operationId": "schedule_api_v1_doctors__doctor_id__schedule_get",
+              "parameters": [
+                {
+                  "name": "doctor_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "title": "Doctor Id"
+                  }
+                },
+                {
+                  "name": "date",
+                  "in": "query",
+                  "required": true,
+                  "schema": {
+                    "type": "string",
+                    "format": "date",
+                    "title": "Date"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ScheduleResponse"
+                      }
+                    }
+                  }
+                },
+                "400": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  },
+                  "description": "Bad Request"
+                },
+                "404": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  },
+                  "description": "Not Found"
+                },
+                "409": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  },
+                  "description": "Conflict"
+                },
+                "422": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  },
+                  "description": "Unprocessable Entity"
+                },
+                "503": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  },
+                  "description": "Service Unavailable"
+                },
+                "500": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  },
+                  "description": "Internal Server Error"
+                }
+              }
+            }
+          },
+          "/api/v1/scheduling/recommendations": {
+            "post": {
+              "tags": [
+                "Çizelgeleme"
+              ],
+              "summary": "Normal alternatifler veya sıralı batch taslakları",
+              "operationId": "recommendations_api_v1_scheduling_recommendations_post",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/RecommendationRequest"
+                    }
+                  }
+                },
+                "required": true
+              },
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/RecommendationResponse"
+                      }
+                    }
+                  }
+                },
+                "400": {
+                  "description": "Bad Request",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "404": {
+                  "description": "Not Found",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "409": {
+                  "description": "Conflict",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Unprocessable Entity",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "503": {
+                  "description": "Service Unavailable",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "500": {
+                  "description": "Internal Server Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/v1/simulations/compare": {
+            "post": {
+              "tags": [
+                "Simülasyon"
+              ],
+              "summary": "Açık bağımsız fixture üzerinde A/B/C karşılaştırması",
+              "operationId": "simulations_api_v1_simulations_compare_post",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/SimulationRequest"
+                    }
+                  }
+                },
+                "required": true
+              },
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/SimulationResponse"
+                      }
+                    }
+                  }
+                },
+                "400": {
+                  "description": "Bad Request",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "404": {
+                  "description": "Not Found",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "409": {
+                  "description": "Conflict",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Unprocessable Entity",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "503": {
+                  "description": "Service Unavailable",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                },
+                "500": {
+                  "description": "Internal Server Error",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/ErrorResponse"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "components": {
+          "schemas": {
+            "CandidateReference": {
+              "properties": {
+                "request_id": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9_-]+$",
+                  "title": "Request Id"
+                },
+                "patient_id": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0.0,
+                  "title": "Patient Id"
+                },
+                "duration_minutes": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "maximum": 120.0,
+                      "exclusiveMinimum": 0.0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Duration Minutes"
+                },
+                "allowed_window": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TimeWindow"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "request_id",
+                "patient_id"
+              ],
+              "title": "CandidateReference"
+            },
+            "CapacityResponse": {
+              "properties": {
+                "computed_slots": {
+                  "type": "integer",
+                  "title": "Computed Slots"
+                },
+                "declared_slots": {
+                  "type": "integer",
+                  "title": "Declared Slots"
+                },
+                "declared_capacity_matches": {
+                  "type": "boolean",
+                  "title": "Declared Capacity Matches"
+                },
+                "active_bookings": {
+                  "type": "integer",
+                  "title": "Active Bookings"
+                },
+                "cancelled_bookings": {
+                  "type": "integer",
+                  "title": "Cancelled Bookings"
+                },
+                "occupied_slots": {
+                  "type": "integer",
+                  "title": "Occupied Slots"
+                },
+                "free_slots": {
+                  "type": "integer",
+                  "title": "Free Slots"
+                },
+                "scheduled_occupancy": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "maximum": 1.0,
+                      "minimum": 0.0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Scheduled Occupancy"
+                },
+                "conflict_count": {
+                  "type": "integer",
+                  "title": "Conflict Count"
+                },
+                "outside_or_off_grid_count": {
+                  "type": "integer",
+                  "title": "Outside Or Off Grid Count"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "computed_slots",
+                "declared_slots",
+                "declared_capacity_matches",
+                "active_bookings",
+                "cancelled_bookings",
+                "occupied_slots",
+                "free_slots",
+                "scheduled_occupancy",
+                "conflict_count",
+                "outside_or_off_grid_count"
+              ],
+              "title": "CapacityResponse"
+            },
+            "DifferenceResponse": {
+              "properties": {
+                "strateji": {
+                  "type": "string",
+                  "title": "Strateji"
+                },
+                "metrik": {
+                  "type": "string",
+                  "title": "Metrik"
+                },
+                "ortalama_fark": {
+                  "type": "number",
+                  "title": "Ortalama Fark"
+                },
+                "mc_alt95": {
+                  "type": "number",
+                  "title": "Mc Alt95"
+                },
+                "mc_ust95": {
+                  "type": "number",
+                  "title": "Mc Ust95"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "strateji",
+                "metrik",
+                "ortalama_fark",
+                "mc_alt95",
+                "mc_ust95"
+              ],
+              "title": "DifferenceResponse"
+            },
+            "ErrorContent": {
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "title": "Code"
+                },
+                "message": {
+                  "type": "string",
+                  "title": "Message"
+                },
+                "details": {
+                  "items": {
+                    "$ref": "#/components/schemas/ErrorDetail"
+                  },
+                  "type": "array",
+                  "title": "Details"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "code",
+                "message"
+              ],
+              "title": "ErrorContent"
+            },
+            "ErrorDetail": {
+              "properties": {
+                "location": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "array",
+                  "title": "Location"
+                },
+                "message": {
+                  "type": "string",
+                  "title": "Message"
+                },
+                "type": {
+                  "type": "string",
+                  "title": "Type"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "location",
+                "message",
+                "type"
+              ],
+              "title": "ErrorDetail"
+            },
+            "ErrorResponse": {
+              "properties": {
+                "error": {
+                  "$ref": "#/components/schemas/ErrorContent"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "error"
+              ],
+              "title": "ErrorResponse"
+            },
+            "HealthResponse": {
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "degraded"
+                  ],
+                  "title": "Status"
+                },
+                "service": {
+                  "type": "string",
+                  "title": "Service",
+                  "default": "mhrs-noshow"
+                },
+                "system_time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "title": "System Time"
+                },
+                "data_snapshot_time": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Data Snapshot Time"
+                },
+                "timezone": {
+                  "type": "string",
+                  "title": "Timezone",
+                  "default": "Europe/Istanbul"
+                },
+                "model_loaded": {
+                  "type": "boolean",
+                  "title": "Model Loaded"
+                },
+                "database_ready": {
+                  "type": "boolean",
+                  "title": "Database Ready"
+                },
+                "simulation_only": {
+                  "type": "boolean",
+                  "const": true,
+                  "title": "Simulation Only",
+                  "default": true
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "status",
+                "system_time",
+                "data_snapshot_time",
+                "model_loaded",
+                "database_ready"
+              ],
+              "title": "HealthResponse"
+            },
+            "MetricResponse": {
+              "properties": {
+                "strateji": {
+                  "type": "string",
+                  "title": "Strateji"
+                },
+                "metrik": {
+                  "type": "string",
+                  "title": "Metrik"
+                },
+                "ortalama": {
+                  "type": "number",
+                  "title": "Ortalama"
+                },
+                "mc_standart_hata": {
+                  "type": "number",
+                  "title": "Mc Standart Hata"
+                },
+                "gun_p05": {
+                  "type": "number",
+                  "title": "Gun P05"
+                },
+                "gun_p95": {
+                  "type": "number",
+                  "title": "Gun P95"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "strateji",
+                "metrik",
+                "ortalama",
+                "mc_standart_hata",
+                "gun_p05",
+                "gun_p95"
+              ],
+              "title": "MetricResponse"
+            },
+            "ModelInfoResponse": {
+              "properties": {
+                "model_version": {
+                  "type": "string",
+                  "title": "Model Version"
+                },
+                "model_name": {
+                  "type": "string",
+                  "title": "Model Name"
+                },
+                "supported_features": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Supported Features"
+                },
+                "prediction_horizon_hours": {
+                  "type": "integer",
+                  "const": 24,
+                  "title": "Prediction Horizon Hours"
+                },
+                "risk_labels": {
+                  "$ref": "#/components/schemas/RiskLabels"
+                },
+                "evaluation_date": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Evaluation Date"
+                },
+                "contract_status": {
+                  "type": "string",
+                  "const": "onerilen",
+                  "title": "Contract Status",
+                  "default": "onerilen"
+                },
+                "limitations": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Limitations"
+                },
+                "provenance": {
+                  "$ref": "#/components/schemas/Provenance"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "model_version",
+                "model_name",
+                "supported_features",
+                "prediction_horizon_hours",
+                "risk_labels",
+                "evaluation_date",
+                "limitations",
+                "provenance"
+              ],
+              "title": "ModelInfoResponse"
+            },
+            "PairResponse": {
+              "properties": {
+                "both_show": {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Both Show"
+                },
+                "exactly_one": {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Exactly One"
+                },
+                "neither_show": {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Neither Show"
+                },
+                "joint_upper": {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Joint Upper"
+                },
+                "expected_cost": {
+                  "type": "number",
+                  "title": "Expected Cost"
+                },
+                "cost_difference": {
+                  "type": "number",
+                  "title": "Cost Difference"
+                },
+                "independence_assumed": {
+                  "type": "boolean",
+                  "title": "Independence Assumed"
+                },
+                "costs_are_demo": {
+                  "type": "boolean",
+                  "const": true,
+                  "title": "Costs Are Demo",
+                  "default": true
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "both_show",
+                "exactly_one",
+                "neither_show",
+                "joint_upper",
+                "expected_cost",
+                "cost_difference",
+                "independence_assumed"
+              ],
+              "title": "PairResponse"
+            },
+            "ProposalResponse": {
+              "properties": {
+                "request_id": {
+                  "type": "string",
+                  "title": "Request Id"
+                },
+                "doctor_id": {
+                  "type": "integer",
+                  "title": "Doctor Id"
+                },
+                "window": {
+                  "$ref": "#/components/schemas/TimeWindow"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "NORMAL",
+                    "YEDEK_SIMULASYON"
+                  ],
+                  "title": "Kind"
+                },
+                "reason": {
+                  "type": "string",
+                  "title": "Reason"
+                },
+                "provenance": {
+                  "$ref": "#/components/schemas/Provenance"
+                },
+                "pressure": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Pressure"
+                },
+                "pair_analysis": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PairResponse"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "requires_human_approval": {
+                  "type": "boolean",
+                  "const": true,
+                  "title": "Requires Human Approval",
+                  "default": true
+                },
+                "automatically_approved": {
+                  "type": "boolean",
+                  "const": false,
+                  "title": "Automatically Approved",
+                  "default": false
+                },
+                "simulation_only": {
+                  "type": "boolean",
+                  "const": true,
+                  "title": "Simulation Only",
+                  "default": true
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "request_id",
+                "doctor_id",
+                "window",
+                "kind",
+                "reason",
+                "provenance"
+              ],
+              "title": "ProposalResponse"
+            },
+            "Provenance": {
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "model",
+                    "senaryo",
+                    "bilinmiyor"
+                  ],
+                  "title": "Source"
+                },
+                "data_source": {
+                  "type": "string",
+                  "enum": [
+                    "sqlite_sentetik",
+                    "bagimsiz_fixture"
+                  ],
+                  "title": "Data Source"
+                },
+                "data_time": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Data Time"
+                },
+                "decision_time": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Decision Time"
+                },
+                "timezone": {
+                  "type": "string",
+                  "const": "Europe/Istanbul",
+                  "title": "Timezone",
+                  "default": "Europe/Istanbul"
+                },
+                "model_version": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Model Version"
+                },
+                "simulation_only": {
+                  "type": "boolean",
+                  "const": true,
+                  "title": "Simulation Only",
+                  "default": true
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "source",
+                "data_source",
+                "data_time",
+                "decision_time"
+              ],
+              "title": "Provenance"
+            },
+            "RecommendationRequest": {
+              "properties": {
+                "patient_id": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "exclusiveMinimum": 0.0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Patient Id"
+                },
+                "candidates": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "$ref": "#/components/schemas/CandidateReference"
+                      },
+                      "type": "array",
+                      "maxItems": 20,
+                      "minItems": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Candidates"
+                },
+                "doctor_id": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0.0,
+                  "title": "Doctor Id"
+                },
+                "branch_id": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0.0,
+                  "title": "Branch Id"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "title": "Date"
+                },
+                "decision_time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "title": "Decision Time"
+                },
+                "duration_minutes": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "maximum": 120.0,
+                      "exclusiveMinimum": 0.0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Duration Minutes"
+                },
+                "allowed_window": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TimeWindow"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "risk_aware": {
+                  "type": "boolean",
+                  "title": "Risk Aware",
+                  "default": true
+                },
+                "limit": {
+                  "type": "integer",
+                  "maximum": 50.0,
+                  "minimum": 1.0,
+                  "title": "Limit",
+                  "default": 10
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "doctor_id",
+                "branch_id",
+                "date",
+                "decision_time"
+              ],
+              "title": "RecommendationRequest"
+            },
+            "RecommendationResponse": {
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "alternatives",
+                    "batch_plan"
+                  ],
+                  "title": "Mode"
+                },
+                "proposals": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProposalResponse"
+                  },
+                  "type": "array",
+                  "title": "Proposals"
+                },
+                "unassigned_request_ids": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Unassigned Request Ids"
+                },
+                "reason": {
+                  "type": "string",
+                  "title": "Reason"
+                },
+                "provenance": {
+                  "$ref": "#/components/schemas/Provenance"
+                },
+                "automatically_approved": {
+                  "type": "boolean",
+                  "const": false,
+                  "title": "Automatically Approved",
+                  "default": false
+                },
+                "requires_human_approval": {
+                  "type": "boolean",
+                  "const": true,
+                  "title": "Requires Human Approval",
+                  "default": true
+                },
+                "simulation_only": {
+                  "type": "boolean",
+                  "const": true,
+                  "title": "Simulation Only",
+                  "default": true
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "mode",
+                "proposals",
+                "unassigned_request_ids",
+                "reason",
+                "provenance"
+              ],
+              "title": "RecommendationResponse"
+            },
+            "RiskLabels": {
+              "properties": {
+                "low_threshold": {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Low Threshold"
+                },
+                "high_threshold": {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "High Threshold"
+                },
+                "low_label": {
+                  "type": "string",
+                  "title": "Low Label"
+                },
+                "medium_label": {
+                  "type": "string",
+                  "title": "Medium Label"
+                },
+                "high_label": {
+                  "type": "string",
+                  "title": "High Label"
+                },
+                "clinically_validated": {
+                  "type": "boolean",
+                  "const": false,
+                  "title": "Clinically Validated",
+                  "default": false
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "low_threshold",
+                "high_threshold",
+                "low_label",
+                "medium_label",
+                "high_label"
+              ],
+              "title": "RiskLabels"
+            },
+            "RiskResponse": {
+              "properties": {
+                "appointment_id": {
+                  "type": "integer",
+                  "title": "Appointment Id"
+                },
+                "prediction_time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "title": "Prediction Time"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "known",
+                    "risk_unknown"
+                  ],
+                  "title": "Status"
+                },
+                "probability": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "maximum": 1.0,
+                      "minimum": 0.0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Probability"
+                },
+                "risk_level": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Risk Level"
+                },
+                "model_version": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Model Version"
+                },
+                "reason_code": {
+                  "type": "string",
+                  "title": "Reason Code"
+                },
+                "reason": {
+                  "type": "string",
+                  "title": "Reason"
+                },
+                "provenance": {
+                  "$ref": "#/components/schemas/Provenance"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "appointment_id",
+                "prediction_time",
+                "status",
+                "probability",
+                "risk_level",
+                "model_version",
+                "reason_code",
+                "reason",
+                "provenance"
+              ],
+              "title": "RiskResponse"
+            },
+            "ScheduleResponse": {
+              "properties": {
+                "doctor_id": {
+                  "type": "integer",
+                  "title": "Doctor Id"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "title": "Date"
+                },
+                "working": {
+                  "type": "boolean",
+                  "title": "Working"
+                },
+                "active": {
+                  "type": "boolean",
+                  "title": "Active"
+                },
+                "hours": {
+                  "$ref": "#/components/schemas/TimeWindow"
+                },
+                "breaks": {
+                  "items": {
+                    "$ref": "#/components/schemas/TimeWindow"
+                  },
+                  "type": "array",
+                  "title": "Breaks"
+                },
+                "slot_minutes": {
+                  "type": "integer",
+                  "title": "Slot Minutes"
+                },
+                "capacity": {
+                  "$ref": "#/components/schemas/CapacityResponse"
+                },
+                "slots": {
+                  "items": {
+                    "$ref": "#/components/schemas/SlotResponse"
+                  },
+                  "type": "array",
+                  "title": "Slots"
+                },
+                "reason": {
+                  "type": "string",
+                  "title": "Reason"
+                },
+                "provenance": {
+                  "$ref": "#/components/schemas/Provenance"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "doctor_id",
+                "date",
+                "working",
+                "active",
+                "hours",
+                "breaks",
+                "slot_minutes",
+                "capacity",
+                "slots",
+                "reason",
+                "provenance"
+              ],
+              "title": "ScheduleResponse"
+            },
+            "SimulationPlanResponse": {
+              "properties": {
+                "strategy": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "title": "Strategy"
+                },
+                "proposals": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProposalResponse"
+                  },
+                  "type": "array",
+                  "title": "Proposals"
+                },
+                "unassigned_count": {
+                  "type": "integer",
+                  "title": "Unassigned Count"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "strategy",
+                "proposals",
+                "unassigned_count"
+              ],
+              "title": "SimulationPlanResponse"
+            },
+            "SimulationRequest": {
+              "properties": {
+                "scenario_id": {
+                  "type": "string",
+                  "const": "independent-day-v1",
+                  "title": "Scenario Id"
+                },
+                "seed": {
+                  "type": "integer",
+                  "maximum": 4294967295.0,
+                  "minimum": 0.0,
+                  "title": "Seed",
+                  "default": 42
+                },
+                "repeats": {
+                  "type": "integer",
+                  "maximum": 1000.0,
+                  "minimum": 2.0,
+                  "title": "Repeats",
+                  "default": 100
+                },
+                "risk_offset": {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": -1.0,
+                  "title": "Risk Offset",
+                  "default": 0.0
+                },
+                "capacity": {
+                  "type": "integer",
+                  "maximum": 2.0,
+                  "minimum": 1.0,
+                  "title": "Capacity",
+                  "default": 1
+                },
+                "common_shock": {
+                  "type": "number",
+                  "maximum": 1.0,
+                  "minimum": 0.0,
+                  "title": "Common Shock",
+                  "default": 0.0
+                },
+                "service_scale": {
+                  "type": "number",
+                  "maximum": 2.0,
+                  "minimum": 0.5,
+                  "title": "Service Scale",
+                  "default": 1.0
+                },
+                "candidate_order": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "Q01",
+                          "Q02",
+                          "Q03",
+                          "Q04",
+                          "Q05",
+                          "Q06",
+                          "Q07",
+                          "Q08"
+                        ]
+                      },
+                      "type": "array",
+                      "maxItems": 8,
+                      "minItems": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Candidate Order"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "scenario_id"
+              ],
+              "title": "SimulationRequest"
+            },
+            "SimulationResponse": {
+              "properties": {
+                "schema_version": {
+                  "type": "string",
+                  "title": "Schema Version",
+                  "default": "mhrs-api/v1"
+                },
+                "scenario_id": {
+                  "type": "string",
+                  "title": "Scenario Id"
+                },
+                "seed": {
+                  "type": "integer",
+                  "title": "Seed"
+                },
+                "repeats": {
+                  "type": "integer",
+                  "title": "Repeats"
+                },
+                "capacity": {
+                  "type": "integer",
+                  "title": "Capacity"
+                },
+                "risk_offset": {
+                  "type": "number",
+                  "title": "Risk Offset"
+                },
+                "common_shock": {
+                  "type": "number",
+                  "title": "Common Shock"
+                },
+                "service_scale": {
+                  "type": "number",
+                  "title": "Service Scale"
+                },
+                "planning": {
+                  "items": {
+                    "$ref": "#/components/schemas/SimulationPlanResponse"
+                  },
+                  "type": "array",
+                  "title": "Planning"
+                },
+                "metrics": {
+                  "items": {
+                    "$ref": "#/components/schemas/MetricResponse"
+                  },
+                  "type": "array",
+                  "title": "Metrics"
+                },
+                "differences": {
+                  "items": {
+                    "$ref": "#/components/schemas/DifferenceResponse"
+                  },
+                  "type": "array",
+                  "title": "Differences"
+                },
+                "assumptions": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Assumptions"
+                },
+                "provenance": {
+                  "$ref": "#/components/schemas/Provenance"
+                },
+                "new_forward_holdout": {
+                  "type": "boolean",
+                  "const": false,
+                  "title": "New Forward Holdout",
+                  "default": false
+                },
+                "automatically_approved": {
+                  "type": "boolean",
+                  "const": false,
+                  "title": "Automatically Approved",
+                  "default": false
+                },
+                "requires_human_approval": {
+                  "type": "boolean",
+                  "const": true,
+                  "title": "Requires Human Approval",
+                  "default": true
+                },
+                "simulation_only": {
+                  "type": "boolean",
+                  "const": true,
+                  "title": "Simulation Only",
+                  "default": true
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "scenario_id",
+                "seed",
+                "repeats",
+                "capacity",
+                "risk_offset",
+                "common_shock",
+                "service_scale",
+                "planning",
+                "metrics",
+                "differences",
+                "assumptions",
+                "provenance"
+              ],
+              "title": "SimulationResponse"
+            },
+            "SlotResponse": {
+              "properties": {
+                "start": {
+                  "type": "string",
+                  "format": "date-time",
+                  "title": "Start"
+                },
+                "end": {
+                  "type": "string",
+                  "format": "date-time",
+                  "title": "End"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "occupied",
+                    "free",
+                    "past"
+                  ],
+                  "title": "Status"
+                },
+                "booking_count": {
+                  "type": "integer",
+                  "title": "Booking Count"
+                },
+                "available_for_booking": {
+                  "type": "boolean",
+                  "title": "Available For Booking"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "start",
+                "end",
+                "status",
+                "booking_count",
+                "available_for_booking"
+              ],
+              "title": "SlotResponse"
+            },
+            "TimeWindow": {
+              "properties": {
+                "start": {
+                  "type": "string",
+                  "format": "date-time",
+                  "title": "Start"
+                },
+                "end": {
+                  "type": "string",
+                  "format": "date-time",
+                  "title": "End"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "start",
+                "end"
+              ],
+              "title": "TimeWindow"
+            }
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/docs",
+      "request": null,
+      "status": 200,
+      "response": {
+        "html_contains_swagger": true
+      }
+    }
+  ]
+}

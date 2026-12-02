@@ -1,0 +1,22 @@
+{
+  "contract_status": "onerilen",
+  "scope": "independent-day-v1",
+  "metrics": {
+    "kapasite_kullanim_orani": "oran",
+    "bos_doktor_dk": "dakika",
+    "cakisma_sayisi": "adet",
+    "cakisma_orani": "oran",
+    "fazla_mesai_dk": "dakika",
+    "ortalama_bekleme_dk": "dakika",
+    "toplam_bekleme_dk": "dakika",
+    "katilan_hasta": "adet",
+    "yedek_oneri_sayisi": "adet",
+    "atanamayan_talep": "adet",
+    "planli_cakisma_cifti": "adet",
+    "ayni_saat_cift_gelme": "adet",
+    "demo_maliyet": "soyut_maliyet_puani"
+  },
+  "scheduled_occupancy": "oran",
+  "pressure": "beklenen_katilim_toplami",
+  "probability": "olasilik_0_1"
+}

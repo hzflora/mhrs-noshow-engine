@@ -1,0 +1,8 @@
+{
+  "command": "pwsh -NoProfile -File integration/demo_requests.ps1 -IncludeDemo",
+  "exit_code": 0,
+  "output_characters": 104605,
+  "stderr": "",
+  "uvicorn_stopped": true,
+  "base_url": "http://127.0.0.1:8000"
+}

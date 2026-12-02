@@ -1,0 +1,976 @@
+{
+  "schema_version": "mhrs-api/v1",
+  "scenario_id": "independent-day-v1",
+  "seed": 42,
+  "repeats": 100,
+  "capacity": 1,
+  "risk_offset": 0.0,
+  "common_shock": 0.0,
+  "service_scale": 1.0,
+  "planning": [
+    {
+      "strategy": "A",
+      "proposals": [
+        {
+          "request_id": "Q01",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T08:30:00+03:00",
+            "end": "2030-01-07T08:45:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.4,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q02",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T09:15:00+03:00",
+            "end": "2030-01-07T09:30:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.9,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q03",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T10:30:00+03:00",
+            "end": "2030-01-07T10:45:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.05,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q04",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T13:45:00+03:00",
+            "end": "2030-01-07T14:00:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.9,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q05",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T15:15:00+03:00",
+            "end": "2030-01-07T15:30:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.0999999999999996,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        }
+      ],
+      "unassigned_count": 3
+    },
+    {
+      "strategy": "B",
+      "proposals": [
+        {
+          "request_id": "Q01",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T10:30:00+03:00",
+            "end": "2030-01-07T10:45:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.05,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q02",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T15:15:00+03:00",
+            "end": "2030-01-07T15:30:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.0999999999999996,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q03",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T08:30:00+03:00",
+            "end": "2030-01-07T08:45:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.4,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q04",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T09:15:00+03:00",
+            "end": "2030-01-07T09:30:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.9,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q05",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T13:45:00+03:00",
+            "end": "2030-01-07T14:00:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.9,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        }
+      ],
+      "unassigned_count": 3
+    },
+    {
+      "strategy": "C",
+      "proposals": [
+        {
+          "request_id": "Q01",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T10:30:00+03:00",
+            "end": "2030-01-07T10:45:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.05,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q02",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T15:15:00+03:00",
+            "end": "2030-01-07T15:30:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.0999999999999996,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q03",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T08:30:00+03:00",
+            "end": "2030-01-07T08:45:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.4,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q04",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T09:15:00+03:00",
+            "end": "2030-01-07T09:30:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.9,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q05",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T13:45:00+03:00",
+            "end": "2030-01-07T14:00:00+03:00"
+          },
+          "kind": "NORMAL",
+          "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Komşu randevuların beklenen katılım yükü düşük olan boş saat önce; küresel optimum değildir.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": 2.9,
+          "pair_analysis": null,
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q06",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T08:15:00+03:00",
+            "end": "2030-01-07T08:30:00+03:00"
+          },
+          "kind": "YEDEK_SIMULASYON",
+          "reason": "Yalnız deneysel taslak; mevcut randevu değiştirilmedi. En kötü birlikte gelme sınırı ve demo maliyeti kontrol edildi. İnsan onayı gerekli; otomatik onay verilmedi.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": null,
+          "pair_analysis": {
+            "both_show": 0.18999999999999995,
+            "exactly_one": 0.77,
+            "neither_show": 0.040000000000000036,
+            "joint_upper": 0.19999999999999996,
+            "expected_cost": 7.724999999999998,
+            "cost_difference": -4.275000000000002,
+            "independence_assumed": true,
+            "costs_are_demo": true
+          },
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        },
+        {
+          "request_id": "Q07",
+          "doctor_id": 1,
+          "window": {
+            "start": "2030-01-07T10:00:00+03:00",
+            "end": "2030-01-07T10:15:00+03:00"
+          },
+          "kind": "YEDEK_SIMULASYON",
+          "reason": "Yalnız deneysel taslak; mevcut randevu değiştirilmedi. En kötü birlikte gelme sınırı ve demo maliyeti kontrol edildi. İnsan onayı gerekli; otomatik onay verilmedi.",
+          "provenance": {
+            "source": "senaryo",
+            "data_source": "bagimsiz_fixture",
+            "data_time": null,
+            "decision_time": "2030-01-06T08:00:00+03:00",
+            "timezone": "Europe/Istanbul",
+            "model_version": null,
+            "simulation_only": true
+          },
+          "pressure": null,
+          "pair_analysis": {
+            "both_show": 0.17999999999999997,
+            "exactly_one": 0.7400000000000001,
+            "neither_show": 0.07999999999999999,
+            "joint_upper": 0.19999999999999996,
+            "expected_cost": 7.9499999999999975,
+            "cost_difference": -4.0500000000000025,
+            "independence_assumed": true,
+            "costs_are_demo": true
+          },
+          "requires_human_approval": true,
+          "automatically_approved": false,
+          "simulation_only": true
+        }
+      ],
+      "unassigned_count": 1
+    }
+  ],
+  "metrics": [
+    {
+      "strateji": "A",
+      "metrik": "kapasite_kullanim_orani",
+      "ortalama": 0.6675714285714285,
+      "mc_standart_hata": 0.008731915079787862,
+      "gun_p05": 0.5285714285714286,
+      "gun_p95": 0.8075
+    },
+    {
+      "strateji": "A",
+      "metrik": "bos_doktor_dk",
+      "ortalama": 139.62,
+      "mc_standart_hata": 3.667404333510903,
+      "gun_p05": 80.85,
+      "gun_p95": 198.0
+    },
+    {
+      "strateji": "A",
+      "metrik": "cakisma_sayisi",
+      "ortalama": 4.68,
+      "mc_standart_hata": 0.3770914740457278,
+      "gun_p05": 0.0,
+      "gun_p95": 11.0
+    },
+    {
+      "strateji": "A",
+      "metrik": "cakisma_orani",
+      "ortalama": 0.2511693895517594,
+      "mc_standart_hata": 0.018874955517518048,
+      "gun_p05": 0.0,
+      "gun_p95": 0.5789473684210527
+    },
+    {
+      "strateji": "A",
+      "metrik": "fazla_mesai_dk",
+      "ortalama": 1.5,
+      "mc_standart_hata": 0.2645751311064591,
+      "gun_p05": 0.0,
+      "gun_p95": 6.0
+    },
+    {
+      "strateji": "A",
+      "metrik": "ortalama_bekleme_dk",
+      "ortalama": 2.436181927794241,
+      "mc_standart_hata": 0.29756693861191824,
+      "gun_p05": 0.0,
+      "gun_p95": 9.557655502392343
+    },
+    {
+      "strateji": "A",
+      "metrik": "toplam_bekleme_dk",
+      "ortalama": 45.6,
+      "mc_standart_hata": 5.798902717521025,
+      "gun_p05": 0.0,
+      "gun_p95": 186.29999999999998
+    },
+    {
+      "strateji": "A",
+      "metrik": "katilan_hasta",
+      "ortalama": 17.93,
+      "mc_standart_hata": 0.20949916226538706,
+      "gun_p05": 14.0,
+      "gun_p95": 21.0
+    },
+    {
+      "strateji": "A",
+      "metrik": "yedek_oneri_sayisi",
+      "ortalama": 0.0,
+      "mc_standart_hata": 0.0,
+      "gun_p05": 0.0,
+      "gun_p95": 0.0
+    },
+    {
+      "strateji": "A",
+      "metrik": "atanamayan_talep",
+      "ortalama": 3.0,
+      "mc_standart_hata": 0.0,
+      "gun_p05": 3.0,
+      "gun_p95": 3.0
+    },
+    {
+      "strateji": "A",
+      "metrik": "planli_cakisma_cifti",
+      "ortalama": 0.0,
+      "mc_standart_hata": 0.0,
+      "gun_p05": 0.0,
+      "gun_p95": 0.0
+    },
+    {
+      "strateji": "A",
+      "metrik": "ayni_saat_cift_gelme",
+      "ortalama": 0.0,
+      "mc_standart_hata": 0.0,
+      "gun_p05": 0.0,
+      "gun_p95": 0.0
+    },
+    {
+      "strateji": "A",
+      "metrik": "demo_maliyet",
+      "ortalama": 234.12,
+      "mc_standart_hata": 6.217083502151733,
+      "gun_p05": 147.0,
+      "gun_p95": 358.72499999999997
+    },
+    {
+      "strateji": "B",
+      "metrik": "kapasite_kullanim_orani",
+      "ortalama": 0.6665714285714286,
+      "mc_standart_hata": 0.008658099566622298,
+      "gun_p05": 0.5285714285714286,
+      "gun_p95": 0.8075
+    },
+    {
+      "strateji": "B",
+      "metrik": "bos_doktor_dk",
+      "ortalama": 140.04,
+      "mc_standart_hata": 3.6364018179813655,
+      "gun_p05": 80.85,
+      "gun_p95": 198.0
+    },
+    {
+      "strateji": "B",
+      "metrik": "cakisma_sayisi",
+      "ortalama": 4.76,
+      "mc_standart_hata": 0.33728565958489276,
+      "gun_p05": 0.0,
+      "gun_p95": 11.0
+    },
+    {
+      "strateji": "B",
+      "metrik": "cakisma_orani",
+      "ortalama": 0.2584625492382761,
+      "mc_standart_hata": 0.016886868375716547,
+      "gun_p05": 0.0,
+      "gun_p95": 0.5510714285714285
+    },
+    {
+      "strateji": "B",
+      "metrik": "fazla_mesai_dk",
+      "ortalama": 1.92,
+      "mc_standart_hata": 0.35296149674124255,
+      "gun_p05": 0.0,
+      "gun_p95": 6.0
+    },
+    {
+      "strateji": "B",
+      "metrik": "ortalama_bekleme_dk",
+      "ortalama": 2.6650154484822846,
+      "mc_standart_hata": 0.3654225831766111,
+      "gun_p05": 0.0,
+      "gun_p95": 10.255347593582886
+    },
+    {
+      "strateji": "B",
+      "metrik": "toplam_bekleme_dk",
+      "ortalama": 49.8,
+      "mc_standart_hata": 7.153130274730967,
+      "gun_p05": 0.0,
+      "gun_p95": 196.94999999999987
+    },
+    {
+      "strateji": "B",
+      "metrik": "katilan_hasta",
+      "ortalama": 17.93,
+      "mc_standart_hata": 0.20949916226538706,
+      "gun_p05": 14.0,
+      "gun_p95": 21.0
+    },
+    {
+      "strateji": "B",
+      "metrik": "yedek_oneri_sayisi",
+      "ortalama": 0.0,
+      "mc_standart_hata": 0.0,
+      "gun_p05": 0.0,
+      "gun_p95": 0.0
+    },
+    {
+      "strateji": "B",
+      "metrik": "atanamayan_talep",
+      "ortalama": 3.0,
+      "mc_standart_hata": 0.0,
+      "gun_p05": 3.0,
+      "gun_p95": 3.0
+    },
+    {
+      "strateji": "B",
+      "metrik": "planli_cakisma_cifti",
+      "ortalama": 0.0,
+      "mc_standart_hata": 0.0,
+      "gun_p05": 0.0,
+      "gun_p95": 0.0
+    },
+    {
+      "strateji": "B",
+      "metrik": "ayni_saat_cift_gelme",
+      "ortalama": 0.0,
+      "mc_standart_hata": 0.0,
+      "gun_p05": 0.0,
+      "gun_p95": 0.0
+    },
+    {
+      "strateji": "B",
+      "metrik": "demo_maliyet",
+      "ortalama": 238.26,
+      "mc_standart_hata": 6.650520143704414,
+      "gun_p05": 152.7,
+      "gun_p95": 361.79999999999995
+    },
+    {
+      "strateji": "C",
+      "metrik": "kapasite_kullanim_orani",
+      "ortalama": 0.7351428571428572,
+      "mc_standart_hata": 0.008944894170722056,
+      "gun_p05": 0.5850000000000001,
+      "gun_p95": 0.8642857142857143
+    },
+    {
+      "strateji": "C",
+      "metrik": "bos_doktor_dk",
+      "ortalama": 111.24,
+      "mc_standart_hata": 3.7568555517032634,
+      "gun_p05": 57.0,
+      "gun_p95": 174.29999999999998
+    },
+    {
+      "strateji": "C",
+      "metrik": "cakisma_sayisi",
+      "ortalama": 7.5,
+      "mc_standart_hata": 0.4250965428077141,
+      "gun_p05": 1.9500000000000002,
+      "gun_p95": 15.049999999999997
+    },
+    {
+      "strateji": "C",
+      "metrik": "cakisma_orani",
+      "ortalama": 0.3705490042435391,
+      "mc_standart_hata": 0.019114509508049084,
+      "gun_p05": 0.10294117647058824,
+      "gun_p95": 0.7086309523809524
+    },
+    {
+      "strateji": "C",
+      "metrik": "fazla_mesai_dk",
+      "ortalama": 1.92,
+      "mc_standart_hata": 0.35296149674124255,
+      "gun_p05": 0.0,
+      "gun_p95": 6.0
+    },
+    {
+      "strateji": "C",
+      "metrik": "ortalama_bekleme_dk",
+      "ortalama": 4.5536228655077595,
+      "mc_standart_hata": 0.47152678389709896,
+      "gun_p05": 0.5876470588235294,
+      "gun_p95": 11.885714285714284
+    },
+    {
+      "strateji": "C",
+      "metrik": "toplam_bekleme_dk",
+      "ortalama": 93.03,
+      "mc_standart_hata": 9.886675606363069,
+      "gun_p05": 8.850000000000001,
+      "gun_p95": 249.59999999999997
+    },
+    {
+      "strateji": "C",
+      "metrik": "katilan_hasta",
+      "ortalama": 19.75,
+      "mc_standart_hata": 0.21573225081198227,
+      "gun_p05": 16.0,
+      "gun_p95": 23.0
+    },
+    {
+      "strateji": "C",
+      "metrik": "yedek_oneri_sayisi",
+      "ortalama": 2.0,
+      "mc_standart_hata": 0.0,
+      "gun_p05": 2.0,
+      "gun_p95": 2.0
+    },
+    {
+      "strateji": "C",
+      "metrik": "atanamayan_talep",
+      "ortalama": 1.0,
+      "mc_standart_hata": 0.0,
+      "gun_p05": 1.0,
+      "gun_p95": 1.0
+    },
+    {
+      "strateji": "C",
+      "metrik": "planli_cakisma_cifti",
+      "ortalama": 2.0,
+      "mc_standart_hata": 0.0,
+      "gun_p05": 2.0,
+      "gun_p95": 2.0
+    },
+    {
+      "strateji": "C",
+      "metrik": "ayni_saat_cift_gelme",
+      "ortalama": 0.39,
+      "mc_standart_hata": 0.05298179599702814,
+      "gun_p05": 0.0,
+      "gun_p95": 1.0
+    },
+    {
+      "strateji": "C",
+      "metrik": "demo_maliyet",
+      "ortalama": 272.175,
+      "mc_standart_hata": 8.779583107725248,
+      "gun_p05": 167.7,
+      "gun_p95": 415.72499999999997
+    }
+  ],
+  "differences": [
+    {
+      "strateji": "B-A",
+      "metrik": "kapasite_kullanim_orani",
+      "ortalama_fark": -0.0009999999999999976,
+      "mc_alt95": -0.0020902617608036605,
+      "mc_ust95": 9.02617608036652e-05
+    },
+    {
+      "strateji": "B-A",
+      "metrik": "bos_doktor_dk",
+      "ortalama_fark": 0.42,
+      "mc_alt95": -0.03790993953753896,
+      "mc_ust95": 0.8779099395375389
+    },
+    {
+      "strateji": "B-A",
+      "metrik": "cakisma_sayisi",
+      "ortalama_fark": 0.08,
+      "mc_alt95": -0.31953009974976926,
+      "mc_ust95": 0.4795300997497693
+    },
+    {
+      "strateji": "B-A",
+      "metrik": "cakisma_orani",
+      "ortalama_fark": 0.0072931596865168005,
+      "mc_alt95": -0.01564514167884104,
+      "mc_ust95": 0.030231461051874645
+    },
+    {
+      "strateji": "B-A",
+      "metrik": "fazla_mesai_dk",
+      "ortalama_fark": 0.42,
+      "mc_alt95": -0.03790993953753896,
+      "mc_ust95": 0.8779099395375389
+    },
+    {
+      "strateji": "B-A",
+      "metrik": "ortalama_bekleme_dk",
+      "ortalama_fark": 0.2288335206880435,
+      "mc_alt95": -0.05638294062311508,
+      "mc_ust95": 0.514049981999202
+    },
+    {
+      "strateji": "B-A",
+      "metrik": "toplam_bekleme_dk",
+      "ortalama_fark": 4.2,
+      "mc_alt95": -1.1526957014879224,
+      "mc_ust95": 9.552695701487924
+    },
+    {
+      "strateji": "B-A",
+      "metrik": "katilan_hasta",
+      "ortalama_fark": 0.0,
+      "mc_alt95": 0.0,
+      "mc_ust95": 0.0
+    },
+    {
+      "strateji": "B-A",
+      "metrik": "yedek_oneri_sayisi",
+      "ortalama_fark": 0.0,
+      "mc_alt95": 0.0,
+      "mc_ust95": 0.0
+    },
+    {
+      "strateji": "B-A",
+      "metrik": "atanamayan_talep",
+      "ortalama_fark": 0.0,
+      "mc_alt95": 0.0,
+      "mc_ust95": 0.0
+    },
+    {
+      "strateji": "B-A",
+      "metrik": "planli_cakisma_cifti",
+      "ortalama_fark": 0.0,
+      "mc_alt95": 0.0,
+      "mc_ust95": 0.0
+    },
+    {
+      "strateji": "B-A",
+      "metrik": "ayni_saat_cift_gelme",
+      "ortalama_fark": 0.0,
+      "mc_alt95": 0.0,
+      "mc_ust95": 0.0
+    },
+    {
+      "strateji": "B-A",
+      "metrik": "demo_maliyet",
+      "ortalama_fark": 4.14,
+      "mc_alt95": -3.5505873576375517,
+      "mc_ust95": 11.830587357637551
+    },
+    {
+      "strateji": "C-A",
+      "metrik": "kapasite_kullanim_orani",
+      "ortalama_fark": 0.06757142857142857,
+      "mc_alt95": 0.06403180238560703,
+      "mc_ust95": 0.07111105475725012
+    },
+    {
+      "strateji": "C-A",
+      "metrik": "bos_doktor_dk",
+      "ortalama_fark": -28.38,
+      "mc_alt95": -29.866642998045045,
+      "mc_ust95": -26.893357001954953
+    },
+    {
+      "strateji": "C-A",
+      "metrik": "cakisma_sayisi",
+      "ortalama_fark": 2.82,
+      "mc_alt95": 2.2824156147048806,
+      "mc_ust95": 3.357584385295119
+    },
+    {
+      "strateji": "C-A",
+      "metrik": "cakisma_orani",
+      "ortalama_fark": 0.11937961469177985,
+      "mc_alt95": 0.09153864905691182,
+      "mc_ust95": 0.1472205803266479
+    },
+    {
+      "strateji": "C-A",
+      "metrik": "fazla_mesai_dk",
+      "ortalama_fark": 0.42,
+      "mc_alt95": -0.03790993953753896,
+      "mc_ust95": 0.8779099395375389
+    },
+    {
+      "strateji": "C-A",
+      "metrik": "ortalama_bekleme_dk",
+      "ortalama_fark": 2.117440937713518,
+      "mc_alt95": 1.468832755328307,
+      "mc_ust95": 2.7660491200987294
+    },
+    {
+      "strateji": "C-A",
+      "metrik": "toplam_bekleme_dk",
+      "ortalama_fark": 47.43,
+      "mc_alt95": 34.01901208221747,
+      "mc_ust95": 60.84098791778253
+    },
+    {
+      "strateji": "C-A",
+      "metrik": "katilan_hasta",
+      "ortalama_fark": 1.82,
+      "mc_alt95": 1.7443199077455878,
+      "mc_ust95": 1.8956800922544124
+    },
+    {
+      "strateji": "C-A",
+      "metrik": "yedek_oneri_sayisi",
+      "ortalama_fark": 2.0,
+      "mc_alt95": 2.0,
+      "mc_ust95": 2.0
+    },
+    {
+      "strateji": "C-A",
+      "metrik": "atanamayan_talep",
+      "ortalama_fark": -2.0,
+      "mc_alt95": -2.0,
+      "mc_ust95": -2.0
+    },
+    {
+      "strateji": "C-A",
+      "metrik": "planli_cakisma_cifti",
+      "ortalama_fark": 2.0,
+      "mc_alt95": 2.0,
+      "mc_ust95": 2.0
+    },
+    {
+      "strateji": "C-A",
+      "metrik": "ayni_saat_cift_gelme",
+      "ortalama_fark": 0.39,
+      "mc_alt95": 0.28615567984582485,
+      "mc_ust95": 0.4938443201541752
+    },
+    {
+      "strateji": "C-A",
+      "metrik": "demo_maliyet",
+      "ortalama_fark": 38.055,
+      "mc_alt95": 25.178011880807755,
+      "mc_ust95": 50.93198811919224
+    }
+  ],
+  "assumptions": [
+    "Bağımsız fixture; DB/test kohortu kullanılmadı. Riskler senaryo girdisidir.",
+    "Planlar çekilişten önce üretildi; stratejiler ortak rastgele sayılar kullanır.",
+    "Hizmet slotun 0.8/1.0/1.4 katı (0.25/0.50/0.25), sonra service_scale uygulanır.",
+    "common_shock=0 bağımsız katılım; pozitif değer ortak gün şoku karışımıdır.",
+    "capacity=2 iki sanal hekimdir; kaynak doktor kaydı değiştirilmez.",
+    "C deneysel yedek taslağıdır; bütün öneriler insan onayı ister.",
+    "Maliyetler demo birimleridir; klinik başarı kanıtı değildir."
+  ],
+  "provenance": {
+    "source": "senaryo",
+    "data_source": "bagimsiz_fixture",
+    "data_time": null,
+    "decision_time": "2030-01-06T08:00:00+03:00",
+    "timezone": "Europe/Istanbul",
+    "model_version": null,
+    "simulation_only": true
+  },
+  "new_forward_holdout": false,
+  "automatically_approved": false,
+  "requires_human_approval": true,
+  "simulation_only": true
+}

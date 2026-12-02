@@ -1,0 +1,1796 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MHRS No-Show ve Çizelgeleme Demo API",
+    "description": "Önerilen grup 5/6 sözleşmesi. Yalnız sentetik eğitim/simülasyon; hiçbir randevu yazılmaz veya otomatik onaylanmaz.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Sağlık"
+        ],
+        "summary": "Servis canlılığı ve ayrı sistem/veri zamanı",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/model/info": {
+      "get": {
+        "tags": [
+          "Model"
+        ],
+        "summary": "Mevcut model ve demo sınırları",
+        "operationId": "model_info_api_v1_model_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelInfoResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/appointments/{appointment_id}/risk": {
+      "get": {
+        "tags": [
+          "Model"
+        ],
+        "summary": "Bilinen veya açıkça bilinmeyen randevu riski",
+        "operationId": "appointment_risk_api_v1_appointments__appointment_id__risk_get",
+        "parameters": [
+          {
+            "name": "appointment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "title": "Appointment Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/v1/doctors/{doctor_id}/schedule": {
+      "get": {
+        "tags": [
+          "Çizelgeleme"
+        ],
+        "summary": "Salt okunur doktor-gün takvimi",
+        "operationId": "schedule_api_v1_doctors__doctor_id__schedule_get",
+        "parameters": [
+          {
+            "name": "doctor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "title": "Doctor Id"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/v1/scheduling/recommendations": {
+      "post": {
+        "tags": [
+          "Çizelgeleme"
+        ],
+        "summary": "Normal alternatifler veya sıralı batch taslakları",
+        "operationId": "recommendations_api_v1_scheduling_recommendations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/simulations/compare": {
+      "post": {
+        "tags": [
+          "Simülasyon"
+        ],
+        "summary": "Açık bağımsız fixture üzerinde A/B/C karşılaştırması",
+        "operationId": "simulations_api_v1_simulations_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CandidateReference": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Request Id"
+          },
+          "patient_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Patient Id"
+          },
+          "duration_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 120.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Minutes"
+          },
+          "allowed_window": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TimeWindow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "patient_id"
+        ],
+        "title": "CandidateReference"
+      },
+      "CapacityResponse": {
+        "properties": {
+          "computed_slots": {
+            "type": "integer",
+            "title": "Computed Slots"
+          },
+          "declared_slots": {
+            "type": "integer",
+            "title": "Declared Slots"
+          },
+          "declared_capacity_matches": {
+            "type": "boolean",
+            "title": "Declared Capacity Matches"
+          },
+          "active_bookings": {
+            "type": "integer",
+            "title": "Active Bookings"
+          },
+          "cancelled_bookings": {
+            "type": "integer",
+            "title": "Cancelled Bookings"
+          },
+          "occupied_slots": {
+            "type": "integer",
+            "title": "Occupied Slots"
+          },
+          "free_slots": {
+            "type": "integer",
+            "title": "Free Slots"
+          },
+          "scheduled_occupancy": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheduled Occupancy"
+          },
+          "conflict_count": {
+            "type": "integer",
+            "title": "Conflict Count"
+          },
+          "outside_or_off_grid_count": {
+            "type": "integer",
+            "title": "Outside Or Off Grid Count"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "computed_slots",
+          "declared_slots",
+          "declared_capacity_matches",
+          "active_bookings",
+          "cancelled_bookings",
+          "occupied_slots",
+          "free_slots",
+          "scheduled_occupancy",
+          "conflict_count",
+          "outside_or_off_grid_count"
+        ],
+        "title": "CapacityResponse"
+      },
+      "DifferenceResponse": {
+        "properties": {
+          "strateji": {
+            "type": "string",
+            "title": "Strateji"
+          },
+          "metrik": {
+            "type": "string",
+            "title": "Metrik"
+          },
+          "ortalama_fark": {
+            "type": "number",
+            "title": "Ortalama Fark"
+          },
+          "mc_alt95": {
+            "type": "number",
+            "title": "Mc Alt95"
+          },
+          "mc_ust95": {
+            "type": "number",
+            "title": "Mc Ust95"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "strateji",
+          "metrik",
+          "ortalama_fark",
+          "mc_alt95",
+          "mc_ust95"
+        ],
+        "title": "DifferenceResponse"
+      },
+      "ErrorContent": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "type": "array",
+            "title": "Details"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorContent"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "location": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "location",
+          "message",
+          "type"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorContent"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service",
+            "default": "mhrs-noshow"
+          },
+          "system_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "System Time"
+          },
+          "data_snapshot_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Snapshot Time"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone",
+            "default": "Europe/Istanbul"
+          },
+          "model_loaded": {
+            "type": "boolean",
+            "title": "Model Loaded"
+          },
+          "database_ready": {
+            "type": "boolean",
+            "title": "Database Ready"
+          },
+          "simulation_only": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulation Only",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "system_time",
+          "data_snapshot_time",
+          "model_loaded",
+          "database_ready"
+        ],
+        "title": "HealthResponse"
+      },
+      "MetricResponse": {
+        "properties": {
+          "strateji": {
+            "type": "string",
+            "title": "Strateji"
+          },
+          "metrik": {
+            "type": "string",
+            "title": "Metrik"
+          },
+          "ortalama": {
+            "type": "number",
+            "title": "Ortalama"
+          },
+          "mc_standart_hata": {
+            "type": "number",
+            "title": "Mc Standart Hata"
+          },
+          "gun_p05": {
+            "type": "number",
+            "title": "Gun P05"
+          },
+          "gun_p95": {
+            "type": "number",
+            "title": "Gun P95"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "strateji",
+          "metrik",
+          "ortalama",
+          "mc_standart_hata",
+          "gun_p05",
+          "gun_p95"
+        ],
+        "title": "MetricResponse"
+      },
+      "ModelInfoResponse": {
+        "properties": {
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "supported_features": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supported Features"
+          },
+          "prediction_horizon_hours": {
+            "type": "integer",
+            "const": 24,
+            "title": "Prediction Horizon Hours"
+          },
+          "risk_labels": {
+            "$ref": "#/components/schemas/RiskLabels"
+          },
+          "evaluation_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluation Date"
+          },
+          "contract_status": {
+            "type": "string",
+            "const": "onerilen",
+            "title": "Contract Status",
+            "default": "onerilen"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model_version",
+          "model_name",
+          "supported_features",
+          "prediction_horizon_hours",
+          "risk_labels",
+          "evaluation_date",
+          "limitations",
+          "provenance"
+        ],
+        "title": "ModelInfoResponse"
+      },
+      "PairResponse": {
+        "properties": {
+          "both_show": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Both Show"
+          },
+          "exactly_one": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Exactly One"
+          },
+          "neither_show": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Neither Show"
+          },
+          "joint_upper": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Joint Upper"
+          },
+          "expected_cost": {
+            "type": "number",
+            "title": "Expected Cost"
+          },
+          "cost_difference": {
+            "type": "number",
+            "title": "Cost Difference"
+          },
+          "independence_assumed": {
+            "type": "boolean",
+            "title": "Independence Assumed"
+          },
+          "costs_are_demo": {
+            "type": "boolean",
+            "const": true,
+            "title": "Costs Are Demo",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "both_show",
+          "exactly_one",
+          "neither_show",
+          "joint_upper",
+          "expected_cost",
+          "cost_difference",
+          "independence_assumed"
+        ],
+        "title": "PairResponse"
+      },
+      "ProposalResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "doctor_id": {
+            "type": "integer",
+            "title": "Doctor Id"
+          },
+          "window": {
+            "$ref": "#/components/schemas/TimeWindow"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "NORMAL",
+              "YEDEK_SIMULASYON"
+            ],
+            "title": "Kind"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          },
+          "pressure": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pressure"
+          },
+          "pair_analysis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PairResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requires_human_approval": {
+            "type": "boolean",
+            "const": true,
+            "title": "Requires Human Approval",
+            "default": true
+          },
+          "automatically_approved": {
+            "type": "boolean",
+            "const": false,
+            "title": "Automatically Approved",
+            "default": false
+          },
+          "simulation_only": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulation Only",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "doctor_id",
+          "window",
+          "kind",
+          "reason",
+          "provenance"
+        ],
+        "title": "ProposalResponse"
+      },
+      "Provenance": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "model",
+              "senaryo",
+              "bilinmiyor"
+            ],
+            "title": "Source"
+          },
+          "data_source": {
+            "type": "string",
+            "enum": [
+              "sqlite_sentetik",
+              "bagimsiz_fixture"
+            ],
+            "title": "Data Source"
+          },
+          "data_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Time"
+          },
+          "decision_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Time"
+          },
+          "timezone": {
+            "type": "string",
+            "const": "Europe/Istanbul",
+            "title": "Timezone",
+            "default": "Europe/Istanbul"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "simulation_only": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulation Only",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "data_source",
+          "data_time",
+          "decision_time"
+        ],
+        "title": "Provenance"
+      },
+      "RecommendationRequest": {
+        "properties": {
+          "patient_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patient Id"
+          },
+          "candidates": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/CandidateReference"
+                },
+                "type": "array",
+                "maxItems": 20,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidates"
+          },
+          "doctor_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Doctor Id"
+          },
+          "branch_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Branch Id"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "decision_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Decision Time"
+          },
+          "duration_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 120.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Minutes"
+          },
+          "allowed_window": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TimeWindow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "risk_aware": {
+            "type": "boolean",
+            "title": "Risk Aware",
+            "default": true
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 10
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "doctor_id",
+          "branch_id",
+          "date",
+          "decision_time"
+        ],
+        "title": "RecommendationRequest"
+      },
+      "RecommendationResponse": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "alternatives",
+              "batch_plan"
+            ],
+            "title": "Mode"
+          },
+          "proposals": {
+            "items": {
+              "$ref": "#/components/schemas/ProposalResponse"
+            },
+            "type": "array",
+            "title": "Proposals"
+          },
+          "unassigned_request_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unassigned Request Ids"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          },
+          "automatically_approved": {
+            "type": "boolean",
+            "const": false,
+            "title": "Automatically Approved",
+            "default": false
+          },
+          "requires_human_approval": {
+            "type": "boolean",
+            "const": true,
+            "title": "Requires Human Approval",
+            "default": true
+          },
+          "simulation_only": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulation Only",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "proposals",
+          "unassigned_request_ids",
+          "reason",
+          "provenance"
+        ],
+        "title": "RecommendationResponse"
+      },
+      "RiskLabels": {
+        "properties": {
+          "low_threshold": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Low Threshold"
+          },
+          "high_threshold": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "High Threshold"
+          },
+          "low_label": {
+            "type": "string",
+            "title": "Low Label"
+          },
+          "medium_label": {
+            "type": "string",
+            "title": "Medium Label"
+          },
+          "high_label": {
+            "type": "string",
+            "title": "High Label"
+          },
+          "clinically_validated": {
+            "type": "boolean",
+            "const": false,
+            "title": "Clinically Validated",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "low_threshold",
+          "high_threshold",
+          "low_label",
+          "medium_label",
+          "high_label"
+        ],
+        "title": "RiskLabels"
+      },
+      "RiskResponse": {
+        "properties": {
+          "appointment_id": {
+            "type": "integer",
+            "title": "Appointment Id"
+          },
+          "prediction_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Prediction Time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "known",
+              "risk_unknown"
+            ],
+            "title": "Status"
+          },
+          "probability": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probability"
+          },
+          "risk_level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Level"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "reason_code": {
+            "type": "string",
+            "title": "Reason Code"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "appointment_id",
+          "prediction_time",
+          "status",
+          "probability",
+          "risk_level",
+          "model_version",
+          "reason_code",
+          "reason",
+          "provenance"
+        ],
+        "title": "RiskResponse"
+      },
+      "ScheduleResponse": {
+        "properties": {
+          "doctor_id": {
+            "type": "integer",
+            "title": "Doctor Id"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "working": {
+            "type": "boolean",
+            "title": "Working"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          },
+          "hours": {
+            "$ref": "#/components/schemas/TimeWindow"
+          },
+          "breaks": {
+            "items": {
+              "$ref": "#/components/schemas/TimeWindow"
+            },
+            "type": "array",
+            "title": "Breaks"
+          },
+          "slot_minutes": {
+            "type": "integer",
+            "title": "Slot Minutes"
+          },
+          "capacity": {
+            "$ref": "#/components/schemas/CapacityResponse"
+          },
+          "slots": {
+            "items": {
+              "$ref": "#/components/schemas/SlotResponse"
+            },
+            "type": "array",
+            "title": "Slots"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "doctor_id",
+          "date",
+          "working",
+          "active",
+          "hours",
+          "breaks",
+          "slot_minutes",
+          "capacity",
+          "slots",
+          "reason",
+          "provenance"
+        ],
+        "title": "ScheduleResponse"
+      },
+      "SimulationPlanResponse": {
+        "properties": {
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ],
+            "title": "Strategy"
+          },
+          "proposals": {
+            "items": {
+              "$ref": "#/components/schemas/ProposalResponse"
+            },
+            "type": "array",
+            "title": "Proposals"
+          },
+          "unassigned_count": {
+            "type": "integer",
+            "title": "Unassigned Count"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "strategy",
+          "proposals",
+          "unassigned_count"
+        ],
+        "title": "SimulationPlanResponse"
+      },
+      "SimulationRequest": {
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "const": "independent-day-v1",
+            "title": "Scenario Id"
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 42
+          },
+          "repeats": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 2.0,
+            "title": "Repeats",
+            "default": 100
+          },
+          "risk_offset": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": -1.0,
+            "title": "Risk Offset",
+            "default": 0.0
+          },
+          "capacity": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 1.0,
+            "title": "Capacity",
+            "default": 1
+          },
+          "common_shock": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Common Shock",
+            "default": 0.0
+          },
+          "service_scale": {
+            "type": "number",
+            "maximum": 2.0,
+            "minimum": 0.5,
+            "title": "Service Scale",
+            "default": 1.0
+          },
+          "candidate_order": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Q01",
+                    "Q02",
+                    "Q03",
+                    "Q04",
+                    "Q05",
+                    "Q06",
+                    "Q07",
+                    "Q08"
+                  ]
+                },
+                "type": "array",
+                "maxItems": 8,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Order"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id"
+        ],
+        "title": "SimulationRequest"
+      },
+      "SimulationResponse": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "title": "Schema Version",
+            "default": "mhrs-api/v1"
+          },
+          "scenario_id": {
+            "type": "string",
+            "title": "Scenario Id"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "repeats": {
+            "type": "integer",
+            "title": "Repeats"
+          },
+          "capacity": {
+            "type": "integer",
+            "title": "Capacity"
+          },
+          "risk_offset": {
+            "type": "number",
+            "title": "Risk Offset"
+          },
+          "common_shock": {
+            "type": "number",
+            "title": "Common Shock"
+          },
+          "service_scale": {
+            "type": "number",
+            "title": "Service Scale"
+          },
+          "planning": {
+            "items": {
+              "$ref": "#/components/schemas/SimulationPlanResponse"
+            },
+            "type": "array",
+            "title": "Planning"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/MetricResponse"
+            },
+            "type": "array",
+            "title": "Metrics"
+          },
+          "differences": {
+            "items": {
+              "$ref": "#/components/schemas/DifferenceResponse"
+            },
+            "type": "array",
+            "title": "Differences"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          },
+          "new_forward_holdout": {
+            "type": "boolean",
+            "const": false,
+            "title": "New Forward Holdout",
+            "default": false
+          },
+          "automatically_approved": {
+            "type": "boolean",
+            "const": false,
+            "title": "Automatically Approved",
+            "default": false
+          },
+          "requires_human_approval": {
+            "type": "boolean",
+            "const": true,
+            "title": "Requires Human Approval",
+            "default": true
+          },
+          "simulation_only": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulation Only",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "seed",
+          "repeats",
+          "capacity",
+          "risk_offset",
+          "common_shock",
+          "service_scale",
+          "planning",
+          "metrics",
+          "differences",
+          "assumptions",
+          "provenance"
+        ],
+        "title": "SimulationResponse"
+      },
+      "SlotResponse": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "occupied",
+              "free",
+              "past"
+            ],
+            "title": "Status"
+          },
+          "booking_count": {
+            "type": "integer",
+            "title": "Booking Count"
+          },
+          "available_for_booking": {
+            "type": "boolean",
+            "title": "Available For Booking"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "status",
+          "booking_count",
+          "available_for_booking"
+        ],
+        "title": "SlotResponse"
+      },
+      "TimeWindow": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "TimeWindow"
+      }
+    }
+  }
+}

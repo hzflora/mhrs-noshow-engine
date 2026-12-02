@@ -1,0 +1,16 @@
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "İstek doğrulanamadı.",
+    "details": [
+      {
+        "location": [
+          "body",
+          "scenario_id"
+        ],
+        "message": "Input should be 'independent-day-v1'",
+        "type": "literal_error"
+      }
+    ]
+  }
+}

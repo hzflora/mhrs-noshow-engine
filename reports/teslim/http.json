@@ -1,0 +1,358 @@
+{
+  "transport": "real_http_loopback",
+  "model_mocked": false,
+  "real_group_2_5_6_applications_used": false,
+  "request_count": 40,
+  "results": [
+    {
+      "source_file": "http-observations.json",
+      "source_sha256": "aff17f8505436f8565a23529ce01c76d3fe1e586d186be627402deab6fef8ccb",
+      "observations": [
+        {
+          "server_role": "reference",
+          "method": "GET",
+          "path": "/health",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "reference",
+          "method": "GET",
+          "path": "/health",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "reference",
+          "method": "GET",
+          "path": "/api/v1/model/info",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "reference",
+          "method": "GET",
+          "path": "/api/v1/demo/e2e",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "reference",
+          "method": "GET",
+          "path": "/api/v1/appointments/5512/risk",
+          "status": 200,
+          "openapi_schema_validated": true,
+          "risk": {
+            "status": "risk_unknown",
+            "probability": null,
+            "risk_level": null,
+            "provenance": {
+              "source": "bilinmiyor",
+              "data_source": "sqlite_sentetik",
+              "data_time": "2026-11-06T09:00:00+03:00",
+              "decision_time": "2026-11-06T09:00:00+03:00",
+              "timezone": "Europe/Istanbul",
+              "model_version": "0.1.0-b256ccce5fd0",
+              "simulation_only": true
+            }
+          }
+        },
+        {
+          "server_role": "reference",
+          "method": "GET",
+          "path": "/api/v1/demo/e2e",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "reference",
+          "method": "GET",
+          "path": "/api/v1/demo/e2e",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "reference",
+          "method": "GET",
+          "path": "/api/v1/doctors/15/schedule?date=2026-11-09",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "reference",
+          "method": "POST",
+          "path": "/api/v1/simulations/compare",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "reference",
+          "method": "POST",
+          "path": "/api/v1/simulations/compare",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "reference",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 409,
+          "openapi_schema_validated": true,
+          "error_code": "BRANCH_MISMATCH"
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "GET",
+          "path": "/health",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "GET",
+          "path": "/api/v1/appointments/9001/risk",
+          "status": 200,
+          "openapi_schema_validated": true,
+          "risk": {
+            "status": "known",
+            "probability": 0.24041586135481374,
+            "risk_level": "dusuk",
+            "provenance": {
+              "source": "model",
+              "data_source": "sqlite_sentetik",
+              "data_time": "2030-01-06T09:00:00+03:00",
+              "decision_time": "2030-01-06T09:00:00+03:00",
+              "timezone": "Europe/Istanbul",
+              "model_version": "0.1.0-b256ccce5fd0",
+              "simulation_only": true
+            }
+          }
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "GET",
+          "path": "/api/v1/doctors/901/schedule?date=2030-01-07",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 422,
+          "openapi_schema_validated": true,
+          "error_code": "VALIDATION_ERROR"
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 422,
+          "openapi_schema_validated": true,
+          "error_code": "VALIDATION_ERROR"
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "GET",
+          "path": "/api/v1/appointments/2147483647/risk",
+          "status": 404,
+          "openapi_schema_validated": true,
+          "error_code": "APPOINTMENT_NOT_FOUND"
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "GET",
+          "path": "/api/v1/appointments/-1/risk",
+          "status": 422,
+          "openapi_schema_validated": true,
+          "error_code": "VALIDATION_ERROR"
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "GET",
+          "path": "/api/v1/doctors/901/schedule?date=2029-01-01",
+          "status": 400,
+          "openapi_schema_validated": true,
+          "error_code": "PAST_DAY_UNSUPPORTED"
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 422,
+          "openapi_schema_validated": true,
+          "error_code": "VALIDATION_ERROR"
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 404,
+          "openapi_schema_validated": true,
+          "error_code": "BRANCH_NOT_FOUND"
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 422,
+          "openapi_schema_validated": true,
+          "error_code": "VALIDATION_ERROR"
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 409,
+          "openapi_schema_validated": true,
+          "error_code": "DECISION_TIME_MISMATCH"
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 422,
+          "openapi_schema_validated": true,
+          "error_code": "VALIDATION_ERROR"
+        },
+        {
+          "server_role": "independent-e2e-v1",
+          "method": "POST",
+          "path": "/api/v1/scheduling/recommendations",
+          "status": 422,
+          "openapi_schema_validated": true,
+          "error_code": "VALIDATION_ERROR"
+        }
+      ],
+      "source_database_unchanged": true,
+      "source_database_sha256_before": "58444ae1e6366aa6c25a079964337608051a990c7bf6450cac0e9137ae47d295",
+      "source_database_sha256_after": "58444ae1e6366aa6c25a079964337608051a990c7bf6450cac0e9137ae47d295",
+      "servers_stopped": true
+    },
+    {
+      "source_file": "http-outage-model.json",
+      "source_sha256": "d455c1e19cf5ea66e2632ecb9d14258c70f14f8d7f7fb720360168275db3cdcc",
+      "observations": [
+        {
+          "server_role": "outage",
+          "method": "GET",
+          "path": "/health",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "outage",
+          "method": "GET",
+          "path": "/health",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "outage",
+          "method": "GET",
+          "path": "/api/v1/appointments/5512/risk",
+          "status": 503,
+          "openapi_schema_validated": true,
+          "error_code": "MODEL_UNAVAILABLE"
+        },
+        {
+          "server_role": "outage",
+          "method": "GET",
+          "path": "/api/v1/model/info",
+          "status": 503,
+          "openapi_schema_validated": true,
+          "error_code": "MODEL_UNAVAILABLE"
+        },
+        {
+          "server_role": "outage",
+          "method": "POST",
+          "path": "/api/v1/simulations/compare",
+          "status": 200,
+          "openapi_schema_validated": true
+        }
+      ],
+      "server_stopped": true,
+      "missing": "model"
+    },
+    {
+      "source_file": "http-outage-database.json",
+      "source_sha256": "a7418f9bfde07d50a9d93d07420333749263104697f0afa5c2e97969cef797fe",
+      "observations": [
+        {
+          "server_role": "outage",
+          "method": "GET",
+          "path": "/health",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "outage",
+          "method": "GET",
+          "path": "/health",
+          "status": 200,
+          "openapi_schema_validated": true
+        },
+        {
+          "server_role": "outage",
+          "method": "GET",
+          "path": "/api/v1/appointments/5512/risk",
+          "status": 503,
+          "openapi_schema_validated": true,
+          "error_code": "DATA_UNAVAILABLE"
+        },
+        {
+          "server_role": "outage",
+          "method": "GET",
+          "path": "/api/v1/doctors/15/schedule?date=2026-11-09",
+          "status": 503,
+          "openapi_schema_validated": true,
+          "error_code": "DATA_UNAVAILABLE"
+        },
+        {
+          "server_role": "outage",
+          "method": "POST",
+          "path": "/api/v1/simulations/compare",
+          "status": 200,
+          "openapi_schema_validated": true
+        }
+      ],
+      "server_stopped": true,
+      "missing": "database"
+    }
+  ]
+}

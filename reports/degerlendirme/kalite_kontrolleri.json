@@ -1,0 +1,51 @@
+{
+  "tarih": "2026-11-28",
+  "yerel_pytest": {
+    "gecen": 32,
+    "basarisiz": 0,
+    "uyarilar_hata_sayildi": true,
+    "komut": ".venv/Scripts/python.exe -m pytest -q -W error"
+  },
+  "referans_unittest": {
+    "gecen": 106,
+    "basarisiz": 0,
+    "komut": "../../.venv/Scripts/python.exe -B -m unittest discover tests -v"
+  },
+  "ruff_lint": {
+    "cikis_kodu": 0,
+    "sonuc": "All checks passed!"
+  },
+  "ruff_bicim": {
+    "cikis_kodu": 0,
+    "dosya_adedi": 20
+  },
+  "compileall": {
+    "cikis_kodu": 0
+  },
+  "pip_check": {
+    "cikis_kodu": 0,
+    "sonuc": "No broken requirements found"
+  },
+  "grafik_adedi": 5,
+  "grafikler_gorsel_incelendi": true,
+  "korunan_dosyalar_ayni": true,
+  "referans_depo_temiz": true,
+  "nihai_test_tahmini_calistirma": 1,
+  "calisan_model_ve_risk_ayarlari_degismedi": true,
+  "korunan_dosya_sha256": {
+    "data/mhrs.db": "58444ae1e6366aa6c25a079964337608051a990c7bf6450cac0e9137ae47d295",
+    "models/noshow.joblib": "f52c4316d2fe74bddda5b4111155885e20b78e39ebd62d2223abb462621ae13c",
+    "reports/egitim.json": "2db63555bc8530750799d4f976935254bb4b2dd8a9c7548d6b85d3d5f4d494d0",
+    "config/risk.toml": "eef7e045284b7c14bda464ee50f1d36c016549666bbe161a343e34fffcf3032d",
+    "src/mhrs_noshow/training/assessment.py": "75fc56c5fb90babc3810d81420ecede0e867cdabd981631e7e21aa97ac491a9a",
+    "src/mhrs_noshow/training/model.py": "263900517a9d30ac62bc840a4910065395cef8cafcde4a294c055c6b1f6fae46",
+    "src/mhrs_noshow/training/split.py": "2061af6fe9ad2d068d08558ad123abda1a3b8e2c5cec7611bb4e11f32c677a71",
+    "src/mhrs_noshow/data/repository.py": "2b6827944b5c2341e71155c58b90612d9a5c84a402f61c736a61780f2e31dfb1",
+    "src/mhrs_noshow/features/schema.py": "1781321344a1b48720fda63989ed5c2d12a26091adf956e2957105b24b8ae4ff"
+  },
+  "calistirilan_asamalar": [
+    "dogrulama: cikis 0",
+    "test: cikis 0 (tek)",
+    "rapor: cikis 0 (kayitli olcumlerden)"
+  ]
+}

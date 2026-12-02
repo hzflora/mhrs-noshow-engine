@@ -1,0 +1,6 @@
+# Eğitim/simülasyon ayarıdır; klinik doğrulaması yoktur.
+low_threshold = 0.30
+high_threshold = 0.65
+low_label = "dusuk"
+medium_label = "orta"
+high_label = "yuksek"

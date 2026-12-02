@@ -1,0 +1,325 @@
+{
+  "workspace": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs",
+  "input_artifacts_absent": [
+    ".venv",
+    "data",
+    "models",
+    "external"
+  ],
+  "steps": [
+    {
+      "name": "venv",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\driver\\Scripts\\python.exe",
+        "-m",
+        "venv",
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv"
+      ],
+      "exit_code": 0,
+      "seconds": 4.829,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\venv.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "locked-install",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "--no-cache-dir",
+        "-r",
+        "requirements-lock.txt"
+      ],
+      "exit_code": 0,
+      "seconds": 82.718,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\locked-install.log",
+      "log_sha256": "660b01f355db1c1b092e6178594bcfc7ced67bbbe14f9eeb7e6fd21c38099880"
+    },
+    {
+      "name": "project-install",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "--no-cache-dir",
+        "--no-deps",
+        "-e",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 7.609,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\project-install.log",
+      "log_sha256": "7d9cf5cb38d505620e94e06509807179f6f6f276f4d1f2c9ddb6fb0a696b42fe"
+    },
+    {
+      "name": "environment",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv\\Scripts\\python.exe",
+        "-c",
+        "\nimport importlib.metadata as md,json,platform,sqlite3,sys,site\nfrom pathlib import Path\nimport mhrs_noshow\nlocked={}\nfor line in Path('requirements-lock.txt').read_text().splitlines():\n if line and not line.startswith('#'):\n  name,expected=line.split('==')\n  locked[name]=expected\ninstalled={name:md.version(name) for name in locked}\nassert installed==locked,(installed,locked)\nassert Path.cwd() in Path(mhrs_noshow.__file__).resolve().parents\nassert not site.ENABLE_USER_SITE\nPath('tmp/release/environment.json').write_text(json.dumps({'python':sys.version,'platform':platform.platform(),'sqlite':sqlite3.sqlite_version,'locked_versions_verified':True,'packages':installed,'module_path':mhrs_noshow.__file__},indent=2)+'\\n',encoding='utf-8')\n"
+      ],
+      "exit_code": 0,
+      "seconds": 0.234,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\environment.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "bootstrap",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "scripts/bootstrap.py",
+        "--report",
+        "tmp/release/bootstrap.json"
+      ],
+      "exit_code": 0,
+      "seconds": 32.578,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\bootstrap.log",
+      "log_sha256": "f96ab6356f83416ffdbf9d455e667915a40de5c6e07db714b4939ec6d9df32bf"
+    },
+    {
+      "name": "training",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "scripts/train.py",
+        "--report",
+        "tmp/release/training.json"
+      ],
+      "exit_code": 0,
+      "seconds": 3.11,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\training.log",
+      "log_sha256": "64655ea97762babbfdf32a0c50c10f178059e5c90c4eeadb6f4694ec084d3bc5"
+    },
+    {
+      "name": "demo",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv\\Scripts\\python.exe",
+        "scripts/demo_e2e.py",
+        "--output",
+        "tmp/release/demo"
+      ],
+      "exit_code": 0,
+      "seconds": 3.562,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\demo.log",
+      "log_sha256": "d869fd031d88d070da592d4bb6c6ac70e3f7119bb4b4fda48382d38b320f2158"
+    },
+    {
+      "name": "api-smoke",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv\\Scripts\\python.exe",
+        "scripts/api_smoke.py",
+        "--output",
+        "tmp/release/api-smoke"
+      ],
+      "exit_code": 0,
+      "seconds": 3.422,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\api-smoke.log",
+      "log_sha256": "352a982bb64515b29786237cb893e7132d389e94a658fa3f0294b66d948c858b"
+    },
+    {
+      "name": "demo-smoke",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv\\Scripts\\python.exe",
+        "scripts/demo_http_smoke.py",
+        "--output",
+        "tmp/release/demo-smoke",
+        "--demo-json",
+        "tmp/release/demo/demo.json"
+      ],
+      "exit_code": 0,
+      "seconds": 3.703,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\demo-smoke.log",
+      "log_sha256": "156e98039435b646e660afa9a984dc87ce5494c02f08bb227193417376065009"
+    },
+    {
+      "name": "ruff",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "scripts",
+        "tests"
+      ],
+      "exit_code": 0,
+      "seconds": 0.469,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\ruff.log",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "name": "format",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "scripts",
+        "tests"
+      ],
+      "exit_code": 0,
+      "seconds": 0.094,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\format.log",
+      "log_sha256": "eb27c90aa064a61ea9229c3acedb339696979cc4f1b6d1e8e8dd6eab0c1292a7"
+    },
+    {
+      "name": "compileall",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv\\Scripts\\python.exe",
+        "-m",
+        "compileall",
+        "-q",
+        "src",
+        "scripts",
+        "tests"
+      ],
+      "exit_code": 0,
+      "seconds": 0.141,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\compileall.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pip-check",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.75,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\pip-check.log",
+      "log_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-W",
+        "error"
+      ],
+      "exit_code": 0,
+      "seconds": 19.812,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\tmp\\release\\logs\\pytest.log",
+      "log_sha256": "dac35fa85a307216bd6a647debb71bf19e93a2b0ef1495f63248e6c9e5401c0e"
+    }
+  ],
+  "success": true,
+  "environment": {
+    "python": "3.12.13 (main, May 10 2026, 19:35:37) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "sqlite": "3.50.4",
+    "locked_versions_verified": true,
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "faker": "40.43.0",
+      "fastapi": "0.165.0",
+      "fonttools": "4.69.1",
+      "h11": "0.16.0",
+      "httpcore2": "2.16.2",
+      "httpx2": "2.16.2",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.11.2",
+      "narwhals": "2.29.0",
+      "numpy": "2.3.5",
+      "opentelemetry-api": "1.45.2",
+      "packaging": "26.4",
+      "pandas": "2.3.3",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.0",
+      "pyparsing": "3.3.3",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "ruff": "0.17.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "starlette": "1.10.0",
+      "threadpoolctl": "3.8.0",
+      "truststore": "0.10.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "uvicorn": "0.54.0"
+    },
+    "module_path": "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\clean-b8b6xqqs\\src\\mhrs_noshow\\__init__.py"
+  },
+  "source_manifest": {
+    "kaynak_url": "https://github.com/Xaena53/mhrs-veri",
+    "kaynak_commit": "c75fd386030f21a8b5e9efaa863e88177b78c426",
+    "sema_surumu": 102,
+    "faker_surumu": "40.43.0",
+    "python": "3.12.13 (main, May 10 2026, 19:35:37) [MSC v.1944 64 bit (AMD64)]",
+    "hasta": 1000,
+    "ay": 12,
+    "tohum": 42,
+    "veri_ani": "2026-11-06 09:00:00",
+    "butunluk": "ok",
+    "csv_sha256": {
+      "bildirimler.csv": "29766a322131fc05d30b774f0efd73944bd13ae1f615910bdb38802317937367",
+      "branslar.csv": "5442e58efd22c5fb64ceffde856bab0349cb4a7b86fc15e25c175de4ca1582b2",
+      "doktor_takvimi.csv": "cdb5bcae2c0bb317ad17b74b3c21f712efc09dd072c2b9b397b276e4e3f6ba0c",
+      "doktorlar.csv": "b3fe65f907c9f798afea8a7ebb808ec47449c9414fae1796753c76150a888cba",
+      "hastalar.csv": "3054cefc07f565e638e7d49d7e979e0df18f659d6aa3d3ce5847034bd4cdc2c6",
+      "hastaneler.csv": "578277b73547eeed3b0737237262bd3a37a7982d7b631503c82dc2c5ea504205",
+      "hava_durumu.csv": "48eff9f1917121ecc9be1f2138df5cc4257c58c987150e9d9defde029b72967d",
+      "randevular.csv": "5869e8975eba5481e6795789f757092ad3b256ccf57541f13e42e4adcbc5a395",
+      "sikayetler.csv": "b141e8869581b346fa7aa1627d24c52e79af0ed39b783586cdc64da891a606f8",
+      "tatiller.csv": "8a0bfc110c22c3294e30e221142c4b1f80b4f798cc2ab3cb1f737be4e8a0d5e0",
+      "veri_bilgisi.csv": "fe0d0466c26c39dd9f3a6909b42bb92b07a158a6ae6b0afa75f725142977eca1",
+      "yanit_ornekleri.csv": "c419c58f76eade0ce52943d6c035fffcd7a1d030c33ac8bd3f797e30e399c8b6",
+      "yedek_liste.csv": "74496bd10abc3c3ae006a1f257163e700dd46c9ca0cd0a1941820ffdab3fdacb"
+    }
+  },
+  "new_model_sha256": "ad01612056887b29ecd4802c6f7aec38a137db73dba708a3b24fb7e5c057d760",
+  "existing_model_sha256": "f52c4316d2fe74bddda5b4111155885e20b78e39ebd62d2223abb462621ae13c",
+  "model_bytes_equal": false,
+  "demo_prediction": {
+    "appointment_id": 9001,
+    "prediction_time": "2030-01-06T09:00:00+03:00",
+    "status": "known",
+    "probability": 0.24041586135481374,
+    "risk_level": "dusuk",
+    "model_version": "0.1.0-7c1e26a92974",
+    "reason_code": "PREDICTION_AVAILABLE",
+    "reason": "Mevcut modelin 24 saatlik sözleşmesiyle hesaplandı.",
+    "provenance": {
+      "source": "model",
+      "data_source": "bagimsiz_fixture",
+      "data_time": "2030-01-06T09:00:00+03:00",
+      "decision_time": "2030-01-06T09:00:00+03:00",
+      "timezone": "Europe/Istanbul",
+      "model_version": "0.1.0-7c1e26a92974",
+      "simulation_only": true
+    }
+  },
+  "historical_reports_changed": []
+}

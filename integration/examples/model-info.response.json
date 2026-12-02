@@ -1,0 +1,46 @@
+{
+  "model_version": "0.1.0-b256ccce5fd0",
+  "model_name": "LogisticRegression",
+  "supported_features": [
+    "yas",
+    "kronik_var",
+    "bekleme_gun",
+    "saat",
+    "tatil_yakin",
+    "mesafe_km",
+    "onceki_randevu_sayisi",
+    "onceki_gelmeme_sayisi",
+    "onceki_iptal_sayisi",
+    "cinsiyet",
+    "brans_id",
+    "hastane_id",
+    "haftanin_gunu",
+    "kaynak"
+  ],
+  "prediction_horizon_hours": 24,
+  "risk_labels": {
+    "low_threshold": 0.3,
+    "high_threshold": 0.65,
+    "low_label": "dusuk",
+    "medium_label": "orta",
+    "high_label": "yuksek",
+    "clinically_validated": false
+  },
+  "evaluation_date": "2026-11-28",
+  "contract_status": "onerilen",
+  "limitations": [
+    "Yalnız sentetik eğitim ve demonstrasyon; gerçek MHRS bağlantısı yok.",
+    "24 saatlik tahmin ve sabit veri anı; eksik risk sayısal tahminle doldurulmaz.",
+    "Risk etiketleri klinik eşik değildir; otomatik overbooking onayı yok.",
+    "Sonuç olay zamanı ve profil sürümleri eksik; kalibrasyon sınırlamaları sürer."
+  ],
+  "provenance": {
+    "source": "model",
+    "data_source": "sqlite_sentetik",
+    "data_time": "2026-11-06T09:00:00+03:00",
+    "decision_time": "2026-11-06T09:00:00+03:00",
+    "timezone": "Europe/Istanbul",
+    "model_version": "0.1.0-b256ccce5fd0",
+    "simulation_only": true
+  }
+}

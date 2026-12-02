@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "APPOINTMENT_NOT_FOUND",
+    "message": "Randevu bulunamadı.",
+    "details": []
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "kilit": {
+    "protokol": {
+      "model_name": "LogisticRegression",
+      "min_calibration_rows": 500,
+      "min_calibration_class": 50,
+      "min_selection_class": 50,
+      "min_brier_gain": 0.002,
+      "min_relative_brier_gain": 0.05,
+      "bootstrap_repeats": 2000,
+      "seed": 42
+    },
+    "politika": {
+      "yaklasim": "ham",
+      "siniflama_esigi": 0.19,
+      "siniflama_kurali": "Doğrulamada en yüksek F1, eşitlikte precision ve yüksek eşik",
+      "risk_esikleri": {
+        "low_threshold": 0.3,
+        "high_threshold": 0.65,
+        "low_label": "dusuk",
+        "medium_label": "orta",
+        "high_label": "yuksek"
+      },
+      "overbooking_politika_esigi": null,
+      "calisan_sistem_degistirildi": false
+    },
+    "katlar": [
+      {
+        "kat": 1,
+        "egitim": {
+          "donem": "kat_egitim",
+          "n": 1015,
+          "gelmedi": 121,
+          "oran": 0.11921182266009853,
+          "alt95": 0.10069870260599546,
+          "ust95": 0.14059640439255058,
+          "baslangic": "2025-11-06 08:10:00",
+          "bitis": "2026-02-25 14:45:00"
+        },
+        "kalibrasyon": {
+          "donem": "kat_kalibrasyon",
+          "n": 510,
+          "gelmedi": 78,
+          "oran": 0.15294117647058825,
+          "alt95": 0.12430687773978721,
+          "ust95": 0.18676467181470502,
+          "baslangic": "2026-02-27 11:45:00",
+          "bitis": "2026-04-06 08:15:00"
+        },
+        "zaman_guvenli": true
+      },
+      {
+        "kat": 2,
+        "egitim": {
+          "donem": "kat_egitim",
+          "n": 1528,
+          "gelmedi": 201,
+          "oran": 0.13154450261780104,
+          "alt95": 0.11551740884561162,
+          "ust95": 0.14941957695260266,
+          "baslangic": "2025-11-06 08:10:00",
+          "bitis": "2026-04-03 15:45:00"
+        },
+        "kalibrasyon": {
+          "donem": "kat_kalibrasyon",
+          "n": 510,
+          "gelmedi": 67,
+          "oran": 0.13137254901960785,
+          "alt95": 0.10479061857088741,
+          "ust95": 0.16346616852653933,
+          "baslangic": "2026-04-06 08:30:00",
+          "bitis": "2026-05-12 08:30:00"
+        },
+        "zaman_guvenli": true
+      },
+      {
+        "kat": 3,
+        "egitim": {
+          "donem": "kat_egitim",
+          "n": 2021,
+          "gelmedi": 267,
+          "oran": 0.13211281543790204,
+          "alt95": 0.11804545328740149,
+          "ust95": 0.1475760631418123,
+          "baslangic": "2025-11-06 08:10:00",
+          "bitis": "2026-05-11 08:30:00"
+        },
+        "kalibrasyon": {
+          "donem": "kat_kalibrasyon",
+          "n": 512,
+          "gelmedi": 77,
+          "oran": 0.150390625,
+          "alt95": 0.12203768918306172,
+          "ust95": 0.18395062587317268,
+          "baslangic": "2026-05-12 08:45:00",
+          "bitis": "2026-06-30 15:20:00"
+        },
+        "zaman_guvenli": true
+      }
+    ],
+    "dis_ayrim": {
+      "egitim": 3231,
+      "test": 814,
+      "boslukta_dislanan": 21,
+      "egitim_baslangic": "2025-11-06 08:10:00",
+      "egitim_bitis": "2026-08-31 10:30:00",
+      "test_baslangic": "2026-09-01 10:40:00",
+      "test_bitis": "2026-11-05 15:00:00",
+      "test_orani": 0.20019675356615838
+    },
+    "ic_ayrim": {
+      "egitim": 2553,
+      "test": 647,
+      "boslukta_dislanan": 31,
+      "egitim_baslangic": "2025-11-06 08:10:00",
+      "egitim_bitis": "2026-06-30 15:20:00",
+      "test_baslangic": "2026-07-01 15:30:00",
+      "test_bitis": "2026-08-31 10:30:00",
+      "test_orani": 0.2002476013618075
+    },
+    "kalibrasyon_destegi": {
+      "n": 1532,
+      "gelmedi": 222,
+      "oran": 0.14490861618798956,
+      "alt95": 0.1281696986592542,
+      "ust95": 0.16342384847976632
+    },
+    "kalibrasyon": {
+      "denendi": true,
+      "kabul": false,
+      "kontroller": {
+        "kalibrasyon_satiri_yeterli": true,
+        "kalibrasyon_siniflari_yeterli": true,
+        "secim_siniflari_yeterli": true,
+        "pozitif_egim": true,
+        "mutlak_brier_kazanci": false,
+        "goreli_brier_kazanci": false,
+        "bootstrap_alt_sinir_pozitif": false,
+        "log_loss_kotulesmedi": false
+      },
+      "brier_kazanci_hasta_bootstrap": {
+        "kazanc": -0.0016681850703859718,
+        "alt95": -0.006512090214584363,
+        "ust95": 0.0029432918126613378
+      },
+      "sigmoid_egim": 0.3755446833306932,
+      "sigmoid_sabit": -1.1046976628277574,
+      "dogrulama_metrikleri": {
+        "roc_auc": 0.7016682286785378,
+        "pr_auc_ap": 0.32182395332284547,
+        "pr_auc_trapezoid": 0.31724924286944156,
+        "precision": 1.0,
+        "recall": 0.020618556701030927,
+        "f1": 0.04040404040404041,
+        "brier_score": 0.12057372146561073,
+        "confusion_matrix": [
+          [
+            550,
+            0
+          ],
+          [
+            95,
+            2
+          ]
+        ],
+        "siniflama_esigi": 0.5,
+        "log_loss": 0.39930750502996,
+        "ortalama_olasilik": 0.14646372782566244,
+        "gozlenen_oran": 0.14992272024729522
+      },
+      "oof_uyum_brier_ham": 0.13006129493037225,
+      "oof_uyum_brier_sigmoid": 0.12087467058679886
+    },
+    "ham_dogrulama": {
+      "roc_auc": 0.7016682286785378,
+      "pr_auc_ap": 0.32182395332284547,
+      "pr_auc_trapezoid": 0.31724924286944156,
+      "precision": 0.4,
+      "recall": 0.10309278350515463,
+      "f1": 0.16393442622950818,
+      "brier_score": 0.11890553639522476,
+      "confusion_matrix": [
+        [
+          535,
+          15
+        ],
+        [
+          87,
+          10
+        ]
+      ],
+      "siniflama_esigi": 0.5,
+      "log_loss": 0.39067551601183614,
+      "ortalama_olasilik": 0.15861049734081803,
+      "gozlenen_oran": 0.14992272024729522
+    },
+    "secilen_dogrulama": {
+      "roc_auc": 0.7016682286785378,
+      "pr_auc_ap": 0.32182395332284547,
+      "pr_auc_trapezoid": 0.31724924286944156,
+      "precision": 0.3464566929133858,
+      "recall": 0.4536082474226804,
+      "f1": 0.39285714285714285,
+      "brier_score": 0.11890553639522476,
+      "confusion_matrix": [
+        [
+          467,
+          83
+        ],
+        [
+          53,
+          44
+        ]
+      ],
+      "siniflama_esigi": 0.19,
+      "log_loss": 0.39067551601183614,
+      "ortalama_olasilik": 0.15861049734081803,
+      "gozlenen_oran": 0.14992272024729522
+    },
+    "donemler": [
+      {
+        "donem": "egitim",
+        "n": 2553,
+        "gelmedi": 346,
+        "oran": 0.1355268311790051,
+        "alt95": 0.12279576605830653,
+        "ust95": 0.14935308244387666,
+        "baslangic": "2025-11-06 08:10:00",
+        "bitis": "2026-06-30 15:20:00"
+      },
+      {
+        "donem": "dogrulama",
+        "n": 647,
+        "gelmedi": 97,
+        "oran": 0.14992272024729522,
+        "alt95": 0.12448456533875835,
+        "ust95": 0.17949339448447899,
+        "baslangic": "2026-07-01 15:30:00",
+        "bitis": "2026-08-31 10:30:00"
+      }
+    ],
+    "veri_kalitesi": {
+      "sema_surumu": 102,
+      "veri_ani": "2026-11-06 09:00:00",
+      "toplam_randevu": 5696,
+      "durum_dagilimi": {
+        "BEKLIYOR": 181,
+        "GELDI": 3936,
+        "GELMEDI": 691,
+        "IPTAL": 888
+      },
+      "gorunum_kayit": 4808,
+      "tamamlanmis_kayit": 4627,
+      "dislanan_cifte_tamamlanmis": 187,
+      "dislanan_gec_olusturulan_normal": 374,
+      "egitim_adayi": 4066,
+      "sinif_dagilimi": {
+        "0": 3476,
+        "1": 590
+      },
+      "eksik_degerler_gorunum": {
+        "randevu_id": 0,
+        "hasta_id": 0,
+        "brans_id": 0,
+        "hastane_id": 0,
+        "yas": 0,
+        "cinsiyet": 0,
+        "kronik_var": 0,
+        "bekleme_gun": 0,
+        "haftanin_gunu": 0,
+        "saat": 0,
+        "hava": 0,
+        "tatil_yakin": 0,
+        "mesafe_km": 0,
+        "hatirlatma_gonderildi": 0,
+        "kaynak": 0,
+        "onceki_randevu_sayisi": 0,
+        "onceki_gelmeme_sayisi": 0,
+        "onceki_iptal_sayisi": 0,
+        "hedef_gelmedi": 181,
+        "randevu_zamani": 0,
+        "olusturma_zamani": 0,
+        "durum": 0,
+        "cifte_randevu": 0,
+        "tahmin_zamani": 0
+      },
+      "veri_turleri_gorunum": {
+        "randevu_id": "int64",
+        "hasta_id": "int64",
+        "brans_id": "int64",
+        "hastane_id": "int64",
+        "yas": "int64",
+        "cinsiyet": "object",
+        "kronik_var": "int64",
+        "bekleme_gun": "int64",
+        "haftanin_gunu": "int64",
+        "saat": "int64",
+        "hava": "object",
+        "tatil_yakin": "int64",
+        "mesafe_km": "float64",
+        "hatirlatma_gonderildi": "int64",
+        "kaynak": "object",
+        "onceki_randevu_sayisi": "int64",
+        "onceki_gelmeme_sayisi": "int64",
+        "onceki_iptal_sayisi": "int64",
+        "hedef_gelmedi": "float64",
+        "randevu_zamani": "datetime64[ns]",
+        "olusturma_zamani": "datetime64[ns]",
+        "durum": "object",
+        "cifte_randevu": "int64",
+        "tahmin_zamani": "datetime64[ns]"
+      },
+      "eksik_degerler_egitim": {
+        "randevu_id": 0,
+        "hasta_id": 0,
+        "brans_id": 0,
+        "hastane_id": 0,
+        "yas": 0,
+        "cinsiyet": 0,
+        "kronik_var": 0,
+        "bekleme_gun": 0,
+        "haftanin_gunu": 0,
+        "saat": 0,
+        "hava": 0,
+        "tatil_yakin": 0,
+        "mesafe_km": 0,
+        "hatirlatma_gonderildi": 0,
+        "kaynak": 0,
+        "onceki_randevu_sayisi": 0,
+        "onceki_gelmeme_sayisi": 0,
+        "onceki_iptal_sayisi": 0,
+        "hedef_gelmedi": 0,
+        "randevu_zamani": 0,
+        "olusturma_zamani": 0,
+        "durum": 0,
+        "cifte_randevu": 0,
+        "tahmin_zamani": 0
+      },
+      "veri_turleri_egitim": {
+        "randevu_id": "int64",
+        "hasta_id": "int64",
+        "brans_id": "int64",
+        "hastane_id": "int64",
+        "yas": "int64",
+        "cinsiyet": "object",
+        "kronik_var": "int64",
+        "bekleme_gun": "int64",
+        "haftanin_gunu": "int64",
+        "saat": "int64",
+        "hava": "object",
+        "tatil_yakin": "int64",
+        "mesafe_km": "float64",
+        "hatirlatma_gonderildi": "int64",
+        "kaynak": "object",
+        "onceki_randevu_sayisi": "int64",
+        "onceki_gelmeme_sayisi": "int64",
+        "onceki_iptal_sayisi": "int64",
+        "hedef_gelmedi": "int64",
+        "randevu_zamani": "datetime64[ns]",
+        "olusturma_zamani": "datetime64[ns]",
+        "durum": "object",
+        "cifte_randevu": "int64",
+        "tahmin_zamani": "datetime64[ns]"
+      },
+      "gecmis_denetimi": {
+        "denetlenen_kayit": 4808,
+        "sinir_duzeltilen_kayit": 4
+      },
+      "model_ozellikleri": [
+        "yas",
+        "kronik_var",
+        "bekleme_gun",
+        "saat",
+        "tatil_yakin",
+        "mesafe_km",
+        "onceki_randevu_sayisi",
+        "onceki_gelmeme_sayisi",
+        "onceki_iptal_sayisi",
+        "cinsiyet",
+        "brans_id",
+        "hastane_id",
+        "haftanin_gunu",
+        "kaynak"
+      ],
+      "dislanan_ozellikler": [
+        "randevu_id",
+        "hasta_id",
+        "durum",
+        "hedef_gelmedi",
+        "cifte_randevu",
+        "hava",
+        "sicaklik_c",
+        "hatirlatma_gonderildi",
+        "katilim_teyidi",
+        "onay_zamani",
+        "iptal_zamani",
+        "iptal_kanali",
+        "iptal_nedeni",
+        "randevu_zamani",
+        "olusturma_zamani",
+        "tahmin_zamani"
+      ]
+    },
+    "test_kayit_kimlik_sha256": "503b44bea5191ab33ed8ae1041d7643f29d88a88e5521d0597c2b2b588b3d5eb",
+    "korunan_dosyalar": {
+      "data/mhrs.db": "58444ae1e6366aa6c25a079964337608051a990c7bf6450cac0e9137ae47d295",
+      "models/noshow.joblib": "f52c4316d2fe74bddda5b4111155885e20b78e39ebd62d2223abb462621ae13c",
+      "reports/egitim.json": "2db63555bc8530750799d4f976935254bb4b2dd8a9c7548d6b85d3d5f4d494d0",
+      "config/risk.toml": "eef7e045284b7c14bda464ee50f1d36c016549666bbe161a343e34fffcf3032d",
+      "src/mhrs_noshow/training/assessment.py": "75fc56c5fb90babc3810d81420ecede0e867cdabd981631e7e21aa97ac491a9a",
+      "src/mhrs_noshow/training/model.py": "263900517a9d30ac62bc840a4910065395cef8cafcde4a294c055c6b1f6fae46",
+      "src/mhrs_noshow/training/split.py": "2061af6fe9ad2d068d08558ad123abda1a3b8e2c5cec7611bb4e11f32c677a71",
+      "src/mhrs_noshow/data/repository.py": "2b6827944b5c2341e71155c58b90612d9a5c84a402f61c736a61780f2e31dfb1",
+      "src/mhrs_noshow/features/schema.py": "1781321344a1b48720fda63989ed5c2d12a26091adf956e2957105b24b8ae4ff"
+    },
+    "kalibrator_sha256": "9ce2a56ab381e35b8d28f6f2a94b258e9e13fe5ea4c41ce25668df5b02b08024",
+    "son_test_henuz_degerlendirilmedi": true
+  },
+  "test_metrikleri": {
+    "roc_auc": 0.7008792965627498,
+    "pr_auc_ap": 0.3384711324891017,
+    "pr_auc_trapezoid": 0.3349083416001518,
+    "precision": 0.3657142857142857,
+    "recall": 0.460431654676259,
+    "f1": 0.40764331210191085,
+    "brier_score": 0.131496255900064,
+    "confusion_matrix": [
+      [
+        564,
+        111
+      ],
+      [
+        75,
+        64
+      ]
+    ],
+    "siniflama_esigi": 0.19,
+    "log_loss": 0.4229731188411213,
+    "ortalama_olasilik": 0.1544952632213472,
+    "gozlenen_oran": 0.17076167076167076
+  },
+  "donemler": [
+    {
+      "donem": "egitim",
+      "n": 2553,
+      "gelmedi": 346,
+      "oran": 0.1355268311790051,
+      "alt95": 0.12279576605830653,
+      "ust95": 0.14935308244387666,
+      "baslangic": "2025-11-06 08:10:00",
+      "bitis": "2026-06-30 15:20:00"
+    },
+    {
+      "donem": "dogrulama",
+      "n": 647,
+      "gelmedi": 97,
+      "oran": 0.14992272024729522,
+      "alt95": 0.12448456533875835,
+      "ust95": 0.17949339448447899,
+      "baslangic": "2026-07-01 15:30:00",
+      "bitis": "2026-08-31 10:30:00"
+    },
+    {
+      "donem": "test",
+      "n": 814,
+      "gelmedi": 139,
+      "oran": 0.17076167076167076,
+      "alt95": 0.14647197631128983,
+      "ust95": 0.19814427636328363,
+      "baslangic": "2026-09-01 10:40:00",
+      "bitis": "2026-11-05 15:00:00"
+    },
+    {
+      "donem": "dis_egitim_birlesik",
+      "n": 3231,
+      "gelmedi": 448,
+      "oran": 0.13865676261219437,
+      "alt95": 0.12716900334094666,
+      "ust95": 0.15100273096987293,
+      "baslangic": "2025-11-06 08:10:00",
+      "bitis": "2026-08-31 10:30:00"
+    }
+  ],
+  "test_sabit_egitim_orani_brier": 0.14263284768763984,
+  "nihai_test_calistirma_adedi": 1,
+  "korunan_dosyalar_degismedi": true
+}

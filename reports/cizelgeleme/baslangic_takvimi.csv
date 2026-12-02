@@ -1,0 +1,32 @@
+randevu_id,hasta_id,baslangic,bitis,plan_durumu,cifte,no_show_probability,risk_kaynagi,risk_gerekcesi
+5512,556,2026-11-09 08:20:00,2026-11-09 08:30:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5513,896,2026-11-09 08:30:00,2026-11-09 08:40:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5514,360,2026-11-09 08:50:00,2026-11-09 09:00:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5515,26,2026-11-09 09:00:00,2026-11-09 09:10:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5516,471,2026-11-09 09:10:00,2026-11-09 09:20:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5517,776,2026-11-09 09:20:00,2026-11-09 09:30:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5518,683,2026-11-09 09:50:00,2026-11-09 10:00:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5519,418,2026-11-09 10:00:00,2026-11-09 10:10:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5520,699,2026-11-09 10:20:00,2026-11-09 10:30:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5521,255,2026-11-09 10:30:00,2026-11-09 10:40:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5522,710,2026-11-09 10:40:00,2026-11-09 10:50:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5523,48,2026-11-09 10:50:00,2026-11-09 11:00:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5524,91,2026-11-09 11:00:00,2026-11-09 11:10:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5525,20,2026-11-09 11:20:00,2026-11-09 11:30:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5526,302,2026-11-09 11:40:00,2026-11-09 11:50:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5527,225,2026-11-09 13:00:00,2026-11-09 13:10:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5528,297,2026-11-09 13:10:00,2026-11-09 13:20:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5529,318,2026-11-09 13:30:00,2026-11-09 13:40:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5530,600,2026-11-09 13:40:00,2026-11-09 13:50:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5531,716,2026-11-09 14:00:00,2026-11-09 14:10:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5532,382,2026-11-09 14:10:00,2026-11-09 14:20:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5533,332,2026-11-09 14:20:00,2026-11-09 14:30:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5534,722,2026-11-09 14:30:00,2026-11-09 14:40:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5535,506,2026-11-09 14:50:00,2026-11-09 15:00:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5536,64,2026-11-09 15:00:00,2026-11-09 15:10:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5537,758,2026-11-09 15:10:00,2026-11-09 15:20:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5538,932,2026-11-09 15:20:00,2026-11-09 15:30:00,IPTAL,False,,bilinmiyor,Bu doktorun gelecekteki aktif normal kaydı değil.
+5539,618,2026-11-09 15:20:00,2026-11-09 15:30:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5540,590,2026-11-09 15:30:00,2026-11-09 15:40:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5541,880,2026-11-09 15:40:00,2026-11-09 15:50:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.
+5542,391,2026-11-09 15:50:00,2026-11-09 16:00:00,AKTIF,False,,bilinmiyor,Randevunun 24 saat önceki tahmin anına henüz ulaşılmadı.

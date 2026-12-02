@@ -1,0 +1,52 @@
+[
+  {
+    "command": [
+      "-m",
+      "ruff",
+      "check",
+      "src",
+      "scripts",
+      "tests"
+    ],
+    "exit_code": 0,
+    "stdout": "All checks passed!\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "src",
+      "scripts",
+      "tests"
+    ],
+    "exit_code": 0,
+    "stdout": "55 files already formatted\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "-m",
+      "compileall",
+      "-q",
+      "src",
+      "scripts",
+      "tests"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0,
+    "stdout": "No broken requirements found.\n",
+    "stderr": ""
+  }
+]

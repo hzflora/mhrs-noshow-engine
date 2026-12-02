@@ -1,0 +1,27 @@
+{
+  "kaynak_url": "https://github.com/Xaena53/mhrs-veri",
+  "kaynak_commit": "c75fd386030f21a8b5e9efaa863e88177b78c426",
+  "sema_surumu": 102,
+  "faker_surumu": "40.43.0",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "hasta": 1000,
+  "ay": 12,
+  "tohum": 42,
+  "veri_ani": "2026-11-06 09:00:00",
+  "butunluk": "ok",
+  "csv_sha256": {
+    "bildirimler.csv": "29766a322131fc05d30b774f0efd73944bd13ae1f615910bdb38802317937367",
+    "branslar.csv": "5442e58efd22c5fb64ceffde856bab0349cb4a7b86fc15e25c175de4ca1582b2",
+    "doktor_takvimi.csv": "cdb5bcae2c0bb317ad17b74b3c21f712efc09dd072c2b9b397b276e4e3f6ba0c",
+    "doktorlar.csv": "b3fe65f907c9f798afea8a7ebb808ec47449c9414fae1796753c76150a888cba",
+    "hastalar.csv": "3054cefc07f565e638e7d49d7e979e0df18f659d6aa3d3ce5847034bd4cdc2c6",
+    "hastaneler.csv": "578277b73547eeed3b0737237262bd3a37a7982d7b631503c82dc2c5ea504205",
+    "hava_durumu.csv": "48eff9f1917121ecc9be1f2138df5cc4257c58c987150e9d9defde029b72967d",
+    "randevular.csv": "5869e8975eba5481e6795789f757092ad3b256ccf57541f13e42e4adcbc5a395",
+    "sikayetler.csv": "b141e8869581b346fa7aa1627d24c52e79af0ed39b783586cdc64da891a606f8",
+    "tatiller.csv": "8a0bfc110c22c3294e30e221142c4b1f80b4f798cc2ab3cb1f737be4e8a0d5e0",
+    "veri_bilgisi.csv": "fe0d0466c26c39dd9f3a6909b42bb92b07a158a6ae6b0afa75f725142977eca1",
+    "yanit_ornekleri.csv": "c419c58f76eade0ce52943d6c035fffcd7a1d030c33ac8bd3f797e30e399c8b6",
+    "yedek_liste.csv": "74496bd10abc3c3ae006a1f257163e700dd46c9ca0cd0a1941820ffdab3fdacb"
+  }
+}

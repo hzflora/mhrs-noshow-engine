@@ -1,0 +1,91 @@
+{
+  "mode": "alternatives",
+  "proposals": [
+    {
+      "request_id": "patient-alternatives",
+      "doctor_id": 15,
+      "window": {
+        "start": "2026-11-09T08:00:00+03:00",
+        "end": "2026-11-09T08:10:00+03:00"
+      },
+      "kind": "NORMAL",
+      "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+      "provenance": {
+        "source": "bilinmiyor",
+        "data_source": "sqlite_sentetik",
+        "data_time": "2026-11-06T09:00:00+03:00",
+        "decision_time": "2026-11-06T09:00:00+03:00",
+        "timezone": "Europe/Istanbul",
+        "model_version": "0.1.0-b256ccce5fd0",
+        "simulation_only": true
+      },
+      "pressure": null,
+      "pair_analysis": null,
+      "requires_human_approval": true,
+      "automatically_approved": false,
+      "simulation_only": true
+    },
+    {
+      "request_id": "patient-alternatives",
+      "doctor_id": 15,
+      "window": {
+        "start": "2026-11-09T08:10:00+03:00",
+        "end": "2026-11-09T08:20:00+03:00"
+      },
+      "kind": "NORMAL",
+      "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+      "provenance": {
+        "source": "bilinmiyor",
+        "data_source": "sqlite_sentetik",
+        "data_time": "2026-11-06T09:00:00+03:00",
+        "decision_time": "2026-11-06T09:00:00+03:00",
+        "timezone": "Europe/Istanbul",
+        "model_version": "0.1.0-b256ccce5fd0",
+        "simulation_only": true
+      },
+      "pressure": null,
+      "pair_analysis": null,
+      "requires_human_approval": true,
+      "automatically_approved": false,
+      "simulation_only": true
+    },
+    {
+      "request_id": "patient-alternatives",
+      "doctor_id": 15,
+      "window": {
+        "start": "2026-11-09T08:40:00+03:00",
+        "end": "2026-11-09T08:50:00+03:00"
+      },
+      "kind": "NORMAL",
+      "reason": "Mesai/mola, branş, hasta ve doktor çakışması kontrol edildi. Risk eksik veya klasik strateji; olasılık uydurmadan ilk uygun saat.",
+      "provenance": {
+        "source": "bilinmiyor",
+        "data_source": "sqlite_sentetik",
+        "data_time": "2026-11-06T09:00:00+03:00",
+        "decision_time": "2026-11-06T09:00:00+03:00",
+        "timezone": "Europe/Istanbul",
+        "model_version": "0.1.0-b256ccce5fd0",
+        "simulation_only": true
+      },
+      "pressure": null,
+      "pair_analysis": null,
+      "requires_human_approval": true,
+      "automatically_approved": false,
+      "simulation_only": true
+    }
+  ],
+  "unassigned_request_ids": [],
+  "reason": "Normal, çakışmasız öneriler; mevcut kayıtlar değiştirilmedi.",
+  "provenance": {
+    "source": "bilinmiyor",
+    "data_source": "sqlite_sentetik",
+    "data_time": "2026-11-06T09:00:00+03:00",
+    "decision_time": "2026-11-06T09:00:00+03:00",
+    "timezone": "Europe/Istanbul",
+    "model_version": "0.1.0-b256ccce5fd0",
+    "simulation_only": true
+  },
+  "automatically_approved": false,
+  "requires_human_approval": true,
+  "simulation_only": true
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "DECISION_TIME_MISMATCH",
+    "message": "Karar zamanı sentetik veri anıyla aynı olmalı; gelecekteki olaylar varsayılmadı.",
+    "details": []
+  }
+}

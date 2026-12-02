@@ -1,0 +1,305 @@
+{
+  "metadata": {
+    "model_version": "0.1.0-b256ccce5fd0",
+    "selected_model": "LogisticRegression",
+    "schema_version": 102,
+    "source_commit": "c75fd386030f21a8b5e9efaa863e88177b78c426",
+    "features": [
+      "yas",
+      "kronik_var",
+      "bekleme_gun",
+      "saat",
+      "tatil_yakin",
+      "mesafe_km",
+      "onceki_randevu_sayisi",
+      "onceki_gelmeme_sayisi",
+      "onceki_iptal_sayisi",
+      "cinsiyet",
+      "brans_id",
+      "hastane_id",
+      "haftanin_gunu",
+      "kaynak"
+    ],
+    "seed": 42,
+    "database_sha256": "58444ae1e6366aa6c25a079964337608051a990c7bf6450cac0e9137ae47d295",
+    "prediction_horizon_hours": 24,
+    "training_last_appointment": "2026-08-31 10:30:00",
+    "python": "3.12.14",
+    "dependencies": {
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "faker": "40.43.0"
+    }
+  },
+  "veri_kalitesi": {
+    "sema_surumu": 102,
+    "veri_ani": "2026-11-06 09:00:00",
+    "toplam_randevu": 5696,
+    "durum_dagilimi": {
+      "BEKLIYOR": 181,
+      "GELDI": 3936,
+      "GELMEDI": 691,
+      "IPTAL": 888
+    },
+    "gorunum_kayit": 4808,
+    "tamamlanmis_kayit": 4627,
+    "dislanan_cifte_tamamlanmis": 187,
+    "dislanan_gec_olusturulan_normal": 374,
+    "egitim_adayi": 4066,
+    "sinif_dagilimi": {
+      "0": 3476,
+      "1": 590
+    },
+    "eksik_degerler_gorunum": {
+      "randevu_id": 0,
+      "hasta_id": 0,
+      "brans_id": 0,
+      "hastane_id": 0,
+      "yas": 0,
+      "cinsiyet": 0,
+      "kronik_var": 0,
+      "bekleme_gun": 0,
+      "haftanin_gunu": 0,
+      "saat": 0,
+      "hava": 0,
+      "tatil_yakin": 0,
+      "mesafe_km": 0,
+      "hatirlatma_gonderildi": 0,
+      "kaynak": 0,
+      "onceki_randevu_sayisi": 0,
+      "onceki_gelmeme_sayisi": 0,
+      "onceki_iptal_sayisi": 0,
+      "hedef_gelmedi": 181,
+      "randevu_zamani": 0,
+      "olusturma_zamani": 0,
+      "durum": 0,
+      "cifte_randevu": 0,
+      "tahmin_zamani": 0
+    },
+    "veri_turleri_gorunum": {
+      "randevu_id": "int64",
+      "hasta_id": "int64",
+      "brans_id": "int64",
+      "hastane_id": "int64",
+      "yas": "int64",
+      "cinsiyet": "object",
+      "kronik_var": "int64",
+      "bekleme_gun": "int64",
+      "haftanin_gunu": "int64",
+      "saat": "int64",
+      "hava": "object",
+      "tatil_yakin": "int64",
+      "mesafe_km": "float64",
+      "hatirlatma_gonderildi": "int64",
+      "kaynak": "object",
+      "onceki_randevu_sayisi": "int64",
+      "onceki_gelmeme_sayisi": "int64",
+      "onceki_iptal_sayisi": "int64",
+      "hedef_gelmedi": "float64",
+      "randevu_zamani": "datetime64[ns]",
+      "olusturma_zamani": "datetime64[ns]",
+      "durum": "object",
+      "cifte_randevu": "int64",
+      "tahmin_zamani": "datetime64[ns]"
+    },
+    "eksik_degerler_egitim": {
+      "randevu_id": 0,
+      "hasta_id": 0,
+      "brans_id": 0,
+      "hastane_id": 0,
+      "yas": 0,
+      "cinsiyet": 0,
+      "kronik_var": 0,
+      "bekleme_gun": 0,
+      "haftanin_gunu": 0,
+      "saat": 0,
+      "hava": 0,
+      "tatil_yakin": 0,
+      "mesafe_km": 0,
+      "hatirlatma_gonderildi": 0,
+      "kaynak": 0,
+      "onceki_randevu_sayisi": 0,
+      "onceki_gelmeme_sayisi": 0,
+      "onceki_iptal_sayisi": 0,
+      "hedef_gelmedi": 0,
+      "randevu_zamani": 0,
+      "olusturma_zamani": 0,
+      "durum": 0,
+      "cifte_randevu": 0,
+      "tahmin_zamani": 0
+    },
+    "veri_turleri_egitim": {
+      "randevu_id": "int64",
+      "hasta_id": "int64",
+      "brans_id": "int64",
+      "hastane_id": "int64",
+      "yas": "int64",
+      "cinsiyet": "object",
+      "kronik_var": "int64",
+      "bekleme_gun": "int64",
+      "haftanin_gunu": "int64",
+      "saat": "int64",
+      "hava": "object",
+      "tatil_yakin": "int64",
+      "mesafe_km": "float64",
+      "hatirlatma_gonderildi": "int64",
+      "kaynak": "object",
+      "onceki_randevu_sayisi": "int64",
+      "onceki_gelmeme_sayisi": "int64",
+      "onceki_iptal_sayisi": "int64",
+      "hedef_gelmedi": "int64",
+      "randevu_zamani": "datetime64[ns]",
+      "olusturma_zamani": "datetime64[ns]",
+      "durum": "object",
+      "cifte_randevu": "int64",
+      "tahmin_zamani": "datetime64[ns]"
+    },
+    "gecmis_denetimi": {
+      "denetlenen_kayit": 4808,
+      "sinir_duzeltilen_kayit": 4
+    },
+    "model_ozellikleri": [
+      "yas",
+      "kronik_var",
+      "bekleme_gun",
+      "saat",
+      "tatil_yakin",
+      "mesafe_km",
+      "onceki_randevu_sayisi",
+      "onceki_gelmeme_sayisi",
+      "onceki_iptal_sayisi",
+      "cinsiyet",
+      "brans_id",
+      "hastane_id",
+      "haftanin_gunu",
+      "kaynak"
+    ],
+    "dislanan_ozellikler": [
+      "randevu_id",
+      "hasta_id",
+      "durum",
+      "hedef_gelmedi",
+      "cifte_randevu",
+      "hava",
+      "sicaklik_c",
+      "hatirlatma_gonderildi",
+      "katilim_teyidi",
+      "onay_zamani",
+      "iptal_zamani",
+      "iptal_kanali",
+      "iptal_nedeni",
+      "randevu_zamani",
+      "olusturma_zamani",
+      "tahmin_zamani"
+    ]
+  },
+  "dis_ayrim": {
+    "egitim": 3231,
+    "test": 814,
+    "boslukta_dislanan": 21,
+    "egitim_baslangic": "2025-11-06 08:10:00",
+    "egitim_bitis": "2026-08-31 10:30:00",
+    "test_baslangic": "2026-09-01 10:40:00",
+    "test_bitis": "2026-11-05 15:00:00",
+    "test_orani": 0.20019675356615838
+  },
+  "ic_dogrulama_ayrimi": {
+    "egitim": 2553,
+    "test": 647,
+    "boslukta_dislanan": 31,
+    "egitim_baslangic": "2025-11-06 08:10:00",
+    "egitim_bitis": "2026-06-30 15:20:00",
+    "test_baslangic": "2026-07-01 15:30:00",
+    "test_bitis": "2026-08-31 10:30:00",
+    "test_orani": 0.2002476013618075
+  },
+  "secim_kurali": "İç doğrulamada en yüksek PR-AUC (AP); eşitlikte LogisticRegression",
+  "dogrulama_metrikleri": {
+    "LogisticRegression": {
+      "roc_auc": 0.7016682286785378,
+      "pr_auc_ap": 0.32182395332284547,
+      "pr_auc_trapezoid": 0.31724924286944156,
+      "precision": 0.4,
+      "recall": 0.10309278350515463,
+      "f1": 0.16393442622950818,
+      "brier_score": 0.11890553639522476,
+      "confusion_matrix": [
+        [
+          535,
+          15
+        ],
+        [
+          87,
+          10
+        ]
+      ],
+      "siniflama_esigi": 0.5
+    },
+    "RandomForestClassifier": {
+      "roc_auc": 0.6874601686972821,
+      "pr_auc_ap": 0.31161610573947796,
+      "pr_auc_trapezoid": 0.3036795330756785,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "brier_score": 0.11890131361739277,
+      "confusion_matrix": [
+        [
+          550,
+          0
+        ],
+        [
+          97,
+          0
+        ]
+      ],
+      "siniflama_esigi": 0.5
+    }
+  },
+  "test_metrikleri": {
+    "LogisticRegression": {
+      "roc_auc": 0.7008792965627498,
+      "pr_auc_ap": 0.3384711324891017,
+      "pr_auc_trapezoid": 0.3349083416001518,
+      "precision": 0.35,
+      "recall": 0.050359712230215826,
+      "f1": 0.0880503144654088,
+      "brier_score": 0.131496255900064,
+      "confusion_matrix": [
+        [
+          662,
+          13
+        ],
+        [
+          132,
+          7
+        ]
+      ],
+      "siniflama_esigi": 0.5
+    },
+    "RandomForestClassifier": {
+      "roc_auc": 0.6932374100719425,
+      "pr_auc_ap": 0.3412192862895247,
+      "pr_auc_trapezoid": 0.3383302705000223,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "brier_score": 0.13139879738137897,
+      "confusion_matrix": [
+        [
+          675,
+          0
+        ],
+        [
+          139,
+          0
+        ]
+      ],
+      "siniflama_esigi": 0.5
+    }
+  },
+  "test_pozitif_orani": 0.17076167076167076,
+  "test_sabit_olasilik_brier": 0.14263284768763984,
+  "matris_duzeni": "[[TN, FP], [FN, TP]]; pozitif=GELMEDI"
+}

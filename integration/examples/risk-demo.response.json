@@ -1,0 +1,19 @@
+{
+  "appointment_id": 9001,
+  "prediction_time": "2030-01-06T09:00:00+03:00",
+  "status": "known",
+  "probability": 0.24041586135481374,
+  "risk_level": "dusuk",
+  "model_version": "0.1.0-b256ccce5fd0",
+  "reason_code": "PREDICTION_AVAILABLE",
+  "reason": "Mevcut modelin 24 saatlik sözleşmesiyle hesaplandı.",
+  "provenance": {
+    "source": "model",
+    "data_source": "bagimsiz_fixture",
+    "data_time": "2030-01-06T09:00:00+03:00",
+    "decision_time": "2030-01-06T09:00:00+03:00",
+    "timezone": "Europe/Istanbul",
+    "model_version": "0.1.0-b256ccce5fd0",
+    "simulation_only": true
+  }
+}

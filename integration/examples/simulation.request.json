@@ -1,0 +1,10 @@
+{
+  "scenario_id": "independent-day-v1",
+  "seed": 42,
+  "repeats": 100,
+  "risk_offset": 0.0,
+  "capacity": 1,
+  "common_shock": 0.0,
+  "service_scale": 1.0,
+  "candidate_order": null
+}

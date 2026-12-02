@@ -1,0 +1,14 @@
+# Yalnız sentetik simülasyon. Otomatik onay yoktur.
+neighbor_minutes = 30
+allow_standby_proposals = false
+max_standby_per_day = 2
+# Birlikte gelmenin en kötü bağımlılık sınırı; model sınıflama eşiği değildir.
+max_joint_show = 0.20
+dependence = 0.0
+
+[costs]
+# Soyut demo maliyet birimleri; hastane maliyeti değildir.
+collision_event = 15.0
+idle_minute = 1.0
+waiting_minute = 0.5
+overtime_minute = 1.0

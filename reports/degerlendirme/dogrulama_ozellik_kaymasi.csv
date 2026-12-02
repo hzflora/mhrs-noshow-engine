@@ -1,0 +1,15 @@
+ozellik,olcum,deger,egitim_ortalama,donem_ortalama
+yas,standart_ortalama_farki,-0.1051861164,40.46611829,37.99381762
+kronik_var,standart_ortalama_farki,-0.06841704162,0.285938112,0.2550231839
+bekleme_gun,standart_ortalama_farki,0.0469302627,11.95691344,12.46058733
+saat,standart_ortalama_farki,-0.03995401421,11.44653349,11.34930448
+tatil_yakin,standart_ortalama_farki,-0.0357033942,0.07755581669,0.06800618238
+mesafe_km,standart_ortalama_farki,-0.08853797271,15.21492362,12.15378671
+onceki_randevu_sayisi,standart_ortalama_farki,0.9062252225,2.538190364,5.080370943
+onceki_gelmeme_sayisi,standart_ortalama_farki,0.5436377581,0.3443008226,0.7959814529
+onceki_iptal_sayisi,standart_ortalama_farki,0.5517729844,0.4864864865,0.9489953632
+cinsiyet,toplam_varyasyon,0.06922970279,,
+brans_id,toplam_varyasyon,0.2097638261,,
+hastane_id,toplam_varyasyon,0.09002954974,,
+haftanin_gunu,toplam_varyasyon,0.03173343359,,
+kaynak,toplam_varyasyon,0.01724310158,,

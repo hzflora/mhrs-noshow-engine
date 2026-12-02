@@ -1,0 +1,54 @@
+name: Python ve yerel entegrasyon
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - name: Kilitli bağımlılıklar ve proje
+        run: |
+          python -m pip install -r requirements-lock.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip install --no-deps -e .
+      - name: Ruff ve format
+        run: |
+          python -m ruff check src scripts tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m ruff format --check src scripts tests
+      - name: Sabit commit ile veri ve mevcut eğitim
+        run: |
+          python scripts/bootstrap.py --report tmp/release/bootstrap.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/train.py --report tmp/release/training.json
+      - name: Bağımsız demo hazırlığı
+        run: python scripts/demo_e2e.py --output tmp/release/demo
+      - name: Tüm pytest ve gerçek HTTP
+        run: python -m pytest -q -W error
+      - name: API ve demo smoke
+        run: |
+          python scripts/api_smoke.py --output tmp/release/api-smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/demo_http_smoke.py --output tmp/release/demo-smoke --demo-json tmp/release/demo/demo.json
+      - name: Syntax ve bağımlılıklar
+        run: |
+          python -m compileall -q src scripts tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip check

@@ -1,0 +1,19 @@
+{
+  "appointment_id": 5512,
+  "prediction_time": "2026-11-08T08:20:00+03:00",
+  "status": "risk_unknown",
+  "probability": null,
+  "risk_level": null,
+  "model_version": "0.1.0-b256ccce5fd0",
+  "reason_code": "PREDICTION_WINDOW_NOT_REACHED",
+  "reason": "24 saat önceki tahmin anına henüz ulaşılmadı.",
+  "provenance": {
+    "source": "bilinmiyor",
+    "data_source": "sqlite_sentetik",
+    "data_time": "2026-11-06T09:00:00+03:00",
+    "decision_time": "2026-11-06T09:00:00+03:00",
+    "timezone": "Europe/Istanbul",
+    "model_version": "0.1.0-b256ccce5fd0",
+    "simulation_only": true
+  }
+}

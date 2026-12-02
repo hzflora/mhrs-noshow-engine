@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "PAST_DAY_UNSUPPORTED",
+    "message": "Geçmiş takvim durumu yeniden kurulamaz.",
+    "details": []
+  }
+}
