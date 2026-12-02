@@ -1,0 +1,3 @@
+# Kaynak sema ve vendor dosyalari bayt duzeyinde korunur.
+/src/mhrs_noshow/demo/schema_v102.sql -text
+/src/mhrs_noshow/demo/assets/** -text

@@ -1,0 +1,454 @@
+{
+  "source_head": "7d325626dc014e5d07a60cfb95adf4d814cf512f",
+  "windows_clone": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc",
+  "core_autocrlf": true,
+  "steps": [
+    {
+      "name": "venv",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\release\\python\\cpython-3.12.10-windows-x86_64-none\\python.exe",
+        "-m",
+        "venv",
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 5.812,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\venv.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "dependencies",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "--no-cache-dir",
+        "-r",
+        "requirements-lock.txt"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 68.188,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\dependencies.log",
+      "log_sha256": "d8fb44b1e59738abc91ac3035e0a9bd82ae6ad7248c8c5c6b017337775814379"
+    },
+    {
+      "name": "project",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "--no-deps",
+        "-e",
+        "."
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 7.907,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\project.log",
+      "log_sha256": "6b50488b1fb2de6d3f9f6c10b6d4aa41811173725b31cc811b50e42eb808033a"
+    },
+    {
+      "name": "bootstrap",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "scripts/bootstrap.py",
+        "--report",
+        "tmp/checkout-check/bootstrap.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 33.687,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\bootstrap.log",
+      "log_sha256": "2f4de3ea74eef4f84f9a4afc2251ba4c3a12c7c582125c2db1c1fb39f0a06b76"
+    },
+    {
+      "name": "reproduced-failures",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_demo_e2e.py::test_fixture_uses_source_schema_without_source_data",
+        "tests/test_demo_e2e.py::test_bundled_asset_integrity",
+        "-q",
+        "--tb=short",
+        "-W",
+        "error"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "seconds": 3.625,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\reproduced-failures.log",
+      "log_sha256": "62301d3feac6176a73b0308fe9c84cc573312ad192eaa22782bf73b83b7cdf68"
+    },
+    {
+      "name": "attributes-test-index",
+      "command": [
+        "git",
+        "add",
+        "--",
+        ".gitattributes"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.078,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\attributes-test-index.log",
+      "log_sha256": "27c51123b0695a2886e7887d49f40ec1e9681190c0f62ae5e15c1e08b2c4ed22"
+    },
+    {
+      "name": "fresh-checkout-with-attributes",
+      "command": [
+        "git",
+        "checkout-index",
+        "--all",
+        "--force"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.031,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\fresh-checkout-with-attributes.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fixed-integrity-tests",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_demo_e2e.py::test_fixture_uses_source_schema_without_source_data",
+        "tests/test_demo_e2e.py::test_bundled_asset_integrity",
+        "-q",
+        "-W",
+        "error"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 2.781,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\fixed-integrity-tests.log",
+      "log_sha256": "d36ab2194867bedb94940f4b8c2b2f2a6da634ec015576771901f5942e467644"
+    },
+    {
+      "name": "training-isolated",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "scripts/train.py",
+        "--report",
+        "tmp/checkout-check/training.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 3.11,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\training-isolated.log",
+      "log_sha256": "01e73e61365e3d4938f378c73df0554c5afed0dc4cb8fd54acd8d6bb0c734d9c"
+    },
+    {
+      "name": "demo",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "scripts/demo_e2e.py",
+        "--output",
+        "tmp/checkout-check/demo"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 3.406,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\demo.log",
+      "log_sha256": "d869fd031d88d070da592d4bb6c6ac70e3f7119bb4b4fda48382d38b320f2158"
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-W",
+        "error",
+        "--junitxml",
+        "tmp/checkout-check/pytest.xml"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 20.906,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\pytest.log",
+      "log_sha256": "56767d221d28aee513b6e7428260b482fe54951a4e1b3a1d75b990ae31eba501"
+    },
+    {
+      "name": "ruff",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "scripts",
+        "tests"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.469,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\ruff.log",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "name": "format",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "scripts",
+        "tests"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.093,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\format.log",
+      "log_sha256": "d6618aac860f8215745a8e56a5cc32d7f88af148570217bf95dcb18d3ed520d1"
+    },
+    {
+      "name": "compileall",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "-m",
+        "compileall",
+        "-q",
+        "src",
+        "scripts",
+        "tests"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.157,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\compileall.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pip-check",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 0.64,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\pip-check.log",
+      "log_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+    },
+    {
+      "name": "api-smoke",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "scripts/api_smoke.py",
+        "--output",
+        "tmp/checkout-check/api-smoke"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 3.422,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\api-smoke.log",
+      "log_sha256": "352a982bb64515b29786237cb893e7132d389e94a658fa3f0294b66d948c858b"
+    },
+    {
+      "name": "demo-smoke",
+      "command": [
+        "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\.venv\\Scripts\\python.exe",
+        "scripts/demo_http_smoke.py",
+        "--output",
+        "tmp/checkout-check/demo-smoke",
+        "--demo-json",
+        "tmp/checkout-check/demo/demo.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 3.609,
+      "log": "D:\\repo\\mhrs-noshow-engine\\tmp\\checkout-fix\\windows-clone-vc5rvimc\\tmp\\checkout-check\\demo-smoke.log",
+      "log_sha256": "156e98039435b646e660afa9a984dc87ce5494c02f08bb227193417376065009"
+    }
+  ],
+  "success": true,
+  "before": [
+    {
+      "path": "src/mhrs_noshow/demo/schema_v102.sql",
+      "sha256": "4a1a2ffa4ccc485cfa77a6030411ea27890900eb1c2d562c4452649fc0d8d880",
+      "blob_sha256": "64655f953eda0c70e429a8d9894c1a8e70566c9bf18b7632924ec02932cd3231",
+      "lf": 488,
+      "crlf": 488,
+      "byte_identical_to_blob": false,
+      "manifest_sha256": null
+    },
+    {
+      "path": "src/mhrs_noshow/demo/assets/swagger-ui-bundle.js",
+      "sha256": "32d7be86de66f332cd374664bb49186cc57c93a0d73e8a76b631da714bda671f",
+      "blob_sha256": "b164c5a22535e40dae08c00271674a67e437ec195098c55fcedf8ffac7ac3c88",
+      "lf": 1,
+      "crlf": 1,
+      "byte_identical_to_blob": false,
+      "manifest_sha256": "b164c5a22535e40dae08c00271674a67e437ec195098c55fcedf8ffac7ac3c88"
+    },
+    {
+      "path": "src/mhrs_noshow/demo/assets/swagger-ui.css",
+      "sha256": "322d5ea9dc655f658dba5029b281fdb5f85cc22a77a80c816e71d8fa36d887aa",
+      "blob_sha256": "7eb9f5a125e4bc9b3f0b71869b66d1a3d7c501f972f53d44ef91c2ae6c5bda5e",
+      "lf": 5,
+      "crlf": 5,
+      "byte_identical_to_blob": false,
+      "manifest_sha256": "7eb9f5a125e4bc9b3f0b71869b66d1a3d7c501f972f53d44ef91c2ae6c5bda5e"
+    },
+    {
+      "path": "src/mhrs_noshow/demo/assets/LICENSE",
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "blob_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "lf": 202,
+      "crlf": 202,
+      "byte_identical_to_blob": false,
+      "manifest_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "src/mhrs_noshow/demo/assets/NOTICE",
+      "sha256": "4056ddf68fbec945c1386e288b45accbb6f6513bab8b871591e7a184e528f86f",
+      "blob_sha256": "0d20d1adef18aee3f40dd258172155521ce702ac445cb5f7b7d60ed32dad2fb2",
+      "lf": 2,
+      "crlf": 2,
+      "byte_identical_to_blob": false,
+      "manifest_sha256": "0d20d1adef18aee3f40dd258172155521ce702ac445cb5f7b7d60ed32dad2fb2"
+    }
+  ],
+  "after": [
+    {
+      "path": "src/mhrs_noshow/demo/schema_v102.sql",
+      "sha256": "64655f953eda0c70e429a8d9894c1a8e70566c9bf18b7632924ec02932cd3231",
+      "blob_sha256": "64655f953eda0c70e429a8d9894c1a8e70566c9bf18b7632924ec02932cd3231",
+      "lf": 488,
+      "crlf": 0,
+      "byte_identical_to_blob": true,
+      "manifest_sha256": null
+    },
+    {
+      "path": "src/mhrs_noshow/demo/assets/swagger-ui-bundle.js",
+      "sha256": "b164c5a22535e40dae08c00271674a67e437ec195098c55fcedf8ffac7ac3c88",
+      "blob_sha256": "b164c5a22535e40dae08c00271674a67e437ec195098c55fcedf8ffac7ac3c88",
+      "lf": 1,
+      "crlf": 0,
+      "byte_identical_to_blob": true,
+      "manifest_sha256": "b164c5a22535e40dae08c00271674a67e437ec195098c55fcedf8ffac7ac3c88"
+    },
+    {
+      "path": "src/mhrs_noshow/demo/assets/swagger-ui.css",
+      "sha256": "7eb9f5a125e4bc9b3f0b71869b66d1a3d7c501f972f53d44ef91c2ae6c5bda5e",
+      "blob_sha256": "7eb9f5a125e4bc9b3f0b71869b66d1a3d7c501f972f53d44ef91c2ae6c5bda5e",
+      "lf": 5,
+      "crlf": 0,
+      "byte_identical_to_blob": true,
+      "manifest_sha256": "7eb9f5a125e4bc9b3f0b71869b66d1a3d7c501f972f53d44ef91c2ae6c5bda5e"
+    },
+    {
+      "path": "src/mhrs_noshow/demo/assets/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "blob_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "lf": 202,
+      "crlf": 0,
+      "byte_identical_to_blob": true,
+      "manifest_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "src/mhrs_noshow/demo/assets/NOTICE",
+      "sha256": "0d20d1adef18aee3f40dd258172155521ce702ac445cb5f7b7d60ed32dad2fb2",
+      "blob_sha256": "0d20d1adef18aee3f40dd258172155521ce702ac445cb5f7b7d60ed32dad2fb2",
+      "lf": 2,
+      "crlf": 0,
+      "byte_identical_to_blob": true,
+      "manifest_sha256": "0d20d1adef18aee3f40dd258172155521ce702ac445cb5f7b7d60ed32dad2fb2"
+    }
+  ],
+  "after_tests": [
+    {
+      "path": "src/mhrs_noshow/demo/schema_v102.sql",
+      "sha256": "64655f953eda0c70e429a8d9894c1a8e70566c9bf18b7632924ec02932cd3231",
+      "blob_sha256": "64655f953eda0c70e429a8d9894c1a8e70566c9bf18b7632924ec02932cd3231",
+      "lf": 488,
+      "crlf": 0,
+      "byte_identical_to_blob": true,
+      "manifest_sha256": null
+    },
+    {
+      "path": "src/mhrs_noshow/demo/assets/swagger-ui-bundle.js",
+      "sha256": "b164c5a22535e40dae08c00271674a67e437ec195098c55fcedf8ffac7ac3c88",
+      "blob_sha256": "b164c5a22535e40dae08c00271674a67e437ec195098c55fcedf8ffac7ac3c88",
+      "lf": 1,
+      "crlf": 0,
+      "byte_identical_to_blob": true,
+      "manifest_sha256": "b164c5a22535e40dae08c00271674a67e437ec195098c55fcedf8ffac7ac3c88"
+    },
+    {
+      "path": "src/mhrs_noshow/demo/assets/swagger-ui.css",
+      "sha256": "7eb9f5a125e4bc9b3f0b71869b66d1a3d7c501f972f53d44ef91c2ae6c5bda5e",
+      "blob_sha256": "7eb9f5a125e4bc9b3f0b71869b66d1a3d7c501f972f53d44ef91c2ae6c5bda5e",
+      "lf": 5,
+      "crlf": 0,
+      "byte_identical_to_blob": true,
+      "manifest_sha256": "7eb9f5a125e4bc9b3f0b71869b66d1a3d7c501f972f53d44ef91c2ae6c5bda5e"
+    },
+    {
+      "path": "src/mhrs_noshow/demo/assets/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "blob_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "lf": 202,
+      "crlf": 0,
+      "byte_identical_to_blob": true,
+      "manifest_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "src/mhrs_noshow/demo/assets/NOTICE",
+      "sha256": "0d20d1adef18aee3f40dd258172155521ce702ac445cb5f7b7d60ed32dad2fb2",
+      "blob_sha256": "0d20d1adef18aee3f40dd258172155521ce702ac445cb5f7b7d60ed32dad2fb2",
+      "lf": 2,
+      "crlf": 0,
+      "byte_identical_to_blob": true,
+      "manifest_sha256": "0d20d1adef18aee3f40dd258172155521ce702ac445cb5f7b7d60ed32dad2fb2"
+    }
+  ],
+  "clone_head_unchanged": true,
+  "actions_run_url": "https://github.com/hzflora/mhrs-noshow-engine/actions/runs/46914723889",
+  "actions_job_url": "https://github.com/hzflora/mhrs-noshow-engine/actions/runs/46914723889/job/143579436084",
+  "actions_before": {
+    "passed": 199,
+    "failed": 2
+  },
+  "local_after": {
+    "passed": 201,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "existing_file_count": 155,
+  "existing_files_changed": [],
+  "model_sha256": "f52c4316d2fe74bddda5b4111155885e20b78e39ebd62d2223abb462621ae13c",
+  "database_sha256": "58444ae1e6366aa6c25a079964337608051a990c7bf6450cac0e9137ae47d295",
+  "test_module_unchanged": true,
+  "manifest_unchanged": true,
+  "main_index_unchanged": true,
+  "new_commits_created": false,
+  "pushed": false,
+  "attributes": "# Kaynak sema ve vendor dosyalari bayt duzeyinde korunur.\n/src/mhrs_noshow/demo/schema_v102.sql -text\n/src/mhrs_noshow/demo/assets/** -text\n",
+  "reference_unittest_summary": [
+    "Ran 106 tests in 13.623s"
+  ],
+  "pytest_summary": "201 passed in 19.94s",
+  "quality_summaries": {
+    "ruff": "All checks passed!",
+    "format": "55 files already formatted",
+    "compileall": "",
+    "pip-check": "No broken requirements found.",
+    "fixed-integrity-tests": "..                                                                       [100%]\n2 passed in 1.85s"
+  },
+  "api_smoke_requests": 13,
+  "demo_smoke_requests": 18
+}
