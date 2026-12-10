@@ -29,6 +29,7 @@ dist/
 *.sqlite*
 *.joblib
 /tmp/
+/scripts/docker-data/
 /reports/teslim/clean-logs/
 .coverage
 htmlcov/
