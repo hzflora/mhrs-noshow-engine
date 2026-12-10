@@ -1,0 +1,4 @@
+# MHRS Modül 3 - İsteğe bağlı Streamlit canlı demo arayüzü bağımlılıkları.
+# Çekirdek kilit dosyası (requirements-lock.txt) değiştirilmez.
+streamlit==1.68.0
+altair==6.4.0
