@@ -22,10 +22,14 @@ jobs:
         with:
           python-version: '3.12.10'
           cache: pip
-          cache-dependency-path: requirements-lock.txt
-      - name: Kilitli bağımlılıklar ve proje
+          cache-dependency-path: |
+            requirements-lock.txt
+            requirements-ui.txt
+      - name: Kilitli bağımlılıklar, UI bağımlılıkları ve proje
         run: |
           python -m pip install -r requirements-lock.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip install -r requirements-ui.txt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m pip install --no-deps -e .
       - name: Ruff ve format

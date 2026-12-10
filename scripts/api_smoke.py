@@ -149,7 +149,7 @@ def main() -> None:
                 == 422
             )
             status, schema = request("/openapi.json")
-            assert status == 200 and len(schema["paths"]) == 6
+            assert status == 200 and len(schema["paths"]) == 7
             assert request("/docs")[0] == 200
         finally:
             process.terminate()

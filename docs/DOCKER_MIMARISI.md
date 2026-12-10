@@ -1,6 +1,6 @@
 # MHRS Modül 3 + Modül 2 — Docker ve Entegrasyon Mimarisi
 
-Bu belge, Modül 2 ve Modül 3 servislerinin izole container'larda nasıl çalıştığını, ortak SQLite veritabanının nasıl paylaşıldığını, Modül 2 modelinin ne zaman eğitildiğini ve birleşik Streamlit uçtan uca akışının sınırlarını açıklar.
+Bu belge, tek Git deposu (`hzflora/mhrs-noshow-engine`) içinde Modül 2 ve Modül 3 servislerinin izole container'larda nasıl çalıştığını, ortak SQLite veritabanının kalıcı Docker volume'ları üzerinden nasıl paylaşıldığını, modellerin ne zaman eğitildiğini ve birleşik akışın güvenlik sınırlarını açıklar.
 
 ---
 
@@ -11,19 +11,21 @@ flowchart LR
     U["Kullanıcı Tarayıcısı<br/>Ana Giriş: 127.0.0.1:8501 (Modül 2)<br/>Randevu Planlama: 127.0.0.1:8502 (Modül 3)"] --> M2["mhrs-module2-api<br/>127.0.0.1:8501 + 8001<br/>triyaj.api:app"]
     U --> UI["streamlit-ui<br/>127.0.0.1:8502 -> :8501<br/>Python 3.12.10 · Streamlit"]
     UI -->|"HTTP (Docker DNS)<br/>GET /triyaj/handoff/{token}<br/>POST /triyaj/analiz"| M2
-    UI -->|"HTTP (Docker DNS)<br/>GET /health, /schedule-dates, /schedule<br/>POST /recommendations"| M3["mhrs-module3-api<br/>127.0.0.1:8000<br/>create_demo_app"]
-    INIT["mhrs-module2-init<br/>(tek seferlik)"] -->|"DOĞRULA + KOPYALA + EĞİT"| M2DATA["scripts/docker-data/module2/cikti/<br/>mhrs.db + triyaj_model.joblib<br/>+ module2_manifest.json"]
-    SRCDB["./data/mhrs.db<br/>(salt okunur)"] -.->|"ro mount"| INIT
-    SRCDB -.->|"ro mount"| M3
-    M3MOD["./models/noshow.joblib<br/>(salt okunur)"] -.->|"ro mount"| M3
-    M2DATA -.->|"ro mount (/app/cikti)"| M2
+    UI -->|"HTTP (Docker DNS)<br/>GET /health, /schedule-dates, /schedule<br/>POST /recommendations, /simulations/compare"| M3["mhrs-module3-api<br/>127.0.0.1:8000<br/>create_demo_app"]
+
+    INIT3["mhrs-module3-init<br/>(tek seferlik, Exited 0)"] -->|"ÜRET + DOĞRULA + EĞİT"| VOL3[("mhrs-module3-data<br/>/app/runtime<br/>mhrs.db + noshow.joblib<br/>+ module3_manifest.json")]
+    VOL3 -.->|"ro mount (/app/runtime)"| M3
+    VOL3 -.->|"ro mount (/source-data)"| INIT2["mhrs-module2-init<br/>(tek seferlik, Exited 0)"]
+    INIT2 -->|"DOĞRULA + KOPYALA + EĞİT"| VOL2[("mhrs-module2-data<br/>/app/cikti<br/>mhrs.db + triyaj_model.joblib<br/>+ module2_manifest.json")]
+    VOL2 -.->|"ro mount (/app/cikti)"| M2
 ```
 
-### Neden Ayrı Container'lar?
+### Neden Ayrı Container'lar ve Kalıcı Volume'lar?
 
-- **Bağımlılık izolasyonu:** Modül 2 (`mhrs-ai-triyaj`) ve Modül 3 (`mhrs-noshow-engine`) farklı paket sürümleri gerektirebilir. Modül 2 kodları ve bağımlılıkları Modül 3 Python ortamına karışmaz.
-- **Tek image, çift rol (Modül 3):** `mhrs-module3-noshow:local` image'ı hem `mhrs-module3-api` hem `streamlit-ui` servisleri tarafından farklı komutlarla çalıştırılır.
-- **Salt okunur çalışma:** Her iki API servisi de veritabanı ve model dosyalarını `:ro` (salt okunur) volume olarak bağlar; hiçbir runtime isteği SQLite veritabanına yazamaz.
+- **Tek depo, sıfır harici klon:** Gerçek Modül 2 kaynak kodu `integrations/module2/` altında yer alır ([UPSTREAM.md](../integrations/module2/UPSTREAM.md)). Harici klasör veya ikinci bir Git deposu gerekmez.
+- **Bağımlılık izolasyonu:** Modül 2 ve Modül 3 kendi Dockerfile ve kilitli paket listeleriyle (`integrations/module2/requirements.lock` vs. `requirements-lock.txt` + `requirements-ui.txt`) izole biçimde derlenir.
+- **Tek image, çift rol (Modül 3):** `mhrs-module3-noshow:local` image'ı `mhrs-module3-init`, `mhrs-module3-api` ve `streamlit-ui` servisleri tarafından farklı komutlarla kullanılır.
+- **Salt okunur çalışma:** Her iki API servisi de (`mhrs-module2-api`, `mhrs-module3-api`) kendi veri/model volume'unu `:ro` (salt okunur) bağlar; hiçbir runtime isteği SQLite veritabanına yazamaz.
 
 ---
 
@@ -31,68 +33,54 @@ flowchart LR
 
 | Bileşen | Taban Image | Platform | Zaman Dilimi | Bağımlılık Dosyası |
 |---|---|---|---|---|
-| **Modül 3 API & Streamlit** | `python:3.12.10-slim-bookworm` | `linux/amd64` | `Europe/Istanbul` (`tzdata`) | `requirements-lock.txt` + `requirements-ui.txt` |
-| **Modül 2 Init & API** | `python:3.12.10-slim-bookworm` | `linux/amd64` | `Europe/Istanbul` (`tzdata`) | `docker/module2/requirements.lock` |
+| **Modül 3 Init, API & Streamlit** | `python:3.12.10-slim-bookworm` | `linux/amd64` | `Europe/Istanbul` (`tzdata`) | `requirements-lock.txt` + `requirements-ui.txt` |
+| **Modül 2 Init & API** | `python:3.12.10-slim-bookworm` | `linux/amd64` | `Europe/Istanbul` (`tzdata`) | `integrations/module2/requirements.lock` |
 
 - Modül 3 `Dockerfile` kurulum sonrası `pip check` çalıştırır ve non-root `mhrs` kullanıcısı ile çalışır.
-- Modül 2 `docker/module2/Dockerfile` yalnızca triyaj eğitimi ve FastAPI için gereken paketleri kurar; Modül 2'nin kendi Streamlit bağımlılıklarını eklemez.
+- Modül 2 `integrations/module2/Dockerfile` yalnızca triyaj eğitimi ve FastAPI için gereken paketleri kurar.
 
 ---
 
-## 3. DB ve Model Dosyaları Nereye Kaydedilir?
+## 3. Veritabanı ve Model Dosyaları Nerede Saklanır?
 
-| Artifact | Host Konumu | Container İçi Konum | Erişim |
+Docker kurulumunda host dizininde `data/mhrs.db` veya `models/noshow.joblib` bulunması gerekmez. Üretilen tüm veritabanı ve model dosyaları iki adlandırılmış kalıcı Docker volume'unda saklanır:
+
+| Artifact | Docker Volume | Container İçi Konum | Erişim |
 |---|---|---|---|
-| Modül 3 kaynak SQLite | `./data/mhrs.db` | `/app/data/mhrs.db` (M3), `/source-db/mhrs.db` (M2 init) | Salt okunur (`ro`) |
-| Modül 3 No-Show modeli | `./models/noshow.joblib` | `/app/models/noshow.joblib` | Salt okunur (`ro`) |
-| Modül 3 konfigürasyonları | `./config/` | `/app/config/` | Salt okunur (`ro`) |
-| Modül 3 kilitli raporlar | `./reports/` | `/app/reports/` | Salt okunur (`ro`) |
-| Modül 2 ortak DB kopyası | `./scripts/docker-data/module2/cikti/mhrs.db` | `/app/cikti/mhrs.db` | Init: `rw`, API: `ro` |
-| Modül 2 eğitilmiş modeli | `./scripts/docker-data/module2/cikti/triyaj_model.joblib` | `/app/cikti/triyaj_model.joblib` | Init: `rw`, API: `ro` |
-| Modül 2 eğitim raporu ve manifest | `./scripts/docker-data/module2/cikti/triyaj_rapor.json` ve `module2_manifest.json` | `/app/cikti/` | Init: `rw`, API: `ro` |
+| Ortak sentetik SQLite (`mhrs.db`, `user_version=102`) | `mhrs-module3-data` | `/app/runtime/mhrs.db` (M3), `/source-data/mhrs.db` (M2 init) | M3 init: `rw`, M3 API & M2 init: `ro` |
+| Modül 3 No-Show modeli (`noshow.joblib`), rapor ve manifest | `mhrs-module3-data` | `/app/runtime/` | M3 init: `rw`, M3 API: `ro` |
+| Modül 3 konfigürasyonları ve kilitli raporlar | Image içinde | `/app/config/`, `/app/reports/` | Salt okunur |
+| Modül 2 ortak DB kopyası (`mhrs.db`) | `mhrs-module2-data` | `/app/cikti/mhrs.db` | M2 init: `rw`, M2 API: `ro` |
+| Modül 2 eğitilmiş modeli (`triyaj_model.joblib`), rapor ve manifest | `mhrs-module2-data` | `/app/cikti/` | M2 init: `rw`, M2 API: `ro` |
 
-- `./scripts/docker-data/` dizini `.gitignore` içine eklenmiştir; Git deposuna eklenmez ancak host üzerinde kalıcıdır.
+- `docker compose down` bu iki kalıcı volume'u korur; `docker compose down -v` ise siler ve bir sonraki başlangıçta sıfırdan yeniden hazırlanmalarını tetikler.
 
 ---
 
-## 4. Modül 2 Modeli Ne Zaman Eğitilir? (Hangi Durumlarda Yeniden Eğitim Gerekir?)
+## 4. Init Servisleri ve Otomatik Model Eğitimi
 
-`mhrs-module2-init` container'ı `docker/module2/init_module2.py` script'ini çalıştırır:
+### `mhrs-module3-init` (`docker/module3/init_module3.py`)
 
-1. Kaynak `data/mhrs.db` üzerinde `PRAGMA integrity_check == 'ok'` ve `PRAGMA user_version == 102` doğrulaması yapar.
-2. `scripts/docker-data/module2/cikti/mhrs.db` yoksa veya SHA-256 değeri kaynakla farklıysa kopyayı günceller.
-3. Aşağıdaki koşulların **tamamı** sağlanıyorsa yeniden eğitim **yapılmaz** (mevcut model doğrudan kullanılır):
-   - `triyaj_model.joblib`, `triyaj_rapor.json` ve `module2_manifest.json` dosyaları mevcut.
-   - `manifest.source_db_sha256` == güncel `data/mhrs.db` SHA-256.
-   - `manifest.module2_commit` == sabit Modül 2 commit SHA (`8d0241fd79eaa98ee9f5e7cfd4562ae4a8bda6a7`).
-   - `manifest.scikit_learn_version` == container içindeki `scikit-learn` sürümü.
-   - `manifest.model_sha256` == diskteki `triyaj_model.joblib` SHA-256.
-4. Bu koşullardan herhangi biri bozulursa `python -m triyaj.egit --db /app/cikti/mhrs.db --cikti /app/cikti/triyaj_model.joblib --rapor /app/cikti/triyaj_rapor.json` komutu otomatik çalışır ve yeni `module2_manifest.json` yazılır.
+1. `/app/runtime/mhrs.db` dosyasının mevcut ve geçerli (`PRAGMA integrity_check == 'ok'`, `user_version == 102`, `foreign_key_check == []`) olup olmadığını kontrol eder; geçerli değilse dahil edilmiş sentetik üreticiyle (`tohum=42`, `veri_ani=2026-11-06 09:00:00`) üretir.
+2. `noshow.joblib` ve `module3_manifest.json` mevcutsa ve `db_sha256`, `scikit_learn_version` ve `model_sha256` eşleşiyorsa yeniden eğitim yapmaz.
+3. Aksi halde `scripts/train.py` ile modeli eğitir, manifest'i yazar ve `Exited (0)` ile çıkar.
 
-**Özetle yeniden eğitim yalnızca şu durumlarda tetiklenir:**
-- İlk kurulumda (`triyaj_model.joblib` yoksa),
-- `data/mhrs.db` değiştiğinde,
-- Modül 2 commit sürümü güncellendiğinde,
-- Container içindeki `scikit-learn` sürümü değiştiğinde veya model dosyası bozulduğunda.
+### `mhrs-module2-init` (`integrations/module2/init_module2.py`)
 
-Servislerin normal yeniden başlatılmasında (`docker_down.ps1` → `docker_up.ps1`) yeniden eğitim yapılmaz.
+1. `/source-data/mhrs.db` dosyasını salt okunur olarak doğrular (`PRAGMA integrity_check == 'ok'`, `PRAGMA user_version == 102`).
+2. `/app/cikti/mhrs.db` yoksa veya SHA-256 değeri farklıysa kopyalar ve doğrular.
+3. `triyaj_model.joblib`, `triyaj_rapor.json` ve `module2_manifest.json` mevcutsa ve `source_db_sha256`, `module2_commit` (`8d0241fd79eaa98ee9f5e7cfd4562ae4a8bda6a7`), `scikit_learn_version` ve `model_sha256` eşleşiyorsa yeniden eğitim yapmaz.
+4. Aksi halde `python -m triyaj.egit` komutuyla modeli eğitir, manifest'i yazar ve `Exited (0)` ile çıkar.
 
 ---
 
 ## 5. Modül 2 + Modül 3 API Eşleştirmesi ve Güvenlik Sınırları
 
-Birleşik Streamlit sekmesi (**“6. Uçtan Uca (M2+M3)”** / `ui/e2e_flow.py`):
-
-1. `POST /triyaj/analiz` (Modül 2) → `onerilen_brans.brans_id`, `uygun_doktorlar[].doktor_id`, `acil_mi`, `aciliyet`, `guven_skoru`, `doktor_ozeti`.
-2. **ACİL Güvenlik Kapısı:** `acil_mi == true` veya `aciliyet == "ACIL"` durumunda akış durdurulur; Modül 3 takvim veya öneri çağrısı **kesinlikle gönderilmez**, acil servis uyarısı gösterilir.
-3. Acil değilse:
-   - `GET /api/v1/doctors/{doctor_id}/schedule?date=...` (Modül 3) ile seçilen doktorun takvimi getirilir.
-   - `GET /health` yanıtındaki `data_snapshot_time` (açık `+03:00` ofsetli) `decision_time` olarak kullanılarak `POST /api/v1/scheduling/recommendations` (Modül 3) çağrılır:
-     - `onerilen_brans.brans_id` → `branch_id`
-     - `uygun_doktorlar[].doktor_id` → `doctor_id`
-     - seçilen `hasta_id` → `patient_id`
-4. **Kritik Model Ayrımı:**
-   - Modül 2 `guven_skoru` = şikâyet metni sınıflandırma güveni.
-   - Modül 3 `probability` = randevuya gelmeme (No-Show) olasılığı.
-   - İki değer asla birbirinin yerine kullanılmaz. Yeni randevu taslağı henüz DB'ye kaydedilmediğinden No-Show olasılığı bilinmiyor (`null`) olarak gösterilir.
-5. **Salt Taslak Kuralı:** Tüm öneriler `simulation_only=true`, `requires_human_approval=true`, `automatically_approved=false` bayraklarıyla sunulur; veritabanına kayıt yazılmaz.
+1. **Handoff Akışı:** Modül 2 web arayüzünde (`http://127.0.0.1:8501`) acil olmayan şikâyet analizinden sonra `POST /triyaj/handoff` ile tek kullanımlık, 5 dakika TTL'li bir token üretilir. Modül 3 Streamlit (`http://127.0.0.1:8502`) bu token'ı `GET /triyaj/handoff/{token}` ile tüketir; orijinal şikâyet metni URL'ye yazılmaz.
+2. **ACİL Güvenlik Kapısı:** `acil_mi == true` veya `aciliyet == "ACIL"` durumunda randevu planlama akışı durdurulur; Modül 3 takvim veya öneri çağrısı gönderilmez.
+3. **Takvim ve Öneri Çağrıları:** Acil olmayan durumlarda Modül 3 `GET /api/v1/doctors/{doctor_id}/schedule-dates`, `GET /api/v1/doctors/{doctor_id}/schedule?date=...` ve `POST /api/v1/scheduling/recommendations` uç noktaları Modül 2'den gelen `doktor_id` ve `brans_id` referanslarıyla çağrılır.
+4. **Kritik Skor Ayrımı:**
+   - Modül 2 `guven_skoru` = şikâyet metni triyaj/sınıflandırma güveni.
+   - Modül 3 `probability` = mevcut randevuya gelmeme (No-Show) olasılığı.
+   - İki değer asla birbirinin yerine kullanılmaz. Yeni randevu taslağı veritabanına kayıtlı olmadığından No-Show olasılığı `null` (`risk_unknown`) olabilir; bu sıfır risk veya uygunsuz slot anlamına gelmez.
+5. **Salt Taslak Kuralı:** Tüm öneriler `simulation_only=true`, `requires_human_approval=true`, `automatically_approved=false` sınırları içindedir; veritabanına kayıt yazılmaz.

@@ -142,7 +142,7 @@ def main() -> None:
                 )[0]
                 == 422
             )
-            assert len(request("/openapi.json")[1]["paths"]) == 7
+            assert len(request("/openapi.json")[1]["paths"]) == 11
             status, docs = request("/docs")
             assert status == 200 and "https://" not in docs and "http://" not in docs
             for name in ("swagger-ui-bundle.js", "swagger-ui.css", "favicon.svg"):

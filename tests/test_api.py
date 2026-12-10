@@ -448,7 +448,7 @@ def test_openapi_and_readonly_post_requests(
     before = hashlib.sha256(api_setup.settings.database.read_bytes()).hexdigest()
     schema = client.get("/openapi.json")
     assert schema.status_code == 200
-    assert len(schema.json()["paths"]) == 6
+    assert len(schema.json()["paths"]) == 7
     assert "ErrorResponse" in schema.json()["components"]["schemas"]
     assert client.get("/docs").status_code == 200
     client.post("/api/v1/scheduling/recommendations", json=recommendation())

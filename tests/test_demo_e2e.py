@@ -242,7 +242,7 @@ def test_simulation_and_standby_never_approve(demo: DemoResponse) -> None:
 
 
 def test_default_api_contract_unchanged() -> None:
-    assert len(create_app().openapi()["paths"]) == 6
+    assert len(create_app().openapi()["paths"]) == 7
     assert "/api/v1/demo/e2e" not in create_app().openapi()["paths"]
 
 
@@ -261,7 +261,7 @@ def test_demo_http_cached_offline_and_original_risk(
         assert first.status_code == 200 and first.json()["demo_only"]
         assert first.content == client.get("/api/v1/demo/e2e").content
         assert len(calls) == 1
-        assert len(client.get("/openapi.json").json()["paths"]) == 7
+        assert len(client.get("/openapi.json").json()["paths"]) == 11
         original = client.get(
             f"/api/v1/appointments/{demo.reference_unknown_risk.appointment_id}/risk"
         )

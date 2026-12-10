@@ -1,27 +1,23 @@
 # MHRS Modül 3 + Modül 2 — Docker Kurulum ve Çalıştırma Rehberi
 
-Bu rehber, **MHRS Modül 3 (No-Show Tahmini ve Akıllı Çizelgeleme)** ile **MHRS Modül 2 (AI Triyaj)** servislerinin ve birleşik **Streamlit** arayüzünün Docker Compose ile tek komut düzeninde kurulmasını, başlatılmasını, durdurulmasını ve sorun giderilmesini açıklar.
+Bu rehber, **MHRS Modül 3 (No-Show Tahmini ve Akıllı Çizelgeleme)** ile bu depoya dahil edilen **MHRS Modül 2 (AI Triyaj)** servislerinin ve **Streamlit** arayüzünün tek depo üzerinden Docker Compose ile kurulmasını, başlatılmasını, doğrulanmasını, durdurulmasını ve sorun giderilmesini açıklar.
 
 ---
 
-## 1. Ön Koşullar (Windows 11 x64)
+## 1. Ön Koşullar (Windows 10/11 x64)
 
-- **Docker Desktop** (WSL2 arka ucu etkin, `linux/amd64` platformu)
+- **Windows 10/11 x64**
 - **Git** (Windows için Git)
-- **PowerShell 5.1+**
-- Modül 3 yerel deposu (`mhrs-noshow-engine` kök dizini)
-- Mevcut sentetik veritabanı ve Modül 3 modeli:
-  - `data/mhrs.db` (`PRAGMA user_version = 102`)
-  - `models/noshow.joblib`
+- **Docker Desktop** (WSL2 arka ucu etkin, Linux Engine çalışır durumda, `linux/amd64` platformu)
+- **İlk build için internet erişimi**
 
-> **Not:** Docker Desktop kurulu değilse veya Linux Engine başlatılmamışsa yönetim script'leri hata verip durur; sahte başarı üretmez.
+> **Not:** Normal Docker kurulumunda bilgisayara ayrıca Python kurulumu, sanal ortam (`.venv`), host üzerinde `data/mhrs.db` veya `models/noshow.joblib` dosyalarının önceden hazırlanması ya da harici bir Modül 2 Git deposunun klonlanması **gerekmez**. Docker Desktop kurulu değilse veya Linux Engine çalışmıyorsa Compose komutları hata verip durur.
 
 ---
 
 ## 2. Temiz Bilgisayarda İlk Kurulum (Tek Depo)
 
-Başka bir Git deposu klonlamaya, kardeş klasör oluşturmaya veya elle veritabanı/model
-eğitmeye gerek yoktur. Yalnızca şu üç komut yeterlidir:
+Gerçek Modül 2 (AI Triyaj) kaynak kodu `integrations/module2/` klasörüne dahil edilmiştir (kaynak depo ve sabitlenen commit SHA için [integrations/module2/UPSTREAM.md](../integrations/module2/UPSTREAM.md) dosyasına bakın). Başka bir repo klonlamadan veya kardeş klasör oluşturmadan yalnızca şu üç komutla sistemi başlatabilirsiniz:
 
 ```powershell
 git clone https://github.com/hzflora/mhrs-noshow-engine.git
@@ -29,79 +25,95 @@ cd mhrs-noshow-engine
 docker compose up -d --build
 ```
 
-İlk başlangıçta:
+---
 
-1. `mhrs-module3-init` sentetik SQLite veritabanını (`user_version=102`) ve Modül 3 No-Show modelini kalıcı `mhrs-module3-data` volume'una otomatik olarak hazırlar.
-2. `mhrs-module2-init` bu veritabanını salt okunur doğrulayıp `mhrs-module2-data` volume'una kopyalar ve gerçek Modül 2 triyaj modelini eğitir.
-3. `mhrs-module2-api` (`8501` / `8001`), `mhrs-module3-api` (`8000`) ve `streamlit-ui` (`8502`) sağlık kontrolleriyle sırayla başlar.
-4. Sonraki başlatmalarda kalıcı Docker volume'larındaki geçerli artefaktlar korunur; gereksiz yeniden eğitim yapılmaz.
+## 3. İlk Açılışta ve Başlatmada Neler Oluyor?
+
+`compose.yaml` içindeki beş servis bağımlılık sırasıyla çalışır:
+
+1. **`mhrs-module3-init`** (tek seferlik hazırlık, `restart: "no"`):
+   - Kalıcı `mhrs-module3-data` Docker volume'u (`/app/runtime`) içinde sentetik SQLite veritabanını (`mhrs.db`) otomatik olarak hazırlar.
+   - `PRAGMA integrity_check`, `PRAGMA foreign_key_check` ve `PRAGMA user_version = 102` kontrollerini yapar.
+   - Geçerli model ve manifest yoksa mevcut `scripts/train.py` ile `noshow.joblib` modelini otomatik olarak eğitir.
+2. **`mhrs-module2-init`** (tek seferlik hazırlık, `restart: "no"`):
+   - `mhrs-module3-init` başarıyla tamamlandıktan sonra `mhrs-module3-data` volume'undaki ortak `mhrs.db` dosyasını salt okunur (`/source-data/mhrs.db`) doğrular.
+   - Veritabanını kendi kalıcı `mhrs-module2-data` volume'una (`/app/cikti/mhrs.db`) kopyalar ve SHA-256 eşleşmesini kontrol eder.
+   - Geçerli model ve manifest yoksa gerçek Modül 2 eğitim koduyla (`python -m triyaj.egit`) `triyaj_model.joblib` dosyasını otomatik olarak eğitir.
+3. **`mhrs-module2-api`** (`127.0.0.1:8501` ve `127.0.0.1:8001`):
+   - `mhrs-module2-init` başarıyla tamamlandıktan sonra `mhrs-module2-data` volume'unu salt okunur (`:ro`) bağlayarak Modül 2 FastAPI ve web arayüzünü başlatır (`/saglik` sağlık kontrolü).
+4. **`mhrs-module3-api`** (`127.0.0.1:8000`):
+   - `mhrs-module3-init` başarıyla tamamlandıktan sonra `mhrs-module3-data` volume'unu salt okunur (`:ro`) bağlayarak Modül 3 FastAPI servisini (`mhrs_noshow.demo.app:create_demo_app`) başlatır (`/health` sağlık kontrolü).
+5. **`streamlit-ui`** (`127.0.0.1:8502` → container içi `:8501`):
+   - Hem `mhrs-module3-api` hem de `mhrs-module2-api` sağlıklı (`healthy`) duruma geçtikten sonra Modül 3 Streamlit arayüzünü başlatır (`/_stcore/health` sağlık kontrolü).
+
+### Başlangıç ve Kalıcılık Notları
+
+- `mhrs-module3-init` ve `mhrs-module2-init` container'larının görevlerini bitirdikten sonra **`Exited (0)`** durumuna geçmesi **beklenen ve normal** davranıştır.
+- İlk açılışta Docker image build, sentetik veritabanı üretimi ve iki modelin eğitimi yapıldığı için süreç normal yeniden başlatmalardan daha uzun sürebilir.
+- Sonraki başlatmalarda `mhrs-module3-data` ve `mhrs-module2-data` kalıcı volume'larındaki geçerli veritabanı ve model dosyaları yeniden kullanılır; gereksiz yeniden eğitim yapılmaz.
 
 ---
 
-## 3. Dahil Edilen Modül 2 Kaynağı
+## 4. Servisler ve Portlar
 
-Gerçek Modül 2 (AI Triyaj) kaynak kodu `integrations/module2/` klasörüne dahil edilmiştir (kaynak depo ve commit SHA kaydı için `integrations/module2/UPSTREAM.md` dosyasına bakın). Harici bir klasör veya ek depo kurulumu gerekmez.
+Tüm host portları yalnızca `127.0.0.1` arayüzüne bağlanır (yerel ağa veya internete açılmaz):
 
----
-
-## 4. Docker Compose Nasıl Başlatılır?
-
-```powershell
-.\scripts\docker_up.ps1
-```
-
-Başlatma sırası `compose.yaml` tarafından otomatik yönetilir:
-
-1. `mhrs-module2-init` (tek seferlik hazırlık): `data/mhrs.db` dosyasını salt okunur doğrular (`PRAGMA integrity_check` ve `user_version = 102`), `scripts/docker-data/module2/cikti/mhrs.db` konumuna kopyalar ve gerekliyse Modül 2 modelini eğitir.
-2. `mhrs-module2-api` (port `8001`): `mhrs-module2-init` başarıyla tamamlandıktan sonra başlar ve `/saglik` kontrolünden geçer.
-3. `mhrs-module3-api` (port `8000`): opt-in demo factory (`mhrs_noshow.demo.app:create_demo_app`) ile başlar ve `/health` kontrolünden geçer.
-4. `streamlit-ui` (port `8501`): hem Modül 2 hem Modül 3 API'leri sağlıklı olduktan sonra başlar.
-
----
-
-## 5. Hangi Adresler Kullanılır?
-
-Tüm host portları yalnızca `127.0.0.1` arayüzüne bağlanır (LAN/internete açılmaz):
-
-| Servis | Host Adresi | Docker İç Ağı Adresi | Sağlık Kontrolü |
+| Bileşen | Host Adresi | Docker İç Ağı Adresi | Görevi / Sağlık Kontrolü |
 |---|---|---|---|
-| **Modül 2 Ana Arayüz (AI Triyaj)** | `http://127.0.0.1:8501` | `http://mhrs-module2-api:8001` | `GET /saglik` |
-| **Modül 3 Arayüz (No-Show Engine / Streamlit)** | `http://127.0.0.1:8502` | `http://streamlit-ui:8501` | `/_stcore/health` |
-| **Modül 3 FastAPI (Swagger)** | `http://127.0.0.1:8000/docs` | `http://mhrs-module3-api:8000` | `GET /health` |
-| **Modül 2 FastAPI (Swagger)** | `http://127.0.0.1:8001/docs` | `http://mhrs-module2-api:8001` | `GET /saglik` |
+| **Modül 2 AI Triyaj Web UI** | `http://127.0.0.1:8501` | `http://mhrs-module2-api:8001` | İlk giriş, şikâyet analizi (`GET /`) |
+| **Modül 2 FastAPI** | `http://127.0.0.1:8001/docs` | `http://mhrs-module2-api:8001` | Triyaj API (`GET /saglik`) |
+| **Modül 3 Streamlit** | `http://127.0.0.1:8502` | `http://streamlit-ui:8501` | No-Show ve randevu planlama arayüzü (`GET /_stcore/health`) |
+| **Modül 3 FastAPI** | `http://127.0.0.1:8000/docs` | `http://mhrs-module3-api:8000` | No-Show, takvim ve çizelgeleme API (`GET /health`) |
 
-> **Ana Giriş Noktası:** Kullanıcıların ilk karşılaşacağı ana ekran **Modül 2 AI Triyaj** (`http://127.0.0.1:8501`) arayüzüdür. Üst navigasyondaki **Modül 3 — No-Show Engine →** veya ön değerlendirme sonrası **Randevu planlamaya devam et →** butonuyla `http://127.0.0.1:8502` adresine güvenli tek kullanımlık aktarım token'ı ile geçilir.
+> **Ana Giriş Noktası:** Kullanıcıların ilk karşılaşacağı ana ekran **Modül 2 AI Triyaj Web UI** (`http://127.0.0.1:8501`) adresidir. Acil olmayan şikâyet analizlerinin ardından **Randevu planlamaya devam et** akışıyla tek kullanımlık (5 dakika TTL) handoff token üzerinden **Modül 3 Streamlit** (`http://127.0.0.1:8502`) arayüzüne geçilir.
 
-Streamlit container'ı ortam değişkenleriyle iç DNS adreslerini kullanır:
+Streamlit container'ı Docker iç ağı üzerinden şu ortam değişkenlerini kullanır:
 
 - `MHRS_API_BASE_URL=http://mhrs-module3-api:8000`
 - `MHRS_TRIYAJ_API_BASE_URL=http://mhrs-module2-api:8001`
+- `MHRS_MODULE2_UI_URL=http://127.0.0.1:8501`
 
 ---
 
-## 6. Durum, Loglar ve Durdurma
-
-### Durum kontrolü
+## 5. Kurulum Sonrası Doğrulama
 
 ```powershell
-.\scripts\docker_status.ps1
+docker compose ps -a
+
+Invoke-WebRequest http://127.0.0.1:8501/
+Invoke-WebRequest http://127.0.0.1:8502/_stcore/health
+Invoke-WebRequest http://127.0.0.1:8000/health
+Invoke-WebRequest http://127.0.0.1:8001/saglik
 ```
 
-### Logları izleme
+Beklenen durum:
+
+- `mhrs-module3-init` ve `mhrs-module2-init`: `Exited (0)`
+- `mhrs-module2-api`, `mhrs-module3-api`, `streamlit-ui`: `Up (healthy)`
+- Dört `Invoke-WebRequest` çağrısının tamamı: HTTP `200` (`StatusCode : 200`)
+
+---
+
+## 6. Loglar, Yeniden Başlatma ve Durdurma
 
 ```powershell
-.\scripts\docker_logs.ps1
-# Tek bir servisin son 100 satırı için:
-.\scripts\docker_logs.ps1 -Service mhrs-module2-api -Tail 100
+# Tüm servislerin son 100 log satırı
+docker compose logs --tail=100
+
+# Init container'larının veri üretimi ve model eğitim logları
+docker compose logs mhrs-module3-init
+docker compose logs mhrs-module2-init
+
+# Kalıcı volume'ları koruyarak durdurma
+docker compose down
+
+# Mevcut kalıcı volume'larla yeniden başlatma
+docker compose up -d
 ```
 
-### Docker servislerini durdurma
-
-```powershell
-.\scripts\docker_down.ps1
-```
-
-> **Önemli:** `docker_down.ps1` yalnızca `docker compose down` çalıştırır; `docker compose down -v` **kullanmaz**. Bu sayede `data/mhrs.db`, `models/noshow.joblib` ve `scripts/docker-data/module2/cikti/` altındaki Modül 2 modeli/veritabanı kopyası silinmez.
+> **Önemli Veri Koruma Uyarısı:**
+> - `docker compose down` kalıcı Docker volume'larını (`mhrs-module3-data`, `mhrs-module2-data`) **korur**.
+> - `docker compose down -v` kalıcı volume'ları **siler**. Bu komut çalıştırıldığında ortak veritabanı ve her iki model bir sonraki `docker compose up -d` başlangıcında sıfırdan yeniden üretilir ve eğitilir. Kalıcı veriyi bilerek sıfırlamak istemiyorsanız `-v` bayrağını kullanmayın.
 
 ---
 
@@ -109,9 +121,9 @@ Streamlit container'ı ortam değişkenleriyle iç DNS adreslerini kullanır:
 
 | Belirti | Olası Neden | Çözüm |
 |---|---|---|
-| `Docker Desktop / Engine çalışmıyor` | Docker Desktop kapalı veya WSL2 başlamadı | Docker Desktop'ı başlatıp "Engine running" durumunu bekleyin. |
-| `mhrs-module2-init` hata ile çıktı | `data/mhrs.db` eksik veya `user_version != 102` | `.\scripts\docker_verify.ps1` ile SQLite bütünlüğünü ve hash'ini kontrol edin. |
-| `mhrs-module2-api` 503 döndürüyor | `triyaj_model.joblib` henüz hazır değil | `docker compose logs mhrs-module2-init` ile eğitim çıktısını inceleyin. |
-| Modül 3 API 500/uyarı veriyor | Host'ta `models/noshow.joblib` eksik | `.\scripts\docker_verify.ps1` ile model dosya yolunu ve SHA-256 değerini doğrulayın. |
-| Streamlit "API erişilemiyor" diyor | İlgili API container'ı durmuş veya sağlıksız | `.\scripts\docker_status.ps1` ve `.\scripts\docker_logs.ps1` ile servis durumunu kontrol edin. |
-| `mhrs-module3-init` hata ile çıktı | Temiz kurulumda sentetik DB/model hazırlığı yarıda kaldı | `docker compose logs mhrs-module3-init` çıktısını inceleyin ve gerekirse `docker compose up -d --build` ile tekrar deneyin. |
+| `Docker Engine çalışmıyor` veya pipe hatası | Docker Desktop kapalı veya WSL2 başlamadı | Docker Desktop'ı başlatıp Linux Engine'in hazır olmasını bekleyin. |
+| İlk açılış uzun sürüyor | `mhrs-module3-init` ve `mhrs-module2-init` veritabanı üretimi ve model eğitimini yürütüyor | `docker compose logs -f mhrs-module3-init mhrs-module2-init` ile ilerlemeyi izleyin. |
+| `mhrs-module3-init` hata ile çıktı (exit != 0) | Sentetik DB üretimi veya `scripts/train.py` eğitimi kesildi | `docker compose logs mhrs-module3-init` çıktısını inceleyip `docker compose up -d --build` ile tekrar deneyin. |
+| `mhrs-module2-init` hata ile çıktı (exit != 0) | Ortak DB doğrulaması veya `triyaj.egit` eğitimi başarısız oldu | `docker compose logs mhrs-module2-init` çıktısını inceleyin. |
+| `mhrs-module2-api` veya `mhrs-module3-api` sağlıklı olmuyor | İlgili init adımı tamamlanmamış veya port (`8000`, `8001`, `8501`, `8502`) başka bir süreççe kullanılıyor | `docker compose ps -a` ve `docker compose logs --tail=100` çıktılarını kontrol edin. |
+| Streamlit "API erişilemiyor" diyor | `mhrs-module3-api` veya `mhrs-module2-api` henüz `healthy` değil veya durmuş | `docker compose ps -a` ile her iki API'nin durumunu doğrulayın ve gerekirse `docker compose up -d` çalıştırın. |

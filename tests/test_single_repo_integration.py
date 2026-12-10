@@ -164,3 +164,25 @@ def test_handoff_preserves_original_complaint_text_verbatim(
     success_text = "\n".join(s.value for s in at.success)
     assert original_text in success_text
     assert at.selectbox(key="unified_doctor_selector").value == 12
+
+
+def test_ci_workflow_installs_and_caches_ui_requirements() -> None:
+    ci_text = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    lock_install = "python -m pip install -r requirements-lock.txt"
+    ui_install = "python -m pip install -r requirements-ui.txt"
+    editable_install = "python -m pip install --no-deps -e ."
+    pytest_cmd = "python -m pytest -q -W error"
+
+    assert "cache-dependency-path:" in ci_text
+    assert "requirements-lock.txt" in ci_text
+    assert "requirements-ui.txt" in ci_text
+    assert lock_install in ci_text
+    assert ui_install in ci_text
+    assert editable_install in ci_text
+    assert pytest_cmd in ci_text
+
+    lock_pos = ci_text.index(lock_install)
+    ui_pos = ci_text.index(ui_install)
+    editable_pos = ci_text.index(editable_install)
+    pytest_pos = ci_text.index(pytest_cmd)
+    assert lock_pos < ui_pos < editable_pos < pytest_pos
