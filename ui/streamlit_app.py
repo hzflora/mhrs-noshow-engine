@@ -54,6 +54,7 @@ from ui.presentation import (  # noqa: E402
 from ui.training_summary import load_training_summary  # noqa: E402
 from ui.triyaj_client import (  # noqa: E402
     MhrsTriyajClient,
+    resolve_module2_ui_url,
     resolve_triyaj_api_base_url,
 )
 
@@ -961,13 +962,33 @@ def render_sidebar() -> tuple[MhrsApiClient, MhrsTriyajClient]:
 
 
 def render_header(base_url: str) -> None:
-    """Üst başlık banner'ı (30px ana başlık, 18px alt başlık)."""
+    """Üst başlık banner'ı ve Modül 2'ye dönüş navigasyonu."""
     safe_url = html.escape(base_url)
+    module2_ui_url = html.escape(resolve_module2_ui_url())
+    btn_style = (
+        "display:inline-flex;align-items:center;gap:6px;padding:0.55rem 1rem;"
+        "border-radius:8px;background:#FFFFFF;color:#0F294A;font-weight:700;"
+        "font-size:14.5px;text-decoration:none;border:1.5px solid #CBD5E1;"
+        "white-space:nowrap;"
+    )
+    row_style = (
+        "display:flex;align-items:center;justify-content:space-between;"
+        "gap:12px;flex-wrap:wrap;margin-bottom:0.55rem;"
+    )
     st.markdown(
         f"""
         <div class="mhrs-header">
-            <h1>MHRS AKILLI OTOMASYON — MODÜL 3</h1>
-            <p>No-Show Tahmini ve Akıllı Randevu Çizelgeleme</p>
+            <div style="{row_style}">
+                <div>
+                    <h1 style="margin:0;">MHRS AKILLI OTOMASYON — MODÜL 3</h1>
+                    <p style="margin:0.25rem 0 0 0;">
+                        Randevuya Gelmeme Riski (No-Show) ve Akıllı Randevu Planlama
+                    </p>
+                </div>
+                <a href="{module2_ui_url}" target="_self" style="{btn_style}">
+                    ← Modül 2 — AI Triyaj'a dön
+                </a>
+            </div>
             <div class="mhrs-badge-row">
                 <span class="mhrs-badge">HTTP API: {safe_url}</span>
                 <span class="mhrs-badge">Yalnızca Sentetik Veri</span>
@@ -3451,15 +3472,23 @@ def main() -> None:
         renderers[current_step](client, presentation_mode=True)
         return
 
-    tab_labels = [sec.tab_label for sec in PRESENTATION_SECTIONS] + [
-        "6. Uçtan Uca (M2+M3)"
-    ]
-    tabs = st.tabs(tab_labels)
-    for tab, renderer in zip(tabs[:5], renderers, strict=True):
-        with tab:
-            renderer(client, presentation_mode=False)
-    with tabs[5]:
+    main_tabs = st.tabs(
+        [
+            "Randevu Planlama (Uçtan Uca)",
+            "Teknik Sunum / Geliştirici Paneli",
+        ]
+    )
+    with main_tabs[0]:
         render_unified_e2e_tab(client, triyaj_client)
+    with main_tabs[1]:
+        st.caption(
+            "Beş ekip üyesinin veri hazırlama, model tahmini, API entegrasyonu, "
+            "%70 yedek simülasyonu ve model değerlendirme sunum bölümleri."
+        )
+        tech_tabs = st.tabs([sec.tab_label for sec in PRESENTATION_SECTIONS])
+        for tab, renderer in zip(tech_tabs, renderers, strict=True):
+            with tab:
+                renderer(client, presentation_mode=False)
 
 
 if __name__ == "__main__":

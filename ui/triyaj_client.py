@@ -17,9 +17,21 @@ from dataclasses import dataclass
 from typing import Any
 
 DEFAULT_TRIYAJ_API_BASE_URL = "http://127.0.0.1:8001"
+DEFAULT_MODULE2_UI_URL = "http://127.0.0.1:8501"
 DEFAULT_TIMEOUT_SECONDS = 15.0
 _DIRECT_HOSTS = {"127.0.0.1", "localhost", "::1", "mhrs-module2-api"}
 _NO_PROXY_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def resolve_module2_ui_url(override: str | None = None) -> str:
+    """Tarayıcının Modül 2 ana arayüzüne döneceği host adresini döndür."""
+    raw = (
+        override
+        if override is not None and override.strip()
+        else os.getenv("MHRS_MODULE2_UI_URL", DEFAULT_MODULE2_UI_URL)
+    )
+    cleaned = raw.strip().rstrip("/")
+    return cleaned or DEFAULT_MODULE2_UI_URL
 
 
 def resolve_triyaj_api_base_url(override: str | None = None) -> str:
@@ -234,3 +246,8 @@ class MhrsTriyajClient:
         if il is not None and il.strip():
             payload["il"] = il.strip()
         return self._request_json("POST", "/triyaj/analiz", payload=payload)
+
+    def consume_handoff(self, token: str) -> TriyajApiResult:
+        """GET /triyaj/handoff/{token} (tek kullanımlık, kısa ömürlü bağlam)."""
+        safe_token = urllib.parse.quote(token.strip(), safe="")
+        return self._request_json("GET", f"/triyaj/handoff/{safe_token}")

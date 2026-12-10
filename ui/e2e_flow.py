@@ -28,7 +28,156 @@ from ui.triyaj_client import (
     MhrsTriyajClient,
     TriyajApiResult,
     TriyajClientError,
+    resolve_module2_ui_url,
 )
+
+
+def evaluate_recommended_doctors(
+    doctors: list[dict[str, Any]],
+    branch_id: int,
+    module3_client: MhrsApiClient,
+    cache: dict[int, ApiResult],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], ApiClientError | None]:
+    """Modül 2 doktorlarının her biri için Modül 3 gerçek takvim uygunluğunu denetle.
+
+    Yalnızca `branch_id` eşleşen ve en az 1 `bookable=True` günü bulunan
+    doktorlar `available` listesine alınır. `bookable=True` koşulu gevşetilmez.
+    """
+    available: list[dict[str, Any]] = []
+    unavailable: list[dict[str, Any]] = []
+    first_error: ApiClientError | None = None
+
+    for doc in doctors:
+        if "doktor_id" not in doc:
+            continue
+        did = int(doc["doktor_id"])
+        if did not in cache:
+            try:
+                cache[did] = module3_client.get_doctor_schedule_dates(did)
+            except ApiClientError as exc:
+                if exc.status_code == 404:
+                    unavailable.append(
+                        {
+                            "doctor": doc,
+                            "reason": "Modül 3 veritabanında doktor kaydı bulunamadı.",
+                        }
+                    )
+                    continue
+                if first_error is None:
+                    first_error = exc
+                continue
+
+        res = cache[did]
+        data = res.data if isinstance(res.data, dict) else {}
+        doc_branch = data.get("branch_id")
+        if doc_branch is not None and int(doc_branch) != int(branch_id):
+            unavailable.append(
+                {
+                    "doctor": doc,
+                    "reason": "Doktor branş kaydı önerilen poliklinikle eşleşmiyor.",
+                }
+            )
+            continue
+
+        all_entries: list[dict[str, Any]] = data.get("dates") or []
+        bookable = [e for e in all_entries if bool(e.get("bookable"))]
+        if not bookable:
+            unavailable.append(
+                {
+                    "doctor": doc,
+                    "reason": (
+                        "Sentetik veri anlık görüntüsünden sonra uygun çalışma "
+                        "günü bulunmuyor."
+                    ),
+                }
+            )
+            continue
+
+        available.append(
+            {
+                "doctor_id": did,
+                "doctor": doc,
+                "bookable_dates": bookable,
+                "snapshot_time": data.get("data_snapshot_time"),
+            }
+        )
+
+    return available, unavailable, first_error
+
+
+def _clear_schedule_and_rec_state(*, clear_doctor_selection: bool = False) -> None:
+    """Seçim değiştiğinde eski takvim/öneri durumlarının sızmasını engelle."""
+    keys = [
+        "unified_sched_res",
+        "unified_sched_err",
+        "unified_rec_res",
+        "unified_rec_err",
+        "unified_last_date",
+        "unified_bookable_date_selector",
+    ]
+    if clear_doctor_selection:
+        keys.extend(
+            [
+                "unified_sched_dates_cache",
+                "unified_last_doctor_id",
+                "unified_doctor_selector",
+                "unified_doctor_id",
+                "unified_date",
+            ]
+        )
+    for key in keys:
+        st.session_state.pop(key, None)
+
+
+def _consume_handoff_if_present(triyaj_client: MhrsTriyajClient) -> None:
+    """URL'de ?handoff=<token> varsa tek kullanımlık Modül 2 bağlamını tüket."""
+    raw_token = st.query_params.get("handoff")
+    if isinstance(raw_token, list):
+        token = str(raw_token[0]).strip() if raw_token else ""
+    else:
+        token = str(raw_token or "").strip()
+    if not token:
+        return
+    st.query_params.pop("handoff", None)
+    if st.session_state.get("last_consumed_handoff_token") == token:
+        return
+    st.session_state["last_consumed_handoff_token"] = token
+    _clear_schedule_and_rec_state(clear_doctor_selection=True)
+    try:
+        res = triyaj_client.consume_handoff(token)
+        payload = res.data if isinstance(res.data, dict) else {}
+        brans_id = payload.get("brans_id")
+        brans_adi = payload.get("brans_adi")
+        normalized: dict[str, Any] = {
+            "aciliyet": payload.get("aciliyet", "RUTIN"),
+            "aciliyet_puani": payload.get("aciliyet_puani", 1),
+            "aciliyet_aciklama": payload.get("aciliyet_aciklama"),
+            "acil_mi": bool(payload.get("acil_mi", False)),
+            "acil_uyari": payload.get("acil_uyari"),
+            "guven_skoru": float(payload.get("guven_skoru", 0.0)),
+            "onerilen_brans": (
+                {"brans_id": int(brans_id), "brans_adi": str(brans_adi or "-")}
+                if brans_id is not None
+                else None
+            ),
+            "alternatif_brans": payload.get("alternatif_brans"),
+            "doktor_ozeti": payload.get("doktor_ozeti"),
+            "uygun_doktorlar": payload.get("uygun_doktorlar") or [],
+            "kisit_uyarilari": payload.get("kisit_uyarilari") or [],
+            "handoff_received": True,
+        }
+        st.session_state["unified_triyaj_res"] = TriyajApiResult(
+            status_code=res.status_code,
+            data=normalized,
+            url=res.url,
+            elapsed_ms=res.elapsed_ms,
+        )
+        st.session_state["unified_triyaj_err"] = None
+        st.session_state["unified_handoff_err"] = None
+        if payload.get("hasta_id") is not None:
+            st.session_state["unified_patient_id"] = int(payload["hasta_id"])
+    except TriyajClientError as exc:
+        st.session_state["unified_handoff_err"] = exc
 
 
 def _render_triyaj_error(error: TriyajClientError, *, context: str = "") -> None:
@@ -85,16 +234,19 @@ def render_unified_e2e_tab(
     triyaj_client: MhrsTriyajClient,
 ) -> None:
     """Modül 2 Triyaj → Doktor Seçimi → Modül 3 Takvim → Öneri akışı."""
-    st.header("Uçtan Uca Hasta Akışı — Modül 2 + Modül 3")
+    _consume_handoff_if_present(triyaj_client)
+
+    st.header("Randevu Planlama — Uçtan Uca Hasta Akışı")
     st.markdown(
         """
         <div class="mhrs-banner mhrs-banner-info">
-            <strong>Birleşik Demo Akışı (Yalnız Sentetik Veri · Salt Okunur):</strong>
-            1) <strong>Modül 2 (AI Triyaj)</strong> şikâyeti analiz ederek aciliyet ve
-            uygun branş/doktorları önerir.
-            2) Acil değilse <strong>Modül 3 (Çizelgeleme)</strong> seçilen doktorun
-            takvimini ve çakışmasız taslak randevu önerilerini sunar.
-            Gerçek kayıt oluşturulmaz ve otomatik onay verilmez
+            <strong>Nasıl Çalışır? (Sentetik Veri · Salt Okunur Simülasyon):</strong>
+            1) <strong>Modül 2 (AI Triyaj)</strong> ön değerlendirme sonucuna göre
+            uygun poliklinik ve aktif doktorları belirler.
+            2) Acil durum yoksa <strong>Modül 3 (Randevu Planlama)</strong> seçilen
+            doktorun gerçek çalışma günlerini gösterir ve çakışmasız
+            <strong>taslak randevu önerileri</strong> sunar.
+            Gerçek randevu kaydı oluşturulmaz ve otomatik onay verilmez
             (<code>simulation_only=true</code>,
             <code>requires_human_approval=true</code>,
             <code>automatically_approved=false</code>).
@@ -102,6 +254,16 @@ def render_unified_e2e_tab(
         """,
         unsafe_allow_html=True,
     )
+
+    handoff_err: TriyajClientError | None = st.session_state.get("unified_handoff_err")
+    if handoff_err is not None:
+        m2_url = resolve_module2_ui_url()
+        st.warning(
+            f"**Aktarım bağlantısı geçersiz veya süresi dolmuş:** "
+            f"{handoff_err.message} "
+            f"[Modül 2'ye dönüp]({m2_url}) yeniden değerlendirme yapabilir veya "
+            "aşağıdan şikâyetinizi doğrudan girebilirsiniz."
+        )
 
     # Servis erişim kontrol satırı
     c_s1, c_s2, c_s3 = st.columns([2, 2, 2])
@@ -177,7 +339,7 @@ def render_unified_e2e_tab(
             "Hasta Şikâyet Metni",
             value=st.session_state.get(
                 "unified_complaint",
-                "Üç gündür geçmeyen boğaz ağrısı, hafif ateş ve yutkunma güçlüğü var.",
+                "Belimden bacağıma vuran ağrı var.",
             ),
             height=90,
             help=(
@@ -227,13 +389,7 @@ def render_unified_e2e_tab(
         st.session_state["unified_complaint"] = complaint
         if selected_patient_id is not None:
             st.session_state["unified_patient_id"] = int(selected_patient_id)
-        for stale_key in (
-            "unified_sched_res",
-            "unified_sched_err",
-            "unified_rec_res",
-            "unified_rec_err",
-        ):
-            st.session_state.pop(stale_key, None)
+        _clear_schedule_and_rec_state(clear_doctor_selection=True)
         with st.spinner("Modül 2 AI Triyaj servisi şikâyeti analiz ediyor..."):
             try:
                 res = triyaj_client.analyze_complaint(
@@ -264,6 +420,11 @@ def render_unified_e2e_tab(
         return
 
     tdata: dict[str, Any] = triyaj_res.data
+    if tdata.get("handoff_received"):
+        st.success(
+            "Modül 2 Ön Değerlendirme sonucu güvenli tek kullanımlık aktarım ile "
+            "alındı. Aşağıdan doktor ve uygun çalışma gününü seçebilirsiniz."
+        )
     acil_mi = bool(tdata.get("acil_mi")) or str(tdata.get("aciliyet")) == "ACIL"
     aciliyet = str(tdata.get("aciliyet", "-"))
     guven = float(tdata.get("guven_skoru", 0.0))
@@ -322,57 +483,150 @@ def render_unified_e2e_tab(
         return
 
     # ------------------------------------------------------------------
-    # ADIM 2: Uygun Doktor & Tarih -> Modül 3 Takvim + Öneri
+    # ADIM 2: Uygun Doktor & Gerçek Çalışma Günleri -> Modül 3 Takvim
     # ------------------------------------------------------------------
     st.divider()
-    st.markdown("### Adım 2 — Doktor Takvimi ve Öneri (Modül 3 FastAPI)")
+    st.markdown("### Adım 2 — Doktor Seçimi ve Çalışma Takvimi")
 
     if not isinstance(brans, dict) or "brans_id" not in brans:
-        st.warning("Modül 2 yanıtında geçerli bir branş kimliği (brans_id) bulunamadı.")
+        st.warning("Modül 2 yanıtında geçerli bir branş bilgisi bulunamadı.")
         return
 
     branch_id = int(brans["brans_id"])
+    branch_name = str(brans.get("brans_adi") or "-")
     doctors: list[dict[str, Any]] = tdata.get("uygun_doktorlar") or []
     if not doctors:
         st.warning(
-            f"'{brans.get('brans_adi')}' branşı için ortak veritabanında uygun "
-            "aktif doktor bulunamadı."
+            "Bu branş için demo verisinde planlanmış çalışma takvimi bulunan "
+            "doktor yok."
         )
         return
 
-    doc_map = {int(d["doktor_id"]): d for d in doctors if "doktor_id" in d}
-    doc_ids = list(doc_map.keys())
+    dates_cache: dict[int, ApiResult] = st.session_state.setdefault(
+        "unified_sched_dates_cache", {}
+    )
+    with st.spinner(
+        "Önerilen doktorların gerçek çalışma takvimleri kontrol ediliyor..."
+    ):
+        available_docs, unavailable_docs, dates_err = evaluate_recommended_doctors(
+            doctors,
+            branch_id,
+            module3_client,
+            dates_cache,
+        )
 
-    with st.form("unified_module3_form"):
-        c_d1, c_d2, c_d3 = st.columns([2.6, 1.4, 1.6])
-        selected_doctor_id = c_d1.selectbox(
-            "Modül 2 Tarafından Önerilen Uygun Doktor",
-            options=doc_ids,
-            format_func=lambda did: (
-                f"Dr. #{did} · {doc_map[did].get('unvan', '')} "
-                f"{doc_map[did].get('ad_soyad', '')} · "
-                f"{doc_map[did].get('hastane_adi', '')}"
-            ),
+    if dates_err is not None and not available_docs:
+        _render_module3_error(
+            dates_err,
+            context="Doktor çalışma günleri alınamadı",
         )
-        chosen_date = c_d2.date_input(
-            "Randevu Tarihi",
-            value=st.session_state.get(
-                "unified_date", _default_schedule_date_from_health()
-            ),
+        return
+
+    if not available_docs:
+        st.warning(
+            "Bu branş için demo verisinde planlanmış çalışma takvimi bulunan "
+            "doktor yok."
         )
-        c_d3.markdown("<div style='height: 1.85rem;'></div>", unsafe_allow_html=True)
-        sched_btn = c_d3.form_submit_button(
-            "Doktor Takvimini Getir",
-            type="primary",
-            use_container_width=True,
+        if unavailable_docs:
+            with st.expander("Neden uygun doktor listelenemedi?"):
+                st.caption(
+                    "Modül 2 tarafından önerilen aktif hekimlerin sentetik veri "
+                    "anlık görüntüsü sonrası planlanmış bir çalışma günü bulunmuyor. "
+                    "Rastgele doktor seçilmedi ve sahte takvim üretilmedi."
+                )
+        return
+
+    # Yalnızca gerçek bookable günü bulunan doktorların özet kartları
+    snap_label = format_datetime_tr(
+        available_docs[0].get("snapshot_time")
+        or _snapshot_decision_time(module3_client)
+    )
+    st.info(
+        f"**Sentetik Senaryo Tarihi:** Veri anlık görüntüsü `{snap_label}` olarak "
+        "sabitlenmiştir. Aşağıdaki çalışma günleri bu sentetik senaryo anına göre "
+        "planlı günlerdir (bugünün gerçek takvimi değildir)."
+    )
+
+    card_cols = st.columns(min(len(available_docs), 3))
+    for idx, item in enumerate(available_docs):
+        doc_info = item["doctor"]
+        full_name = (
+            f"{doc_info.get('unvan', '')} {doc_info.get('ad_soyad', '')}".strip()
         )
+        hosp = str(doc_info.get("hastane_adi", "-"))
+        day_count = len(item["bookable_dates"])
+        with card_cols[idx % len(card_cols)]:
+            st.markdown(
+                f"<div class='mhrs-card-navy'>"
+                f"<strong>{html.escape(full_name)}</strong><br>"
+                f"<span>{html.escape(branch_name)} · {html.escape(hosp)}</span><br>"
+                f"<span>Uygun çalışma günü: <strong>{day_count} gün</strong></span>"
+                f"</div>",
+                unsafe_allow_html=True,
+            )
+
+    avail_map = {item["doctor_id"]: item for item in available_docs}
+    avail_ids = list(avail_map.keys())
+    if st.session_state.get("unified_doctor_selector") not in avail_ids:
+        st.session_state["unified_doctor_selector"] = avail_ids[0]
+
+    selected_doctor_id = st.selectbox(
+        "Uygun Doktor Seçimi",
+        options=avail_ids,
+        key="unified_doctor_selector",
+        format_func=lambda did: (
+            f"{avail_map[did]['doctor'].get('unvan', '')} "
+            f"{avail_map[did]['doctor'].get('ad_soyad', '')} · "
+            f"{branch_name} ({len(avail_map[did]['bookable_dates'])} uygun gün)"
+        ).strip(),
+    )
+
+    if st.session_state.get("unified_last_doctor_id") != int(selected_doctor_id):
+        st.session_state["unified_last_doctor_id"] = int(selected_doctor_id)
+        _clear_schedule_and_rec_state(clear_doctor_selection=False)
+
+    bookable_entries = avail_map[int(selected_doctor_id)]["bookable_dates"]
+    date_options = [str(e["date"]) for e in bookable_entries]
+    date_meta = {str(e["date"]): e for e in bookable_entries}
+
+    if st.session_state.get("unified_bookable_date_selector") not in date_options:
+        st.session_state["unified_bookable_date_selector"] = date_options[0]
+
+    c_d1, c_d2 = st.columns([2.8, 1.8])
+    chosen_date_str = c_d1.selectbox(
+        "Uygun Çalışma Tarihi (senaryo verisinde planlı ve aktif günler)",
+        options=date_options,
+        key="unified_bookable_date_selector",
+        format_func=lambda ds: (
+            f"{ds} · {date_meta[ds].get('total_slots', 0)} slot "
+            f"({date_meta[ds].get('slot_minutes', 0)} dk)"
+        ),
+    )
+    if st.session_state.get("unified_last_date") != chosen_date_str:
+        st.session_state["unified_last_date"] = chosen_date_str
+        for stale_key in (
+            "unified_sched_res",
+            "unified_sched_err",
+            "unified_rec_res",
+            "unified_rec_err",
+        ):
+            st.session_state.pop(stale_key, None)
+
+    chosen_date = date.fromisoformat(chosen_date_str)
+    c_d2.markdown("<div style='height: 1.85rem;'></div>", unsafe_allow_html=True)
+    sched_btn = c_d2.button(
+        "Doktor Takvimini Getir",
+        key="btn_unified_schedule",
+        type="primary",
+        use_container_width=True,
+    )
 
     if sched_btn:
         st.session_state["unified_doctor_id"] = int(selected_doctor_id)
         st.session_state["unified_date"] = chosen_date
         st.session_state.pop("unified_rec_res", None)
         st.session_state.pop("unified_rec_err", None)
-        with st.spinner("Modül 3 üzerinden doktor takvimi getiriliyor..."):
+        with st.spinner("Seçilen doktorun günlük takvimi getiriliyor..."):
             try:
                 sres = module3_client.get_doctor_schedule(
                     int(selected_doctor_id), chosen_date
@@ -496,9 +750,10 @@ def render_unified_e2e_tab(
         <div class="mhrs-banner mhrs-banner-warn">
             <strong>Kritik Model Ayrımı ve Güvenlik Sınırı:</strong><br>
             • Yeni randevu taslağı henüz veritabanına kaydedilmediğinden
-            <strong>Modül 3 No-Show olasılığı bilinmiyor (<code>null</code>)</strong>
-            olarak kalır; Modül 2'nin şikâyet sınıflandırma güven skoru
-            (<code>guven_skoru</code>) No-Show tahmini yerine kullanılmaz.<br>
+            <strong>tahmini gelmeme olasılığı (No-Show) henüz tahmin üretilemiyor
+            (<code>null</code>)</strong> olarak kalır; Modül 2'nin ön değerlendirme
+            güven skoru (<code>guven_skoru</code>) randevuya gelmeme riski yerine
+            kullanılmaz.<br>
             • Tüm öneriler yalnızca taslaktır: <code>simulation_only=true</code> ·
             <code>requires_human_approval=true</code> ·
             <code>automatically_approved=false</code>.
@@ -518,7 +773,9 @@ def render_unified_e2e_tab(
                     "Sıra": idx,
                     "Saat Aralığı": format_time_window(p.get("window")),
                     "Tür": p.get("kind", "-"),
-                    "Yeni Taslak No-Show Riski": "Bilinmiyor (null)",
+                    "Randevuya Gelmeme Riski (No-Show)": (
+                        "Henüz tahmin üretilemiyor (null)"
+                    ),
                     "İnsan Onayı": "Gerekli"
                     if p.get("requires_human_approval")
                     else "Hayır",

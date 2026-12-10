@@ -234,6 +234,13 @@ class MhrsApiClient:
         """GET /api/v1/model/info"""
         return self._request_json("GET", "/api/v1/model/info")
 
+    def get_doctor_schedule_dates(self, doctor_id: int) -> ApiResult:
+        """GET /api/v1/doctors/{doctor_id}/schedule-dates"""
+        return self._request_json(
+            "GET",
+            f"/api/v1/doctors/{int(doctor_id)}/schedule-dates",
+        )
+
     def get_doctor_schedule(
         self,
         doctor_id: int,
