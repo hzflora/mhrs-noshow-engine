@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MHRS | Ön Değerlendirme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #eaecef;
+      --bg-sidebar: #e1e5ea;
+      --bg-surface: #e3e8ee;
+      --bg-input: #f2f4f7;
+      --bg-hover: #d4dce5;
+      --bg-active: #cad3de;
+      --border: #ccd3dc;
+      --border-strong: #b4bfcc;
+      --text-primary: #141f2a;
+      --text-secondary: #3f4f5f;
+      --accent: #1f3a52;
+      --accent-hover: #162b3e;
+      --danger-bg: #f3e2e2;
+      --danger-border: #d9acac;
+      --danger-text: #6b1712;
+      --danger-badge: #9e1f18;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: #1f3a52 transparent;
+    }
+
+    *::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background-color: #1f3a52;
+      border-radius: 999px;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background-color: #162b3e;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-main);
+      color: var(--text-primary);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* ============================================================
+       SIDEBAR — 3 PARÇA: HEADER / LINKS / FOOTER
+       ============================================================ */
+    .sidebar {
+      width: 264px;
+      min-width: 264px;
+      height: 100vh;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 16px 18px 16px;
+      transition: width 0.28s var(--ease), min-width 0.28s var(--ease), padding 0.28s var(--ease);
+      position: relative;
+      z-index: 20;
+    }
+
+    .sidebar.collapsed {
+      width: 0;
+      min-width: 0;
+      padding-left: 0;
+      padding-right: 0;
+      border-right: none;
+      overflow: hidden;
+    }
+
+    .sb-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 2px 8px 0 8px;
+      white-space: nowrap;
+    }
+
+    .sb-org {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #46586b;
+      margin-bottom: 3px;
+    }
+
+    .sb-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111c27;
+      letter-spacing: -0.02em;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #3f4f5f;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 28px;
+      flex: 1;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #263646;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--bg-active);
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .sb-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      position: relative;
+    }
+
+    /* Custom Upward Dropdown for Hasta Bilgisi */
+    .patient-dropdown {
+      position: relative;
+      width: 100%;
+    }
+
+    .patient-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #c2ccd7;
+      background: #e6ebf0;
+      color: #17212b;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .patient-trigger:hover {
+      background: #dce3eb;
+      border-color: #a9b7c6;
+    }
+
+    .patient-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .patient-trigger-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .patient-chevron {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .patient-dropdown.open .patient-chevron {
+      transform: rotate(180deg);
+    }
+
+    .patient-menu {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 0;
+      width: 100%;
+      background: #e6ebf0;
+      border: 1px solid #b8c4d1;
+      border-radius: 11px;
+      padding: 12px;
+      box-shadow: 0 10px 26px rgba(15, 29, 44, 0.13);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+      z-index: 40;
+    }
+
+    .patient-dropdown.open .patient-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .pm-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #36485a;
+      margin-bottom: 8px;
+    }
+
+    .pm-modes {
+      display: flex;
+      gap: 4px;
+      background: #dae1e9;
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pm-mode-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #3a4b5c;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .pm-mode-btn.active {
+      background: var(--accent);
+      color: #f2f5f8;
+    }
+
+    .pm-field {
+      margin-bottom: 9px;
+    }
+
+    .pm-field:last-child {
+      margin-bottom: 0;
+    }
+
+    .pm-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #3f5062;
+      margin-bottom: 4px;
+    }
+
+    .pm-field input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #bcc7d4;
+      background: #dfe5ec;
+      color: #141f2a;
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pm-field input:focus {
+      border-color: var(--accent);
+      background: #e9eef3;
+    }
+
+    .pm-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Custom Select inside Patient Modal */
+    .cselect {
+      position: relative;
+      width: 100%;
+    }
+
+    .cselect-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #bcc7d4;
+      background: #dfe5ec;
+      color: #141f2a;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .cselect-btn:hover,
+    .cselect.open .cselect-btn {
+      border-color: var(--accent);
+      background: #e9eef3;
+    }
+
+    .cselect-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cselect-list {
+      position: absolute;
+      bottom: calc(100% + 5px);
+      left: 0;
+      width: 100%;
+      max-height: 180px;
+      overflow-y: auto;
+      background: #e6ebf0;
+      border: 1px solid #b4c0ce;
+      border-radius: 9px;
+      padding: 4px;
+      box-shadow: 0 8px 22px rgba(15, 29, 44, 0.14);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.16s var(--ease), transform 0.16s var(--ease);
+      z-index: 60;
+    }
+
+    .cselect.open .cselect-list {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .cselect-opt {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #1c2a38;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+      padding: 7px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.12s ease;
+    }
+
+    .cselect-opt:hover {
+      background: #d3dce6;
+    }
+
+    .cselect-opt.selected {
+      background: var(--accent);
+      color: #f2f5f8;
+      font-weight: 600;
+    }
+
+    .btn-new-chat {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: none;
+      background: var(--accent);
+      color: #f2f5f8;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .btn-new-chat:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Tek akıcı sidebar aç/kapa tutamacı: dikey merkez, açıkken sağ kenara ortalı, kapalıyken soldan 14px içeride */
+    .sb-edge-toggle {
+      position: fixed;
+      top: 50%;
+      left: 264px;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid #bcc6d2;
+      background: #e1e5ea;
+      color: #2b3c4d;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+      box-shadow: 0 2px 8px rgba(15, 29, 44, 0.08);
+      transition: left 0.28s var(--ease), transform 0.28s var(--ease), background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sb-edge-toggle:hover {
+      background: #d4dce5;
+      border-color: #9eb0c2;
+      color: #0f172a;
+    }
+
+    .sb-edge-toggle svg {
+      transition: transform 0.28s var(--ease);
+    }
+
+    .sidebar.collapsed ~ .sb-edge-toggle {
+      left: 14px;
+      transform: translate(0, -50%);
+    }
+
+    .sidebar.collapsed ~ .sb-edge-toggle svg {
+      transform: rotate(180deg);
+    }
+
+    /* ============================================================
+       MAIN AREA
+       ============================================================ */
+    .main-area {
+      flex: 1;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .module-topbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(234, 236, 239, 0.92);
+      z-index: 15;
+    }
+
+    .module-topbar-hint {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .module3-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+
+    .module3-nav-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .doctor-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .doctor-card {
+      background: #f5f7fa;
+      border: 1px solid #c2ccd7;
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .doctor-card-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111c27;
+      margin-bottom: 4px;
+    }
+
+    .doctor-card-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .handoff-cta-wrap {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #c2ccd7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .handoff-cta-note {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .handoff-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .handoff-cta-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .handoff-cta-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .loading-indicator {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .module-topbar {
+        justify-content: space-between;
+        padding: 10px 14px;
+      }
+      .module-topbar-hint {
+        font-size: 11.5px;
+      }
+      .module3-nav-btn {
+        font-size: 12.5px;
+        padding: 8px 12px;
+      }
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* ============================================================
+       CHAT VIEW: MERKEZDEN ALT KONUMA AKICI GEÇİŞ (SCROLL EN SAĞDA)
+       ============================================================ */
+    .chat-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      position: relative;
+      height: 100%;
+    }
+
+    /* Mesaj listesi tam genişlikte: scrollbar ekranın en sağ kenarında açılır */
+    .messages-scroll {
+      flex: 0 0 0px;
+      width: 100%;
+      overflow-y: auto;
+      padding: 0;
+      opacity: 0;
+      transition: flex 0.48s var(--ease), opacity 0.35s var(--ease);
+    }
+
+    .chat-stage.started .messages-scroll {
+      flex: 1 1 auto;
+      opacity: 1;
+    }
+
+    .messages-inner {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 28px 18px 28px;
+    }
+
+    /* Ortalanmış başlangıç kapsayıcısı: Title, Slider ve Search Box tek ortak container'da (gap: 40px) */
+    .composer-region {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 28px 6vh 28px;
+      transition: flex 0.48s var(--ease), padding 0.48s var(--ease), gap 0.44s var(--ease);
+    }
+
+    .chat-stage.started .composer-region {
+      flex: 0 0 auto;
+      justify-content: flex-end;
+      gap: 0;
+      padding: 0 28px 22px 28px;
+    }
+
+    .hero-title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: #111c27;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin: 0;
+      max-height: 120px;
+      opacity: 1;
+      transform: translateY(0);
+      overflow: hidden;
+      transition: max-height 0.44s var(--ease), opacity 0.3s var(--ease), transform 0.44s var(--ease);
+    }
+
+    .chat-stage.started .hero-title {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-14px);
+      pointer-events: none;
+    }
+
+    /* Tek blok yatay 999px Pill Badge Slider */
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-height: 70px;
+      opacity: 1;
+      transform: translateY(0);
+      overflow: hidden;
+      transition: max-height 0.44s var(--ease), opacity 0.3s var(--ease), transform 0.44s var(--ease);
+    }
+
+    .chat-stage.started .slider-wrap {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-14px);
+      pointer-events: none;
+    }
+
+    .slider-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid #c2ccd7;
+      background: #e1e6ec;
+      color: #17212b;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .slider-arrow:hover {
+      background: #d2dbe4;
+      border-color: #9eb0c2;
+    }
+
+    .slider-viewport {
+      flex: 1;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      mask-image: linear-gradient(to right, transparent 0%, black 2%, black 98%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 2%, black 98%, transparent 100%);
+    }
+
+    .slider-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slider-track {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      padding: 4px 6px;
+      width: max-content;
+    }
+
+    .symptom-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 18px;
+      border-radius: 9px;
+      border: 1px solid #a0a8b1;
+      color: #16222e;
+      background: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .symptom-pill:hover {
+      background: #d5dfe8;
+      border-color: var(--accent);
+      color: #0f172a;
+    }
+
+    /* Search / Chat Box — şeffaf iç yüzey, koyu placeholder, yumuşak dikdörtgen köşe */
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      background: transparent;
+      border: 1.5px solid #9aa9b9;
+      border-radius: 14px;
+      padding: 8px 8px 8px 18px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-form:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(31, 58, 82, 0.12);
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      outline: none;
+      padding: 6px 0;
+    }
+
+    .search-input::placeholder {
+      color: #2d3c4c;
+      opacity: 1;
+      font-weight: 500;
+    }
+
+    .send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #f4f7fa;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .send-btn:hover {
+      background: var(--accent-hover);
+      transform: scale(1.03);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Chat Messages */
+    .msg-row {
+      display: flex;
+      margin-bottom: 16px;
+      animation: msgIn 0.32s var(--ease) both;
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    .msg-bubble-user {
+      max-width: 75%;
+      background: var(--accent);
+      color: #f2f5f8;
+      padding: 12px 18px;
+      border-radius: 18px 18px 4px 18px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .msg-time {
+      display: block;
+      font-size: 11px;
+      opacity: 0.7;
+      margin-top: 5px;
+      text-align: right;
+    }
+
+    .msg-bubble-assistant {
+      width: 100%;
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px 22px;
+    }
+
+    .msg-bubble-assistant.is-emergency {
+      border-color: var(--danger-badge);
+    }
+
+    .decision-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #c5cfd9;
+      margin-bottom: 16px;
+    }
+
+    .decision-branch {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111c27;
+      letter-spacing: -0.02em;
+    }
+
+    .urgency-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .urgency-rutin {
+      color: var(--accent);
+    }
+
+    .urgency-oncelikli {
+      color: #8a4b08;
+    }
+
+    .urgency-acil {
+      color: var(--danger-badge);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      background: transparent;
+      border: 1px solid #c2ccd7;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #4f6070;
+      margin-bottom: 4px;
+    }
+
+    .metric-val {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111c27;
+    }
+
+    .emergency-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--danger-text);
+      line-height: 1.45;
+    }
+
+    .notice-line {
+      border-left: 3px solid var(--accent);
+      color: #1f3a52;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 4px 0 4px 10px;
+      margin-bottom: 14px;
+    }
+
+    .doctor-summary {
+      border-left: 3px solid var(--accent);
+      padding: 6px 0 6px 12px;
+      margin: 12px 0 16px 0;
+    }
+
+    .doctor-summary.is-emergency {
+      border-left-color: var(--danger-badge);
+    }
+
+    .doctor-summary-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #36485a;
+      margin-bottom: 4px;
+    }
+
+    .doctor-summary-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #1b2836;
+      font-weight: 500;
+    }
+
+    .sub-heading {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #36485a;
+      margin-bottom: 8px;
+    }
+
+    .clean-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13.5px;
+      background: transparent;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--accent);
+    }
+
+    .clean-table thead th {
+      text-align: left;
+      padding: 12px 16px;
+      background: rgba(31, 58, 82, 0.07);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid var(--accent);
+    }
+
+    .clean-table tbody td {
+      padding: 11px 16px;
+      border-bottom: 1px solid rgba(31, 58, 82, 0.14);
+      color: #141f2a;
+      font-weight: 500;
+      transition: background 0.12s ease;
+    }
+
+    .clean-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .clean-table tbody tr:hover td {
+      background: rgba(31, 58, 82, 0.05);
+    }
+
+    .clean-table td strong {
+      font-weight: 600;
+      color: #0f1a26;
+    }
+
+    /* ============================================================
+       POLİKLİNİK REHBERİ VIEW (SCROLL EN SAĞDA)
+       ============================================================ */
+    #viewPoliklinik {
+      overflow-y: auto;
+    }
+
+    .directory-wrap {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 28px;
+    }
+
+    .dir-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #111c27;
+      margin-bottom: 6px;
+    }
+
+    .dir-sub {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .dir-search {
+      width: 100%;
+      max-width: 380px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #9aa9b9;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      outline: none;
+      margin-bottom: 16px;
+    }
+
+    .dir-search::placeholder {
+      color: #2d3c4c;
+      opacity: 1;
+    }
+
+    .dir-search:focus {
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR: 3 AYRI BÖLÜM (HEADER / NAV / FOOTER) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-header">
+        <div>
+          <div class="sb-org">MHRS</div>
+          <div class="sb-title">Ön Değerlendirme</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav" id="sbNav">
+        <button class="nav-item active" data-view="danisma">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Danışma Asistanı</span>
+        </button>
+        <button class="nav-item" data-view="poliklinik">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l8-4v18"></path>
+            <path d="M19 21V11l-6-4"></path>
+            <path d="M9 9v.01M9 12v.01M9 15v.01"></path>
+          </svg>
+          <span>Poliklinik Rehberi</span>
+        </button>
+      </nav>
+
+      <div class="sb-footer">
+        <div class="patient-dropdown" id="patientDropdown">
+          <div class="patient-menu" id="patientMenu">
+            <div class="pm-title">Hasta Bağlamı</div>
+            <div class="pm-modes">
+              <button type="button" class="pm-mode-btn active" data-mode="none">Genel</button>
+              <button type="button" class="pm-mode-btn" data-mode="registered">Kayıtlı</button>
+              <button type="button" class="pm-mode-btn" data-mode="manual">Manuel</button>
+            </div>
+            <div id="pmRegistered" style="display:none;">
+              <div class="pm-field">
+                <label>Hasta Seçin</label>
+                <div class="cselect" id="csPatient">
+                  <div class="cselect-list" id="csPatientList"></div>
+                  <button type="button" class="cselect-btn" id="csPatientBtn">
+                    <span class="cselect-label" id="csPatientLabel">Yükleniyor...</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="pmManual" style="display:none;">
+              <div class="pm-row">
+                <div class="pm-field">
+                  <label for="inpAge">Yaş</label>
+                  <input type="number" id="inpAge" min="0" max="120" value="35" />
+                </div>
+                <div class="pm-field">
+                  <label>Cinsiyet</label>
+                  <div class="cselect" id="csGender">
+                    <div class="cselect-list" id="csGenderList">
+                      <button type="button" class="cselect-opt selected" data-value="">Belirtilmedi</button>
+                      <button type="button" class="cselect-opt" data-value="K">Kadın</button>
+                      <button type="button" class="cselect-opt" data-value="E">Erkek</button>
+                    </div>
+                    <button type="button" class="cselect-btn" id="csGenderBtn">
+                      <span class="cselect-label" id="csGenderLabel">Belirtilmedi</span>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="pm-field">
+                <label for="inpCity">İl</label>
+                <input type="text" id="inpCity" value="Eskişehir" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="patient-trigger" id="patientTrigger">
+            <span class="patient-trigger-left">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span class="patient-trigger-text" id="patientSummary">Hasta Bilgisi</span>
+            </span>
+            <svg class="patient-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="btn-new-chat" id="btnNewChat">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Yeni Görüşme</span>
+        </button>
+      </div>
+    </aside>
+
+    <button class="sb-edge-toggle" id="btnSidebarToggle" title="Menüyü daralt / aç" aria-label="Menüyü daralt veya aç">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+      <header class="module-topbar">
+        <span class="module-topbar-hint">Randevu planlama ve gelmeme riski değerlendirmesi:</span>
+        <a
+          href="http://127.0.0.1:8502"
+          class="module3-nav-btn"
+          id="btnModule3Nav"
+          title="Randevu planlama ve gelmeme riski değerlendirme modülüne geç"
+        >Modül 3 — No-Show Engine →</a>
+      </header>
+
+      <!-- 1. GÖRÜNÜM: DANIŞMA ASİSTANI -->
+      <section class="view active" id="viewDanisma">
+        <div class="chat-stage" id="chatStage">
+          <div class="messages-scroll" id="messagesScroll">
+            <div class="messages-inner" id="messagesInner"></div>
+          </div>
+
+          <div class="composer-region">
+            <h1 class="hero-title">Şikayetinizi anlatın, doğru polikliniğe yönlendirelim.</h1>
+
+            <div class="slider-wrap">
+              <button type="button" class="slider-arrow" id="btnSlidePrev" aria-label="Önceki semptomlar">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+
+              <div class="slider-viewport" id="sliderViewport">
+                <div class="slider-track" id="sliderTrack"></div>
+              </div>
+
+              <button type="button" class="slider-arrow" id="btnSlideNext" aria-label="Sonraki semptomlar">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <form class="search-form" id="chatForm">
+              <input
+                type="text"
+                class="search-input"
+                id="chatInput"
+                placeholder="Şikayetinizi kısaca yazın (ör. 3 gündür göğsümde sıkışma ve çarpıntı var)..."
+                autocomplete="off"
+              />
+              <button type="submit" class="send-btn" id="sendBtn" aria-label="Gönder">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5"></line>
+                  <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. GÖRÜNÜM: POLİKLİNİK REHBERİ -->
+      <section class="view" id="viewPoliklinik">
+        <div class="directory-wrap">
+          <h1 class="dir-title">Poliklinik Rehberi</h1>
+          <p class="dir-sub">Sistemde tanımlı 16 polikliniğin yaş, cinsiyet, ortalama muayene süresi ve aktif hekim bilgileri.</p>
+          <input type="text" class="dir-search" id="dirSearch" placeholder="Poliklinik ara (ör. Kardiyoloji, Çocuk, Göz)..." />
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Poliklinik</th>
+                <th>Ortalama Muayene</th>
+                <th>Yaş Kısıtı</th>
+                <th>Cinsiyet</th>
+                <th>Aktif Hekim</th>
+              </tr>
+            </thead>
+            <tbody id="dirTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SYMPTOMS = [
+      "Gözlerimde kararma var, merdiven çıkarken göğsüm sıkışıyor",
+      "Sol kolum uyuştu, şiddetli göğüs ağrım var",
+      "Nefes alamıyorum, dudaklarım morardı",
+      "Burnum sürekli tıkalı, nefes alamıyorum",
+      "Çocuğumun ateşi düşmüyor ve öksürüyor",
+      "Belimden bacağıma vuran ağrı var",
+      "Gözlerim kızarıyor, yanma ve batma var",
+      "İdrar yaparken yanma oluyor, böğrüm ağrıyor",
+      "Şiddetli baş ağrılarım var, bulantı da yapıyor",
+      "Haftalardır geçmeyen öksürüğüm ve hırıltım var",
+      "Cildimde kaşıntılı kızarıklıklar çıktı",
+      "Şekerim yüksek çıktı, çok su içiyorum"
+    ];
+
+    const state = {
+      mode: "none",
+      selectedPatientId: null,
+      selectedGender: "",
+      patients: [],
+      clinics: [],
+      busy: false
+    };
+
+    const sidebar = document.getElementById("sidebar");
+    const chatStage = document.getElementById("chatStage");
+    const messagesScroll = document.getElementById("messagesScroll");
+    const messagesInner = document.getElementById("messagesInner");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const sliderTrack = document.getElementById("sliderTrack");
+    const sliderViewport = document.getElementById("sliderViewport");
+    const patientDropdown = document.getElementById("patientDropdown");
+    const patientTrigger = document.getElementById("patientTrigger");
+    const patientSummary = document.getElementById("patientSummary");
+    const csPatient = document.getElementById("csPatient");
+    const csPatientBtn = document.getElementById("csPatientBtn");
+    const csPatientLabel = document.getElementById("csPatientLabel");
+    const csPatientList = document.getElementById("csPatientList");
+    const csGender = document.getElementById("csGender");
+    const csGenderBtn = document.getElementById("csGenderBtn");
+    const csGenderLabel = document.getElementById("csGenderLabel");
+    const csGenderList = document.getElementById("csGenderList");
+    const inpAge = document.getElementById("inpAge");
+    const inpCity = document.getElementById("inpCity");
+    const dirTableBody = document.getElementById("dirTableBody");
+    const dirSearch = document.getElementById("dirSearch");
+
+    // Sidebar toggle (tek dikey-merkez kenar tutamacı)
+    document.getElementById("btnSidebarToggle").addEventListener("click", () => {
+      sidebar.classList.toggle("collapsed");
+    });
+
+    // Navigation
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.view;
+        document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b === btn));
+        document.getElementById("viewDanisma").classList.toggle("active", target === "danisma");
+        document.getElementById("viewPoliklinik").classList.toggle("active", target === "poliklinik");
+      });
+    });
+
+    // New chat
+    document.getElementById("btnNewChat").addEventListener("click", () => {
+      messagesInner.innerHTML = "";
+      chatStage.classList.remove("started");
+      chatInput.value = "";
+      document.querySelector('.nav-item[data-view="danisma"]').click();
+      chatInput.focus();
+    });
+
+    // Custom Upward Patient Dropdown + Nested Custom Selects
+    function closeAllCustomSelects() {
+      csPatient.classList.remove("open");
+      csGender.classList.remove("open");
+    }
+
+    patientTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeAllCustomSelects();
+      patientDropdown.classList.toggle("open");
+    });
+
+    document.getElementById("patientMenu").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!e.target.closest(".cselect")) closeAllCustomSelects();
+    });
+
+    document.addEventListener("click", () => {
+      closeAllCustomSelects();
+      patientDropdown.classList.remove("open");
+    });
+
+    csPatientBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      csGender.classList.remove("open");
+      csPatient.classList.toggle("open");
+    });
+
+    csGenderBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      csPatient.classList.remove("open");
+      csGender.classList.toggle("open");
+    });
+
+    csGenderList.querySelectorAll(".cselect-opt").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        state.selectedGender = opt.dataset.value;
+        csGenderLabel.textContent = opt.textContent;
+        csGenderList.querySelectorAll(".cselect-opt").forEach((o) => o.classList.toggle("selected", o === opt));
+        csGender.classList.remove("open");
+        updatePatientSummary();
+      });
+    });
+
+    function updatePatientSummary() {
+      if (state.mode === "none") {
+        patientSummary.textContent = "Hasta Bilgisi";
+      } else if (state.mode === "registered") {
+        const p = state.patients.find((x) => x.hasta_id === state.selectedPatientId);
+        patientSummary.textContent = p ? `${p.ad_soyad} (${p.yas}, ${p.cinsiyet})` : "Kayıtlı Hasta";
+      } else {
+        const g = state.selectedGender ? `, ${state.selectedGender}` : "";
+        patientSummary.textContent = `${inpAge.value || "-"} yaş${g}`;
+      }
+    }
+
+    document.querySelectorAll(".pm-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        closeAllCustomSelects();
+        document.querySelectorAll(".pm-mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.getElementById("pmRegistered").style.display = state.mode === "registered" ? "block" : "none";
+        document.getElementById("pmManual").style.display = state.mode === "manual" ? "block" : "none";
+        updatePatientSummary();
+      });
+    });
+
+    [inpAge, inpCity].forEach((el) => el.addEventListener("input", updatePatientSummary));
+
+    // Pill Badge Slider
+    SYMPTOMS.forEach((text) => {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "symptom-pill";
+      pill.textContent = text;
+      pill.addEventListener("click", () => submitSymptom(text));
+      sliderTrack.appendChild(pill);
+    });
+
+    document.getElementById("btnSlidePrev").addEventListener("click", () => {
+      sliderViewport.scrollBy({ left: -340, behavior: "smooth" });
+    });
+    document.getElementById("btnSlideNext").addEventListener("click", () => {
+      sliderViewport.scrollBy({ left: 340, behavior: "smooth" });
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildPayload(text) {
+      const payload = { metin: text, il: "Eskişehir", doktor_onerisi_getir: true };
+      if (state.mode === "registered" && state.selectedPatientId) {
+        payload.hasta_id = Number(state.selectedPatientId);
+        delete payload.il;
+      } else if (state.mode === "manual") {
+        if (inpAge.value !== "") payload.yas = Number(inpAge.value);
+        if (state.selectedGender) payload.cinsiyet = state.selectedGender;
+        payload.il = inpCity.value.trim() || null;
+      }
+      return payload;
+    }
+
+    function appendUserMessage(text) {
+      const now = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+      const row = document.createElement("div");
+      row.className = "msg-row user";
+      row.innerHTML = `<div class="msg-bubble-user">${escapeHtml(text)}<span class="msg-time">${now}</span></div>`;
+      messagesInner.appendChild(row);
+      messagesScroll.scrollTop = messagesScroll.scrollHeight;
+    }
+
+    function appendAssistantMessage(data) {
+      const row = document.createElement("div");
+      row.className = "msg-row assistant";
+
+      let html = "";
+      const summaryHtml = data.doktor_ozeti
+        ? `<div class="doctor-summary${data.acil_mi ? " is-emergency" : ""}">
+             <div class="doctor-summary-label">Hekim Özeti</div>
+             <div class="doctor-summary-text">${escapeHtml(data.doktor_ozeti)}</div>
+           </div>`
+        : "";
+
+      if (data.acil_mi) {
+        html = `
+          <div class="msg-bubble-assistant is-emergency">
+            <div class="decision-header">
+              <div class="decision-branch" style="color: var(--danger-text);">Acil Servis</div>
+              <span class="urgency-label urgency-acil">112 · Acil</span>
+            </div>
+            <div class="emergency-title">${escapeHtml(data.acil_uyari)}</div>
+            ${summaryHtml}
+          </div>`;
+      } else {
+        const isPriority = data.aciliyet === "ONCELIKLI";
+        const urgencyClass = isPriority ? "urgency-oncelikli" : "urgency-rutin";
+        const urgencyText = isPriority ? "Öncelikli" : "Rutin";
+        const branch = data.onerilen_brans ? data.onerilen_brans.brans_adi : "-";
+        const alt = data.alternatif_brans ? data.alternatif_brans.brans_adi : "Yok";
+        const conf = `%${(data.guven_skoru * 100).toFixed(1)}`;
+
+        const notices = (data.kisit_uyarilari || [])
+          .map((u) => `<div class="notice-line">${escapeHtml(u)}</div>`)
+          .join("");
+
+        let doctorsHtml = "";
+        if (data.uygun_doktorlar && data.uygun_doktorlar.length > 0) {
+          const cards = data.uygun_doktorlar
+            .map(
+              (d) => `
+              <div class="doctor-card">
+                <div class="doctor-card-name">${escapeHtml(d.unvan)} ${escapeHtml(d.ad_soyad)}</div>
+                <div class="doctor-card-meta">${escapeHtml(d.hastane_adi)}<br/>${escapeHtml(d.ilce)} / ${escapeHtml(d.il)}</div>
+              </div>`
+            )
+            .join("");
+          doctorsHtml = `
+            <div class="sub-heading">Uygun Aktif Hekimler</div>
+            <div class="doctor-cards-grid">${cards}</div>`;
+        }
+
+        html = `
+          <div class="msg-bubble-assistant">
+            <div class="decision-header">
+              <div class="decision-branch">${escapeHtml(branch)}</div>
+              <span class="urgency-label ${urgencyClass}">${urgencyText}</span>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-box"><div class="metric-label">Öncelik</div><div class="metric-val">${data.aciliyet_puani} / 5</div></div>
+              <div class="metric-box"><div class="metric-label">Ön Değerlendirme Güveni</div><div class="metric-val">${conf}</div></div>
+              <div class="metric-box"><div class="metric-label">Alternatif Poliklinik</div><div class="metric-val">${escapeHtml(alt)}</div></div>
+            </div>
+            ${summaryHtml}
+            ${notices}
+            ${doctorsHtml}
+            <div class="handoff-cta-wrap">
+              <span class="handoff-cta-note">Uygun doktor takvimini görmek ve taslak randevu önerisi almak için devam edin.</span>
+              <button type="button" class="handoff-cta-btn" data-handoff-btn="true">Randevu planlamaya devam et →</button>
+            </div>
+          </div>`;
+      }
+
+      row.innerHTML = html;
+      const handoffBtn = row.querySelector('[data-handoff-btn="true"]');
+      if (handoffBtn) {
+        handoffBtn.addEventListener("click", () => continueToModule3(data, handoffBtn));
+      }
+      messagesInner.appendChild(row);
+      messagesScroll.scrollTop = messagesScroll.scrollHeight;
+    }
+
+    async function continueToModule3(data, btn) {
+      const module3Base = "http://127.0.0.1:8502";
+      if (!data || data.acil_mi) return;
+      btn.disabled = true;
+      const origText = btn.textContent;
+      btn.textContent = "Randevu planlamaya aktarılıyor...";
+      try {
+        const handoffBody = {
+          sikayet_metni: typeof data.metin === "string" && data.metin.trim() ? data.metin.trim() : null,
+          hasta_id: state.mode === "registered" && state.selectedPatientId ? Number(state.selectedPatientId) : null,
+          brans_id: data.onerilen_brans ? Number(data.onerilen_brans.brans_id) : null,
+          brans_adi: data.onerilen_brans ? String(data.onerilen_brans.brans_adi) : null,
+          aciliyet: data.aciliyet || "RUTIN",
+          aciliyet_puani: Number(data.aciliyet_puani || 1),
+          aciliyet_aciklama: data.aciliyet_aciklama || null,
+          acil_mi: false,
+          acil_uyari: null,
+          guven_skoru: Number(data.guven_skoru || 0),
+          alternatif_brans: data.alternatif_brans || null,
+          doktor_ozeti: data.doktor_ozeti || null,
+          uygun_doktorlar: Array.isArray(data.uygun_doktorlar) ? data.uygun_doktorlar : [],
+          kisit_uyarilari: Array.isArray(data.kisit_uyarilari) ? data.kisit_uyarilari : []
+        };
+        const res = await fetch("/triyaj/handoff", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(handoffBody)
+        });
+        if (res.ok) {
+          const out = await res.json();
+          if (out && out.token) {
+            window.location.href = `${module3Base}/?handoff=${encodeURIComponent(out.token)}`;
+            return;
+          }
+        }
+        window.location.href = module3Base;
+      } catch (_err) {
+        window.location.href = module3Base;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+
+    async function submitSymptom(rawText) {
+      const text = (rawText || "").trim();
+      if (text.length < 3 || state.busy) return;
+
+      state.busy = true;
+      sendBtn.disabled = true;
+      chatInput.value = "";
+      patientDropdown.classList.remove("open");
+
+      // Başlık + slider kaybolur, arama kutusu yumuşakça aşağı iner
+      chatStage.classList.add("started");
+      appendUserMessage(text);
+
+      const loadingRow = document.createElement("div");
+      loadingRow.className = "msg-row assistant";
+      loadingRow.innerHTML = `<div class="msg-bubble-assistant"><div class="loading-indicator">Şikâyetiniz değerlendiriliyor, lütfen bekleyin...</div></div>`;
+      messagesInner.appendChild(loadingRow);
+      messagesScroll.scrollTop = messagesScroll.scrollHeight;
+
+      try {
+        const res = await fetch("/triyaj/analiz", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(buildPayload(text))
+        });
+        const data = await res.json();
+        loadingRow.remove();
+        if (!res.ok) throw new Error(data.detail || "Değerlendirme sırasında bir sorun oluştu. Lütfen tekrar deneyin.");
+        appendAssistantMessage(data);
+      } catch (err) {
+        loadingRow.remove();
+        const row = document.createElement("div");
+        row.className = "msg-row assistant";
+        row.innerHTML = `<div class="msg-bubble-assistant"><div class="notice-line">${escapeHtml(err.message || "Şu anda değerlendirme servisine ulaşılamıyor. Lütfen biraz sonra tekrar deneyin.")}</div></div>`;
+        messagesInner.appendChild(row);
+      } finally {
+        state.busy = false;
+        sendBtn.disabled = false;
+        chatInput.focus();
+      }
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitSymptom(chatInput.value);
+    });
+
+    // Directory table
+    function renderDirectory(filterText = "") {
+      const q = filterText.trim().toLocaleLowerCase("tr-TR");
+      const items = state.clinics.filter((c) => !q || c.Poliklinik.toLocaleLowerCase("tr-TR").includes(q));
+      dirTableBody.innerHTML = items
+        .map(
+          (c) => `
+          <tr>
+            <td><strong>${escapeHtml(c.Poliklinik)}</strong></td>
+            <td>${escapeHtml(c["Ortalama Muayene (dk)"])} dk</td>
+            <td>${escapeHtml(c["Yaş Kısıtı"])}</td>
+            <td>${escapeHtml(c["Cinsiyet"])}</td>
+            <td>${escapeHtml(c["Aktif Hekim"])}</td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    dirSearch.addEventListener("input", () => renderDirectory(dirSearch.value));
+
+    // Initial data load from FastAPI
+    async function initData() {
+      try {
+        const [pRes, cRes] = await Promise.all([fetch("/triyaj/hastalar"), fetch("/triyaj/poliklinikler")]);
+        state.patients = await pRes.json();
+        state.clinics = await cRes.json();
+
+        csPatientList.innerHTML = "";
+        state.patients.forEach((p, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cselect-opt" + (idx === 0 ? " selected" : "");
+          const label = `#${p.hasta_id} — ${p.ad_soyad} (${p.yas}, ${p.cinsiyet})`;
+          btn.textContent = label;
+          btn.addEventListener("click", () => {
+            state.selectedPatientId = p.hasta_id;
+            csPatientLabel.textContent = `${p.ad_soyad} (${p.yas}, ${p.cinsiyet})`;
+            csPatientList.querySelectorAll(".cselect-opt").forEach((o) => o.classList.toggle("selected", o === btn));
+            csPatient.classList.remove("open");
+            updatePatientSummary();
+          });
+          csPatientList.appendChild(btn);
+          if (idx === 0) {
+            state.selectedPatientId = p.hasta_id;
+            csPatientLabel.textContent = `${p.ad_soyad} (${p.yas}, ${p.cinsiyet})`;
+          }
+        });
+        renderDirectory();
+      } catch (e) {
+        console.error("Başlangıç verisi yüklenemedi:", e);
+      }
+    }
+
+    initData();
+  </script>
+</body>
+</html>

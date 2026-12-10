@@ -149,6 +149,7 @@ def _consume_handoff_if_present(triyaj_client: MhrsTriyajClient) -> None:
         brans_id = payload.get("brans_id")
         brans_adi = payload.get("brans_adi")
         normalized: dict[str, Any] = {
+            "metin": payload.get("sikayet_metni"),
             "aciliyet": payload.get("aciliyet", "RUTIN"),
             "aciliyet_puani": payload.get("aciliyet_puani", 1),
             "aciliyet_aciklama": payload.get("aciliyet_aciklama"),
@@ -176,6 +177,11 @@ def _consume_handoff_if_present(triyaj_client: MhrsTriyajClient) -> None:
         st.session_state["unified_handoff_err"] = None
         if payload.get("hasta_id") is not None:
             st.session_state["unified_patient_id"] = int(payload["hasta_id"])
+        if (
+            isinstance(payload.get("sikayet_metni"), str)
+            and payload["sikayet_metni"].strip()
+        ):
+            st.session_state["unified_complaint"] = payload["sikayet_metni"].strip()
     except TriyajClientError as exc:
         st.session_state["unified_handoff_err"] = exc
 
@@ -421,9 +427,16 @@ def render_unified_e2e_tab(
 
     tdata: dict[str, Any] = triyaj_res.data
     if tdata.get("handoff_received"):
+        orig_complaint = tdata.get("metin")
+        complaint_note = (
+            f" · **Aktarılan şikâyet:** “{orig_complaint}”"
+            if isinstance(orig_complaint, str) and orig_complaint.strip()
+            else ""
+        )
         st.success(
             "Modül 2 Ön Değerlendirme sonucu güvenli tek kullanımlık aktarım ile "
-            "alındı. Aşağıdan doktor ve uygun çalışma gününü seçebilirsiniz."
+            f"alındı{complaint_note}. Aşağıdan doktor ve uygun çalışma gününü "
+            "seçebilirsiniz."
         )
     acil_mi = bool(tdata.get("acil_mi")) or str(tdata.get("aciliyet")) == "ACIL"
     aciliyet = str(tdata.get("aciliyet", "-"))

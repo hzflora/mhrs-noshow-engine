@@ -18,34 +18,31 @@ Bu rehber, **MHRS Modül 3 (No-Show Tahmini ve Akıllı Çizelgeleme)** ile **MH
 
 ---
 
-## 2. İlk Kurulum Nasıl Yapılır?
+## 2. Temiz Bilgisayarda İlk Kurulum (Tek Depo)
 
-Proje kök dizininde (`mhrs-noshow-engine`) sırasıyla şu iki komutu çalıştırın:
+Başka bir Git deposu klonlamaya, kardeş klasör oluşturmaya veya elle veritabanı/model
+eğitmeye gerek yoktur. Yalnızca şu üç komut yeterlidir:
 
 ```powershell
-.\scripts\docker_prepare.ps1
-.\scripts\docker_up.ps1
+git clone https://github.com/hzflora/mhrs-noshow-engine.git
+cd mhrs-noshow-engine
+docker compose up -d --build
 ```
 
-### `docker_prepare.ps1` Ne Yapar?
+İlk başlangıçta:
 
-1. Modül 2 deposunu (`https://github.com/beytullaherden1/mhrs-ai-triyaj`) kardeş dizine (`..\mhrs-ai-triyaj`) klonlar ve sabit commit'e (`8d0241fd79eaa98ee9f5e7cfd4562ae4a8bda6a7`) checkout yapar.
-2. Modül 2 deposu zaten varsa `git status` ve commit SHA kontrolü yapar; kullanıcı değişikliği veya farklı commit varsa otomatik resetlemez, durur ve raporlar.
-3. Modül 3 içindeki `docker/module2/*` şablonlarını Modül 2 kardeş dizinine yerel olarak kopyalar ve Modül 2'nin `.git/info/exclude` dosyasına ekler (Modül 2 deposu temiz kalır).
-4. `scripts/docker-data/module2/cikti/` kalıcı hazırlık dizinini oluşturur.
-5. `docker compose config --quiet` ve `docker compose build` adımlarını çalıştırır.
+1. `mhrs-module3-init` sentetik SQLite veritabanını (`user_version=102`) ve Modül 3 No-Show modelini kalıcı `mhrs-module3-data` volume'una otomatik olarak hazırlar.
+2. `mhrs-module2-init` bu veritabanını salt okunur doğrulayıp `mhrs-module2-data` volume'una kopyalar ve gerçek Modül 2 triyaj modelini eğitir.
+3. `mhrs-module2-api` (`8501` / `8001`), `mhrs-module3-api` (`8000`) ve `streamlit-ui` (`8502`) sağlık kontrolleriyle sırayla başlar.
+4. Sonraki başlatmalarda kalıcı Docker volume'larındaki geçerli artefaktlar korunur; gereksiz yeniden eğitim yapılmaz.
+
+> **Not:** `scripts/bootstrap_module2.ps1` artık yalnızca eski/isteğe bağlı upstream inceleme aracıdır; normal kurulum bu script'e bağımlı değildir.
 
 ---
 
-## 3. Modül 2 Deposu Nasıl Hazırlanır?
+## 3. Dahil Edilen Modül 2 Kaynağı
 
-Sadece Modül 2 deposunu hazırlamak veya doğrulamak için:
-
-```powershell
-.\scripts\bootstrap_module2.ps1 -StageDockerFiles
-```
-
-- Modül 2 kök dizininde açık bir `LICENSE` dosyası bulunmadığından kaynak kodu Modül 3 deposuna kopyalanmaz (vendor edilmez) ve kamuya yayımlanmaz; yalnızca yerel Docker build için kardeş dizinde tutulur.
+Gerçek Modül 2 (AI Triyaj) kaynak kodu `integrations/module2/` klasörüne dahil edilmiştir (kaynak depo ve commit SHA kaydı için `integrations/module2/UPSTREAM.md` dosyasına bakın). Harici `../mhrs-ai-triyaj` klasörüne bağımlılık yoktur.
 
 ---
 

@@ -1,21 +1,42 @@
 name: mhrs-modul2-modul3
 
 services:
+  mhrs-module3-init:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mhrs-module3-noshow:local
+    environment:
+      TZ: Europe/Istanbul
+      MHRS_RUNTIME_DIR: /app/runtime
+      MHRS_GENERATOR_ROOT: /app/integrations/module2
+      MHRS_TRAIN_SCRIPT: /app/scripts/train.py
+    volumes:
+      - mhrs-module3-data:/app/runtime:rw
+    command: ["python", "/app/docker/module3/init_module3.py"]
+    restart: "no"
+    networks:
+      - mhrs-net
+
   mhrs-module2-init:
     platform: linux/amd64
     build:
-      context: ${MHRS_MODULE2_DIR:-../mhrs-ai-triyaj}
-      dockerfile: Dockerfile.mhrs-compose
+      context: ./integrations/module2
+      dockerfile: Dockerfile
     image: mhrs-module2-triyaj:local
+    depends_on:
+      mhrs-module3-init:
+        condition: service_completed_successfully
     environment:
       TZ: Europe/Istanbul
-      MHRS_SOURCE_DB: /source-db/mhrs.db
+      MHRS_SOURCE_DB: /source-data/mhrs.db
       MHRS_MODULE2_DATA_DIR: /app/cikti
       MHRS_MODULE2_COMMIT: "8d0241fd79eaa98ee9f5e7cfd4562ae4a8bda6a7"
     volumes:
-      - ./data/mhrs.db:/source-db/mhrs.db:ro
-      - ./scripts/docker-data/module2/cikti:/app/cikti:rw
-    command: ["python", "/app/init_module2.mhrs-compose.py"]
+      - mhrs-module3-data:/source-data:ro
+      - mhrs-module2-data:/app/cikti:rw
+    command: ["python", "/app/init_module2.py"]
     restart: "no"
     networks:
       - mhrs-net
@@ -29,8 +50,7 @@ services:
     environment:
       TZ: Europe/Istanbul
     volumes:
-      - ./scripts/docker-data/module2/cikti:/app/cikti:ro
-      - ${MHRS_MODULE2_DIR:-../mhrs-ai-triyaj}/triyaj:/app/triyaj:ro
+      - mhrs-module2-data:/app/cikti:ro
     ports:
       - "127.0.0.1:8501:8001"
       - "127.0.0.1:8001:8001"
@@ -53,23 +73,19 @@ services:
 
   mhrs-module3-api:
     platform: linux/amd64
-    build:
-      context: .
-      dockerfile: Dockerfile
     image: mhrs-module3-noshow:local
+    depends_on:
+      mhrs-module3-init:
+        condition: service_completed_successfully
     environment:
       TZ: Europe/Istanbul
-      MHRS_DATABASE_PATH: /app/data/mhrs.db
-      MHRS_MODEL_PATH: /app/models/noshow.joblib
+      MHRS_DATABASE_PATH: /app/runtime/mhrs.db
+      MHRS_MODEL_PATH: /app/runtime/noshow.joblib
       MHRS_RISK_CONFIG_PATH: /app/config/risk.toml
       MHRS_POLICY_PATH: /app/config/scheduling.toml
       MHRS_EVALUATION_PATH: /app/reports/degerlendirme/kalite_kontrolleri.json
     volumes:
-      - ./src:/app/src:ro
-      - ./data/mhrs.db:/app/data/mhrs.db:ro
-      - ./models/noshow.joblib:/app/models/noshow.joblib:ro
-      - ./config:/app/config:ro
-      - ./reports:/app/reports:ro
+      - mhrs-module3-data:/app/runtime:ro
     ports:
       - "127.0.0.1:8000:8000"
     command:
@@ -113,10 +129,6 @@ services:
       MHRS_API_BASE_URL: http://mhrs-module3-api:8000
       MHRS_TRIYAJ_API_BASE_URL: http://mhrs-module2-api:8001
       MHRS_MODULE2_UI_URL: http://127.0.0.1:8501
-    volumes:
-      - ./ui:/app/ui:ro
-      - ./.streamlit:/app/.streamlit:ro
-      - ./reports:/app/reports:ro
     ports:
       - "127.0.0.1:8502:8501"
     command:
@@ -146,6 +158,10 @@ services:
     restart: unless-stopped
     networks:
       - mhrs-net
+
+volumes:
+  mhrs-module3-data:
+  mhrs-module2-data:
 
 networks:
   mhrs-net:

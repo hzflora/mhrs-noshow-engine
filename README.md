@@ -381,6 +381,31 @@ ve dışa aktarılmış `integration/` örneklerini gerektirir. Önce `demo_e2e.
 çalıştırın. Asıl 137 test korunur; yeni 20 test mevcut modelle gerçek akışı da
 doğrular. Kod, veri, önceki raporlar ve model koruma kanıtları yeni rapordadır.
 
+## Tek Depodan Docker Compose Kurulumu (Modül 2 + Modül 3 Birleşik Sistem)
+
+Gerçek Modül 2 (AI Triyaj) kaynak kodu `integrations/module2/` altında bu depoya
+dahil edilmiştir. Temiz bir bilgisayarda başka bir depo klonlamadan, harici
+klasör oluşturmadan veya elle veritabanı/model üretmeden doğrudan başlatılabilir:
+
+```powershell
+git clone https://github.com/hzflora/mhrs-noshow-engine.git
+cd mhrs-noshow-engine
+docker compose up -d --build
+```
+
+İlk çalıştırmada `mhrs-module3-init` ve `mhrs-module2-init` servisleri ortak
+sentetik SQLite veritabanını (`user_version=102`) ve her iki modülün modellerini
+kalıcı Docker volume'ları içine otomatik olarak üretir; sonraki başlatmalarda
+mevcut artefaktlar korunur ve yeniden eğitim yapılmaz.
+
+- **Modül 2 Ana Arayüz (AI Triyaj):** `http://127.0.0.1:8501`
+- **Modül 3 Arayüz (No-Show Engine / Streamlit):** `http://127.0.0.1:8502`
+- **Modül 3 FastAPI (Swagger):** `http://127.0.0.1:8000/docs`
+- **Modül 2 FastAPI (Swagger):** `http://127.0.0.1:8001/docs`
+
+Ayrıntılar için [Docker Kurulum Rehberi](docs/DOCKER_KURULUM.md) ve
+[Docker Mimarisi](docs/DOCKER_MIMARISI.md) dosyalarına bakın.
+
 ## Streamlit canlı demo arayüzü (isteğe bağlı)
 
 Modül 3'ün mevcut FastAPI uç noktalarını HTTP üzerinden sunan isteğe bağlı

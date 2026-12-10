@@ -1,6 +1,7 @@
 ﻿<#
 .SYNOPSIS
-    MHRS Modül 2 + Modül 3 Docker Compose ortamını hazırlar ve image'ları derler.
+    MHRS Modül 2 + Modül 3 tek depo Docker Compose ortamını doğrular ve image'ları derler.
+    Harici kardeş klasör veya önceden hazırlanmış data/models gerektirmez.
 #>
 [CmdletBinding()]
 param(
@@ -23,12 +24,14 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $requiredFiles = @(
-    "data\mhrs.db",
-    "models\noshow.joblib",
+    "compose.yaml",
+    "Dockerfile",
     "config\risk.toml",
     "config\scheduling.toml",
-    "compose.yaml",
-    "Dockerfile"
+    "docker\module3\init_module3.py",
+    "integrations\module2\Dockerfile",
+    "integrations\module2\init_module2.py",
+    "integrations\module2\triyaj\api.py"
 )
 foreach ($rel in $requiredFiles) {
     $full = Join-Path $Root $rel
@@ -37,30 +40,18 @@ foreach ($rel in $requiredFiles) {
     }
 }
 
-Write-Host "[1/4] Modül 2 sabit commit ve Docker şablonları hazırlanıyor..." -ForegroundColor Cyan
-& powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "bootstrap_module2.ps1") -StageDockerFiles
-if ($LASTEXITCODE -ne 0) {
-    throw "Modül 2 hazırlığı başarısız oldu."
-}
-
-Write-Host "[2/4] Kalıcı Modül 2 veri dizini kontrol ediliyor..." -ForegroundColor Cyan
-$m2DataDir = Join-Path $Root "scripts\docker-data\module2\cikti"
-New-Item -ItemType Directory -Path $m2DataDir -Force | Out-Null
-
-Write-Host "[3/4] compose.yaml doğrulanıyor..." -ForegroundColor Cyan
+Write-Host "[1/2] compose.yaml doğrulanıyor (tek depo, harici bağımlılık yok)..." -ForegroundColor Cyan
 & docker compose config --quiet
 if ($LASTEXITCODE -ne 0) {
     throw "compose.yaml doğrulaması başarısız."
 }
 
 if (-not $SkipBuild) {
-    Write-Host "[4/4] Docker image'ları derleniyor (linux/amd64)..." -ForegroundColor Cyan
+    Write-Host "[2/2] Docker image'ları derleniyor (linux/amd64)..." -ForegroundColor Cyan
     & docker compose build
     if ($LASTEXITCODE -ne 0) {
         throw "docker compose build başarısız oldu."
     }
 } else {
-    Write-Host "[4/4] -SkipBuild nedeniyle build atlandı." -ForegroundColor Yellow
+    Write-Host "[2/2] -SkipBuild nedeniyle build atlandı." -ForegroundColor Yellow
 }
-
-Write-Host "[Hazır] Şimdi '.\scripts\docker_up.ps1' ile servisleri başlatabilirsiniz." -ForegroundColor Green

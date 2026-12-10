@@ -1,0 +1,11 @@
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+cikti/*.db
+cikti/*.db-*
+cikti/*.joblib
+cikti/triyaj_rapor.json
+cikti/module2_manifest.json
