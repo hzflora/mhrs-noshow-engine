@@ -1,19 +1,18 @@
 ﻿<#
 .SYNOPSIS
-    Taşınabilir paketi (mhrs-portable-bundle.zip) doğrulayarak hedef bilgisayara içe aktarır.
+    Tek depo taşınabilir paketini (mhrs-portable-bundle.zip) doğrulayarak hedef bilgisayara içe aktarır.
 .DESCRIPTION
     1. ZIP içeriğini ve manifest.json içindeki tüm SHA-256 özetlerini doğrular.
     2. Eksik veya bozuk dosya varsa hiçbir hedef dosyaya dokunmadan durur.
     3. Mevcut dosyaları silmeden önce zaman damgalı yedek oluşturur.
-    4. Modül 3 model/DB ve Modül 2 kalıcı artifact'lerini yerlerine yerleştirir.
-    5. Pakette bulunan izinli Docker image tar dosyalarını `docker load` ile yükler.
-    6. Modül 2 kardeş checkout'unun sabit commit'te bulunduğunu kontrol eder.
+    4. Pakette bulunan isteğe bağlı Modül 3 artefaktlarını yerleştirir.
+    5. Pakette bulunan Docker image tar dosyalarını `docker load` ile yükler.
+    6. Dahil edilmiş `integrations/module2/` kaynak yapısını doğrular (harici depo klonlamaz).
 #>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
     [string]$BundleZip,
-    [string]$Module2Dir = "",
     [switch]$SkipDockerLoad
 )
 
@@ -46,7 +45,7 @@ $stage = Join-Path $Root ("tmp\portable-import-" + [guid]::NewGuid().ToString("N
 New-Item -ItemType Directory -Path $stage -Force | Out-Null
 
 try {
-    Write-Host "[1/5] Paket açılıyor ve SHA-256 manifest doğrulanıyor..." -ForegroundColor Cyan
+    Write-Host "[1/4] Paket açılıyor ve SHA-256 manifest doğrulanıyor..." -ForegroundColor Cyan
     Expand-Archive -LiteralPath $BundleZip -DestinationPath $stage -Force
 
     $manifestPath = Join-Path $stage "manifest.json"
@@ -71,28 +70,28 @@ try {
 
     $backupDir = Join-Path $Root ("tmp\import-backup-" + (Get-Date).ToString("yyyyMMdd-HHmmss"))
 
-    Write-Host "[2/5] Modül 3 model ve veritabanı yerleştiriliyor..." -ForegroundColor Cyan
-    Copy-WithBackup (Join-Path $stage "artifacts\module3\models\noshow.joblib") (Join-Path $Root "models\noshow.joblib") $backupDir
-    Copy-WithBackup (Join-Path $stage "artifacts\module3\data\mhrs.db") (Join-Path $Root "data\mhrs.db") $backupDir
-
-    Write-Host "[3/5] Modül 2 kalıcı artifact'leri yerleştiriliyor..." -ForegroundColor Cyan
-    $m2Stage = Join-Path $stage "artifacts\module2\cikti"
-    if (Test-Path -LiteralPath $m2Stage) {
-        $m2Target = Join-Path $Root "scripts\docker-data\module2\cikti"
-        New-Item -ItemType Directory -Path $m2Target -Force | Out-Null
-        Get-ChildItem -LiteralPath $m2Stage -File | ForEach-Object {
-            Copy-WithBackup $_.FullName (Join-Path $m2Target $_.Name) $backupDir
-        }
+    Write-Host "[2/4] İsteğe bağlı yerel Modül 3 artefaktları yerleştiriliyor..." -ForegroundColor Cyan
+    $m3ModelSrc = Join-Path $stage "artifacts\module3\models\noshow.joblib"
+    $m3DbSrc = Join-Path $stage "artifacts\module3\data\mhrs.db"
+    if (Test-Path -LiteralPath $m3ModelSrc) {
+        Copy-WithBackup $m3ModelSrc (Join-Path $Root "models\noshow.joblib") $backupDir
+    }
+    if (Test-Path -LiteralPath $m3DbSrc) {
+        Copy-WithBackup $m3DbSrc (Join-Path $Root "data\mhrs.db") $backupDir
     }
 
-    Write-Host "[4/5] Docker image'ları yükleniyor..." -ForegroundColor Cyan
+    Write-Host "[3/4] Docker image'ları yükleniyor..." -ForegroundColor Cyan
     $imgDir = Join-Path $stage "images"
     if (-not $SkipDockerLoad -and (Test-Path -LiteralPath $imgDir)) {
         if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
             Write-Warning "Docker kurulu değil; image tar yüklemesi atlandı."
         } else {
+            $prevPref = $ErrorActionPreference
+            $ErrorActionPreference = "Continue"
             & docker info *> $null
-            if ($LASTEXITCODE -ne 0) {
+            $dockerExit = $LASTEXITCODE
+            $ErrorActionPreference = $prevPref
+            if ($dockerExit -ne 0) {
                 Write-Warning "Docker Engine çalışmıyor; Docker Desktop açıldıktan sonra 'docker load' yapın."
             } else {
                 Get-ChildItem -LiteralPath $imgDir -Filter "*.tar" -File | ForEach-Object {
@@ -106,18 +105,15 @@ try {
         }
     }
 
-    Write-Host "[5/5] Modül 2 sabit commit kontrolü yapılıyor..." -ForegroundColor Cyan
-    $pinned = [string]$manifest.module2_commit
-    $bsArgs = @("-ExecutionPolicy", "Bypass", "-File", (Join-Path $PSScriptRoot "bootstrap_module2.ps1"), "-PinnedCommit", $pinned, "-StageDockerFiles")
-    if (-not [string]::IsNullOrWhiteSpace($Module2Dir)) {
-        $bsArgs += @("-TargetDir", $Module2Dir)
-    }
-    & powershell @bsArgs
-    if ($LASTEXITCODE -ne 0) {
-        Write-Warning "Modül 2 doğrulaması tamamlanamadı; hedef dizini kontrol edin."
+    Write-Host "[4/4] Dahil edilmiş integrations/module2/ kaynak yapısı doğrulanıyor..." -ForegroundColor Cyan
+    foreach ($req in @("Dockerfile", "init_module2.py", "triyaj\api.py", "UPSTREAM.md")) {
+        $p = Join-Path $Root "integrations\module2\$req"
+        if (-not (Test-Path -LiteralPath $p)) {
+            throw "Dahil edilmiş Modül 2 dosyası eksik: integrations\module2\$req"
+        }
     }
 
-    Write-Host "[Tamam] Taşınabilir paket doğrulandı ve içe aktarıldı." -ForegroundColor Green
+    Write-Host "[Tamam] Taşınabilir paket doğrulandı ve içe aktarıldı. Başlatmak için: docker compose up -d --build" -ForegroundColor Green
     if (Test-Path -LiteralPath $backupDir) {
         Write-Host "        Önceki dosyaların yedeği: $backupDir" -ForegroundColor Yellow
     }

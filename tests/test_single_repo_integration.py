@@ -55,6 +55,9 @@ def test_vendored_module2_structure_is_complete_and_clean() -> None:
         MODULE2_DIR.rglob("*.db")
     )
     assert forbidden_binaries == []
+    # Alt-git (.git) ve eski bootstrap_module2.ps1 bulunmamalı
+    assert not (MODULE2_DIR / ".git").exists()
+    assert not (ROOT / "scripts" / "bootstrap_module2.ps1").exists()
 
 
 def test_handoff_preserves_original_complaint_text_verbatim(

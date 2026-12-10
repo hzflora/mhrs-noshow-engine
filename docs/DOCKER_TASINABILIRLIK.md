@@ -1,64 +1,73 @@
 # MHRS Modül 3 + Modül 2 — Masaüstü ve Laptop Arasında Taşınabilirlik Rehberi
 
-Bu rehber, projenin masaüstü bilgisayardan laptopa (her ikisi de Windows 11 x64 + Docker Desktop/WSL2) aynı kod, aynı model dosyaları, aynı sentetik SQLite veritabanı ve aynı container platformu (`linux/amd64`) ile aktarılmasını ve aynılığının SHA-256 ile doğrulanmasını açıklar.
+Bu rehber, **tek depo mimarisine** geçen MHRS Modül 2 + Modül 3 uygulamasının yeni bir bilgisayarda (Windows 11 x64 + Docker Desktop/WSL2, hedef platform `linux/amd64`) sıfırdan kurulmasını, kalıcı Docker volume'larının yönetimini ve isteğe bağlı çevrimdışı taşınabilir paket aktarımını açıklar.
 
 ---
 
-## 1. Masaüstünden Laptopa Nasıl Aktarılır?
+## 1. Yeni Bilgisayarda Önerilen Kurulum (Tek Depo)
 
-### Adım 1 — Masaüstünde Paketi Üret
+Gerçek Modül 2 kaynak kodu `integrations/module2/` altında bu depoya dahil edilmiştir. Başka bir Git deposu klonlamaya, manuel kaynak kopyalamaya veya elle veritabanı/model eğitmeye gerek yoktur:
 
 ```powershell
-# Normal kullanım (Docker Engine çalışıyorsa Modül 3 image'ını da paketler):
+git clone https://github.com/hzflora/mhrs-noshow-engine.git
+cd mhrs-noshow-engine
+docker compose up -d --build
+```
+
+### Otomatik Veritabanı ve Model Hazırlığı (Kalıcı Docker Volume'ları)
+
+- **`mhrs-module3-data` volume'u:** `mhrs-module3-init` servisi ilk açılışta `mhrs.db` (`PRAGMA integrity_check=ok`, `user_version=102`, tohum `42`, `veri_ani=2026-11-06 09:00:00`) ve `noshow.joblib` dosyalarını otomatik olarak üretir ve `module3_manifest.json` kaydını yazar.
+- **`mhrs-module2-data` volume'u:** `mhrs-module2-init` servisi ortak `mhrs.db`'yi doğrulayıp kopyalar ve gerçek Modül 2 eğitim kodu (`python -m triyaj.egit`) ile `triyaj_model.joblib` dosyasını üretir.
+- Sonraki başlatmalarda (`.\scripts\docker_down.ps1` → `.\scripts\docker_up.ps1`) geçerli artefaktlar kalıcı volume'larda korunduğundan gereksiz yeniden eğitim yapılmaz.
+- `docker_down.ps1` kesinlikle `docker compose down -v` kullanmaz; kalıcı volume'ları silmez.
+
+---
+
+## 2. Çevrimdışı Taşınabilir Paket (İsteğe Bağlı)
+
+İnternet erişimi kısıtlı bir ortama veya çevrimdışı masaüstü–laptop aktarımına ihtiyaç duyulduğunda taşınabilir ZIP paketi kullanılabilir.
+
+### Paketi Oluşturma (Kaynak Bilgisayar)
+
+```powershell
+# Docker açıksa Modül 3 ve Modül 2 image'ları dahil tam paket:
 .\scripts\export_portable_bundle.ps1
 
-# Docker Engine kapalıysa yalnızca kaynak + model + DB + manifest paketlemek için:
+# Docker kapalıysa yalnızca kaynak (integrations/module2 dahil) + mevcut yerel artefaktlar:
 .\scripts\export_portable_bundle.ps1 -SkipDockerImages
 ```
 
 Çıktı dosyası: `dist/mhrs-portable-bundle.zip`
 
-### Paketin İçeriği
-
 | Bölüm | İçerik |
 |---|---|
-| `source/mhrs-noshow-engine-source.zip` | Modül 3 çalışma ağacı snapshot'ı (`.git`, `.venv`, `__pycache__`, `.pytest_cache`, `data`, `models`, `dist`, `scripts/docker-data`, `.env` hariç; takip edilmeyen yerel UI dosyaları dahil) |
-| `artifacts/module3/models/noshow.joblib` | Modül 3 No-Show model artifact'i |
-| `artifacts/module3/data/mhrs.db` | Ortak sentetik SQLite veritabanı (`user_version=102`) |
-| `artifacts/module3/config/*.toml` | `risk.toml` ve `scheduling.toml` |
-| `artifacts/module2/cikti/` | Modül 2 eğitilmiş modeli (`triyaj_model.joblib`), ortak DB kopyası (`mhrs.db`), `triyaj_rapor.json` ve `module2_manifest.json` |
-| `images/mhrs-module3-noshow.tar` | Modül 3 Docker image'ı (Docker açıksa) |
-| `manifest.json` | Commit SHA'ları, image ID'leri, Python/base image bilgisi ve tüm dosyaların SHA-256 değerleri |
+| `source/mhrs-noshow-engine-source.zip` | Tüm Modül 3 + dahil edilmiş `integrations/module2/` kaynak kodu (`.git`, `.venv`, `data`, `models`, `dist`, `.env` hariç) |
+| `artifacts/module3/` | Varsa yerel `models/noshow.joblib` ve `data/mhrs.db` |
+| `images/*.tar` | Docker açıksa `mhrs-module3-noshow:local` ve `mhrs-module2-triyaj:local` image arşivleri |
+| `manifest.json` | Commit SHA'ları, `integrations/module2/UPSTREAM.md` kaynak SHA'sı, image ID'leri ve tüm dosya SHA-256 özetleri |
 
-> **Lisans ve Paylaşım Sınırı (Modül 2 Image):** Modül 2 deposu kökünde açık bir `LICENSE` dosyası bulunmadığından `export_portable_bundle.ps1` varsayılan olarak Modül 2 Docker image'ını `.tar` olarak dışa aktarmaz. Hedef bilgisayarda Modül 2 image'ı sabit commit (`8d0241fd79eaa98ee9f5e7cfd4562ae4a8bda6a7`) üzerinden yerel olarak build edilir. Yalnızca Modül 2 geliştiricilerinin açık izni varsa `-IncludeModule2Image` parametresi kullanılabilir.
-
-### Adım 2 — Laptopta Paketi İçe Al
-
-`dist/mhrs-portable-bundle.zip` dosyasını laptopa kopyalayın (USB, yerel ağ vb.) ve Modül 3 proje kök dizininde çalıştırın:
+### Paketi İçe Aktarma (Hedef Bilgisayar)
 
 ```powershell
-.\scripts\import_portable_bundle.ps1 -BundlePath .\dist\mhrs-portable-bundle.zip
+.\scripts\import_portable_bundle.ps1 -BundleZip .\dist\mhrs-portable-bundle.zip
 ```
 
-`import_portable_bundle.ps1` sırasıyla şunları yapar:
+`import_portable_bundle.ps1`:
 
-1. ZIP yapısını ve `manifest.json` içindeki tüm SHA-256 değerlerini doğrular (tek bir uyumsuzlukta işlemi durdurur).
-2. Mevcut dosyaların üzerine körlemesine yazmaz; değişecek dosyalar için `backups/import-<zaman>/` altında yedek alır.
-3. Modül 3 modelini (`models/noshow.joblib`) ve veritabanını (`data/mhrs.db`) yerleştirir.
-4. Modül 2 kalıcı dizinini (`scripts/docker-data/module2/cikti/`) yerleştirir.
-5. Pakette bulunan izinli Docker image `.tar` dosyalarını `docker load` ile yükler.
-6. `bootstrap_module2.ps1 -StageDockerFiles` ile Modül 2 kardeş checkout'unun sabit commit'te olduğunu doğrular.
+1. ZIP yapısını ve `manifest.json` içindeki tüm SHA-256 özetlerini doğrular (uyuşmazlıkta işlemi durdurur).
+2. Mevcut dosyaları değiştirmeden önce zaman damgalı yedek (`tmp/import-backup-*`) oluşturur.
+3. Pakette bulunan yerel artefaktları yerleştirir ve Docker image `.tar` dosyalarını `docker load` ile yükler.
+4. `integrations/module2/` kaynak klasörünün mevcut olduğunu doğrular (harici depo klonlamaz).
 
-### Adım 3 — Laptopta Servisleri Başlat
+Ardından servisleri başlatın:
 
 ```powershell
-.\scripts\docker_prepare.ps1
 .\scripts\docker_up.ps1
 ```
 
 ---
 
-## 2. SHA-256 ve Aynılık Doğrulaması Nasıl Yapılır?
+## 3. Aynılık ve Sağlık Doğrulaması
 
 Her iki bilgisayarda şu komutu çalıştırın:
 
@@ -66,31 +75,11 @@ Her iki bilgisayarda şu komutu çalıştırın:
 .\scripts\docker_verify.ps1
 ```
 
-Komut ekrana özet bir doğrulama tablosu yazar ve `reports/docker_verify_report.json` dosyasını üretir. Karşılaştırılan alanlar:
-
-- Modül 3 ve Modül 2 commit SHA'ları
-- Docker image ID'leri (`mhrs-module3-noshow:local`, `mhrs-module2-triyaj:local`)
-- Container içi Python ve `scikit-learn` sürümleri
-- `models/noshow.joblib` SHA-256
-- `data/mhrs.db` SHA-256
-- `scripts/docker-data/module2/cikti/triyaj_model.joblib` SHA-256
-- `scripts/docker-data/module2/cikti/mhrs.db` == `data/mhrs.db` eşleşmesi
-- SQLite `PRAGMA integrity_check` (`ok`) ve `PRAGMA user_version` (`102`)
-- HTTP sağlık kontrolleri (`8000`, `8001`, `8501`)
-
-İki bilgisayardaki `reports/docker_verify_report.json` çıktıları karşılaştırıldığında tüm artifact SHA-256 değerleri ve commit SHA'ları birebir eşleşmelidir.
+Komut, commit SHA, `integrations/module2/` kaynak durumu, Docker image ID'leri, container içi Python/`scikit-learn` sürümleri, SQLite bütünlüğü (`integrity_check=ok`, `user_version=102`) ve 4 HTTP uç noktasını (`8501`, `8502`, `8000`, `8001`) doğrulayıp `reports/docker_verify_report.json` dosyasına yazar.
 
 ---
 
-## 3. Güncelleme Gerektiğinde Nasıl Davranılır?
+## 4. Güncelleme Durumunda Ne Yapılır?
 
-- **Yalnızca Streamlit arayüzü veya Modül 3 kodu güncellendiyse:**
-  1. `.\scripts\docker_down.ps1`
-  2. `docker compose build mhrs-module3-api streamlit-ui` (veya `.\scripts\docker_prepare.ps1`)
-  3. `.\scripts\docker_up.ps1`
-  - Modül 2 modeli yeniden eğitilmez; mevcut `scripts/docker-data/module2/cikti/` korunur.
-- **Modül 2 commit'i veya `data/mhrs.db` güncellendiyse:**
-  1. Yeni commit SHA'sını `bootstrap_module2.ps1` ve `compose.yaml` içinde güncelleyin.
-  2. `.\scripts\docker_prepare.ps1` ve `.\scripts\docker_up.ps1` çalıştırın.
-  3. `mhrs-module2-init` değişiklikleri otomatik algılar, DB kopyasını günceller ve Modül 2 modelini yeniden eğitir.
-  4. Laptopa aktarmak için yeni bir `.\scripts\export_portable_bundle.ps1` paketi oluşturun.
+- **Kod değişikliği sonrası:** `docker compose up -d --build` yeterlidir; kalıcı Docker volume'larındaki geçerli DB ve modeller korunur.
+- **Temiz sıfırdan yeniden üretim gerekirse:** Kalıcı volume'ları bilinçli olarak sıfırlamak için yalnızca geliştirici kararıyla `docker compose down -v` ve ardından `docker compose up -d --build` çalıştırılabilir.

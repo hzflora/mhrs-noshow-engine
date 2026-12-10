@@ -8,7 +8,6 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Module2Dir = "",
     [string]$OutputJson = "reports\docker_verify_report.json"
 )
 
@@ -17,10 +16,6 @@ $ErrorActionPreference = "Stop"
 
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $Root
-
-if ([string]::IsNullOrWhiteSpace($Module2Dir)) {
-    $Module2Dir = Join-Path (Split-Path -Parent $Root) "mhrs-ai-triyaj"
-}
 
 function Get-OptionalSha256([string]$Path) {
     if (Test-Path -LiteralPath $Path) {
@@ -31,8 +26,12 @@ function Get-OptionalSha256([string]$Path) {
 
 $m3Commit = (& git -C $Root rev-parse HEAD 2>$null).Trim()
 $m2Commit = $null
-if (Test-Path -LiteralPath (Join-Path $Module2Dir ".git")) {
-    $m2Commit = (& git -C $Module2Dir rev-parse HEAD 2>$null).Trim()
+$upstreamFile = Join-Path $Root "integrations\module2\UPSTREAM.md"
+if (Test-Path -LiteralPath $upstreamFile) {
+    $upText = Get-Content -LiteralPath $upstreamFile -Raw -Encoding UTF8
+    if ($upText -match '([0-9a-f]{40})') {
+        $m2Commit = $Matches[1]
+    }
 }
 
 $m3ModelHash = Get-OptionalSha256 (Join-Path $Root "models\noshow.joblib")

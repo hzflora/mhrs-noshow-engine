@@ -1,5 +1,8 @@
 # MHRS — Modül 2 Ana Arayüz, Modül 3 Navigasyon ve Doktor Takvimi 404 Düzeltme Raporu
 
+> [!NOTE]
+> **Tarihsel Mimari Notu:** Bu rapor önceki mimari aşamasını belgelemektedir; raporun yazıldığı tarihte Modül 2 ayrı yerel checkout olarak kullanılmıştır. Daha sonra gerçek Modül 2 kaynak kodu `integrations/module2/` altına dahil edilerek tek depo mimarisine geçilmiştir. Güncel kurulum için `README.md` ve `docs/DOCKER_KURULUM.md` dosyalarını esas alın.
+
 - **Tarih:** 2026-12-10
 - **Modül 3 Deposu:** `<proje-koku>/mhrs-noshow-engine`
 - **Modül 2 Yerel Checkout:** `../mhrs-ai-triyaj` @ `8d0241fd79eaa98ee9f5e7cfd4562ae4a8bda6a7` (yerel değişiklikler; commit/push yapılmadı)

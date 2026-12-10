@@ -36,13 +36,11 @@ docker compose up -d --build
 3. `mhrs-module2-api` (`8501` / `8001`), `mhrs-module3-api` (`8000`) ve `streamlit-ui` (`8502`) sağlık kontrolleriyle sırayla başlar.
 4. Sonraki başlatmalarda kalıcı Docker volume'larındaki geçerli artefaktlar korunur; gereksiz yeniden eğitim yapılmaz.
 
-> **Not:** `scripts/bootstrap_module2.ps1` artık yalnızca eski/isteğe bağlı upstream inceleme aracıdır; normal kurulum bu script'e bağımlı değildir.
-
 ---
 
 ## 3. Dahil Edilen Modül 2 Kaynağı
 
-Gerçek Modül 2 (AI Triyaj) kaynak kodu `integrations/module2/` klasörüne dahil edilmiştir (kaynak depo ve commit SHA kaydı için `integrations/module2/UPSTREAM.md` dosyasına bakın). Harici `../mhrs-ai-triyaj` klasörüne bağımlılık yoktur.
+Gerçek Modül 2 (AI Triyaj) kaynak kodu `integrations/module2/` klasörüne dahil edilmiştir (kaynak depo ve commit SHA kaydı için `integrations/module2/UPSTREAM.md` dosyasına bakın). Harici bir klasör veya ek depo kurulumu gerekmez.
 
 ---
 
@@ -116,4 +114,4 @@ Streamlit container'ı ortam değişkenleriyle iç DNS adreslerini kullanır:
 | `mhrs-module2-api` 503 döndürüyor | `triyaj_model.joblib` henüz hazır değil | `docker compose logs mhrs-module2-init` ile eğitim çıktısını inceleyin. |
 | Modül 3 API 500/uyarı veriyor | Host'ta `models/noshow.joblib` eksik | `.\scripts\docker_verify.ps1` ile model dosya yolunu ve SHA-256 değerini doğrulayın. |
 | Streamlit "API erişilemiyor" diyor | İlgili API container'ı durmuş veya sağlıksız | `.\scripts\docker_status.ps1` ve `.\scripts\docker_logs.ps1` ile servis durumunu kontrol edin. |
-| `bootstrap_module2.ps1` durdu | Modül 2 dizininde farklı commit veya yerel değişiklik var | Kardeş `..\mhrs-ai-triyaj` dizininde `git status` ve `git rev-parse HEAD` kontrolü yapın. |
+| `mhrs-module3-init` hata ile çıktı | Temiz kurulumda sentetik DB/model hazırlığı yarıda kaldı | `docker compose logs mhrs-module3-init` çıktısını inceleyin ve gerekirse `docker compose up -d --build` ile tekrar deneyin. |
