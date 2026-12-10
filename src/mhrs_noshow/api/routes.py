@@ -13,6 +13,7 @@ from mhrs_noshow.api.schemas import (
     RecommendationRequest,
     RecommendationResponse,
     RiskResponse,
+    ScheduleDatesResponse,
     ScheduleResponse,
     SimulationRequest,
     SimulationResponse,
@@ -61,6 +62,16 @@ def model_info(service: Service) -> ModelInfoResponse:
 )
 def appointment_risk(appointment_id: ID, service: Service) -> RiskResponse:
     return service.risk(appointment_id)
+
+
+@router.get(
+    "/api/v1/doctors/{doctor_id}/schedule-dates",
+    response_model=ScheduleDatesResponse,
+    tags=["Çizelgeleme"],
+    summary="Doktorun mevcut ve ileri tarihli salt okunur takvim günleri",
+)
+def schedule_dates(doctor_id: ID, service: Service) -> ScheduleDatesResponse:
+    return service.schedule_dates(doctor_id)
 
 
 @router.get(

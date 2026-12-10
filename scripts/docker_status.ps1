@@ -22,9 +22,10 @@ if ($LASTEXITCODE -ne 0) {
 & docker compose ps
 
 $endpoints = @(
+    @{ Name = "Modül 2 Ana UI"; Url = "http://127.0.0.1:8501/" },
+    @{ Name = "Modül 3 UI"; Url = "http://127.0.0.1:8502/_stcore/health" },
     @{ Name = "Modül 3 API"; Url = "http://127.0.0.1:8000/health" },
-    @{ Name = "Modül 2 API"; Url = "http://127.0.0.1:8001/saglik" },
-    @{ Name = "Streamlit UI"; Url = "http://127.0.0.1:8501/_stcore/health" }
+    @{ Name = "Modül 2 API"; Url = "http://127.0.0.1:8001/saglik" }
 )
 
 Write-Host ""

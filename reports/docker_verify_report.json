@@ -1,0 +1,44 @@
+﻿{
+    "verified_at_utc":  "2026-12-10T09:54:42.3214463Z",
+    "computer_name":  "DESKTOP-2054CHL",
+    "docker_engine_running":  true,
+    "module3_git_head":  "0b8c16bd616a7ef67ebe28024e3f8b1ed45000fe",
+    "module2_git_head":  "8d0241fd79eaa98ee9f5e7cfd4562ae4a8bda6a7",
+    "docker_images":  {
+                          "module3":  "755298adbf31",
+                          "module2":  "cb9b88d0e369"
+                      },
+    "container_runtimes":  {
+                               "module3":  "3.12.10 | sklearn=1.9.1",
+                               "module2":  "3.12.10 | sklearn=1.6.1"
+                           },
+    "hashes":  {
+                   "module3_model_sha256":  "1BC489F1F004AEB17D5EC7F79C774E3ADEC18BEC57398A0F06C00507F3D71DC1",
+                   "module3_db_sha256":  "C1AD07FD23364D720343203C9DF501AE8FD4A63483AB6122BDE77E204048B0AD",
+                   "module2_model_sha256":  "CE4D096331F05265588CFF0F5BD8F1EA72194F191A50500D89DEBE217DB9B8A2",
+                   "module2_db_sha256":  "C1AD07FD23364D720343203C9DF501AE8FD4A63483AB6122BDE77E204048B0AD",
+                   "db_copy_matches_source":  true
+               },
+    "sqlite":  {
+                   "integrity":  "ok",
+                   "user_version":  102
+               },
+    "endpoints":  {
+                      "module2_web_ui":  {
+                                             "reachable":  true,
+                                             "status_code":  200
+                                         },
+                      "module3_streamlit":  {
+                                                "reachable":  true,
+                                                "status_code":  200
+                                            },
+                      "module3_health":  {
+                                             "reachable":  true,
+                                             "status_code":  200
+                                         },
+                      "module2_saglik":  {
+                                             "reachable":  true,
+                                             "status_code":  200
+                                         }
+                  }
+}

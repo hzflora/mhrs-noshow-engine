@@ -156,6 +156,25 @@ class ScheduleResponse(Schema):
     provenance: Provenance
 
 
+class ScheduleDateEntry(Schema):
+    date: date
+    working: bool
+    active: bool
+    total_slots: int
+    slot_minutes: int
+    holiday_closed: bool = False
+    bookable: bool
+
+
+class ScheduleDatesResponse(Schema):
+    doctor_id: int
+    branch_id: int
+    active: bool
+    data_snapshot_time: AwareDatetime
+    dates: list[ScheduleDateEntry]
+    provenance: Provenance
+
+
 class CandidateReference(Schema):
     request_id: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
     patient_id: BodyID

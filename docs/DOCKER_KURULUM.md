@@ -70,9 +70,12 @@ Tüm host portları yalnızca `127.0.0.1` arayüzüne bağlanır (LAN/internete 
 
 | Servis | Host Adresi | Docker İç Ağı Adresi | Sağlık Kontrolü |
 |---|---|---|---|
-| **Birleşik Streamlit Arayüzü** | `http://127.0.0.1:8501` | `http://streamlit-ui:8501` | `/_stcore/health` |
-| **Modül 3 FastAPI (Demo)** | `http://127.0.0.1:8000` | `http://mhrs-module3-api:8000` | `GET /health` |
-| **Modül 2 AI Triyaj FastAPI** | `http://127.0.0.1:8001` | `http://mhrs-module2-api:8001` | `GET /saglik` |
+| **Modül 2 Ana Arayüz (AI Triyaj)** | `http://127.0.0.1:8501` | `http://mhrs-module2-api:8001` | `GET /saglik` |
+| **Modül 3 Arayüz (No-Show Engine / Streamlit)** | `http://127.0.0.1:8502` | `http://streamlit-ui:8501` | `/_stcore/health` |
+| **Modül 3 FastAPI (Swagger)** | `http://127.0.0.1:8000/docs` | `http://mhrs-module3-api:8000` | `GET /health` |
+| **Modül 2 FastAPI (Swagger)** | `http://127.0.0.1:8001/docs` | `http://mhrs-module2-api:8001` | `GET /saglik` |
+
+> **Ana Giriş Noktası:** Kullanıcıların ilk karşılaşacağı ana ekran **Modül 2 AI Triyaj** (`http://127.0.0.1:8501`) arayüzüdür. Üst navigasyondaki **Modül 3 — No-Show Engine →** veya ön değerlendirme sonrası **Randevu planlamaya devam et →** butonuyla `http://127.0.0.1:8502` adresine güvenli tek kullanımlık aktarım token'ı ile geçilir.
 
 Streamlit container'ı ortam değişkenleriyle iç DNS adreslerini kullanır:
 

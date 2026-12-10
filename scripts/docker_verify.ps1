@@ -101,9 +101,10 @@ $report = [ordered]@{
     }
     sqlite = $sqliteCheck
     endpoints = [ordered]@{
+        module2_web_ui = Probe-Url "http://127.0.0.1:8501/"
+        module3_streamlit = Probe-Url "http://127.0.0.1:8502/_stcore/health"
         module3_health = Probe-Url "http://127.0.0.1:8000/health"
         module2_saglik = Probe-Url "http://127.0.0.1:8001/saglik"
-        streamlit_health = Probe-Url "http://127.0.0.1:8501/_stcore/health"
     }
 }
 
@@ -122,9 +123,10 @@ $rows = @(
     [pscustomobject]@{ Kontrol = "Modül 2 Model SHA-256"; Deger = $m2ModelHash }
     [pscustomobject]@{ Kontrol = "Modül 2 DB = Kaynak DB"; Deger = $report.hashes.db_copy_matches_source }
     [pscustomobject]@{ Kontrol = "SQLite integrity / user_version"; Deger = if ($sqliteCheck) { "$($sqliteCheck.integrity) / $($sqliteCheck.user_version)" } else { "-" } }
+    [pscustomobject]@{ Kontrol = "HTTP Modül 2 Ana UI (8501)"; Deger = $report.endpoints.module2_web_ui.status_code }
+    [pscustomobject]@{ Kontrol = "HTTP Modül 3 Streamlit (8502)"; Deger = $report.endpoints.module3_streamlit.status_code }
     [pscustomobject]@{ Kontrol = "HTTP /health (8000)"; Deger = $report.endpoints.module3_health.status_code }
     [pscustomobject]@{ Kontrol = "HTTP /saglik (8001)"; Deger = $report.endpoints.module2_saglik.status_code }
-    [pscustomobject]@{ Kontrol = "HTTP Streamlit (8501)"; Deger = $report.endpoints.streamlit_health.status_code }
 )
 $rows | Format-Table -AutoSize
 Write-Host "JSON doğrulama raporu yazıldı: $outFull" -ForegroundColor Green

@@ -30,7 +30,9 @@ services:
       TZ: Europe/Istanbul
     volumes:
       - ./scripts/docker-data/module2/cikti:/app/cikti:ro
+      - ${MHRS_MODULE2_DIR:-../mhrs-ai-triyaj}/triyaj:/app/triyaj:ro
     ports:
+      - "127.0.0.1:8501:8001"
       - "127.0.0.1:8001:8001"
     command: ["uvicorn", "triyaj.api:app", "--host", "0.0.0.0", "--port", "8001"]
     healthcheck:
@@ -63,6 +65,7 @@ services:
       MHRS_POLICY_PATH: /app/config/scheduling.toml
       MHRS_EVALUATION_PATH: /app/reports/degerlendirme/kalite_kontrolleri.json
     volumes:
+      - ./src:/app/src:ro
       - ./data/mhrs.db:/app/data/mhrs.db:ro
       - ./models/noshow.joblib:/app/models/noshow.joblib:ro
       - ./config:/app/config:ro
@@ -109,10 +112,13 @@ services:
       TZ: Europe/Istanbul
       MHRS_API_BASE_URL: http://mhrs-module3-api:8000
       MHRS_TRIYAJ_API_BASE_URL: http://mhrs-module2-api:8001
+      MHRS_MODULE2_UI_URL: http://127.0.0.1:8501
     volumes:
+      - ./ui:/app/ui:ro
+      - ./.streamlit:/app/.streamlit:ro
       - ./reports:/app/reports:ro
     ports:
-      - "127.0.0.1:8501:8501"
+      - "127.0.0.1:8502:8501"
     command:
       [
         "streamlit",

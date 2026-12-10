@@ -30,8 +30,9 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host ""
 Write-Host "Servisler başlatıldı (yalnız 127.0.0.1):" -ForegroundColor Green
-Write-Host "  - Modül 3 FastAPI : http://127.0.0.1:8000/docs"
-Write-Host "  - Modül 2 FastAPI : http://127.0.0.1:8001/docs"
-Write-Host "  - Streamlit UI    : http://127.0.0.1:8501"
+Write-Host "  - Modül 2 Ana Arayüz (AI Triyaj)  : http://127.0.0.1:8501"
+Write-Host "  - Modül 3 Arayüz (No-Show Engine) : http://127.0.0.1:8502"
+Write-Host "  - Modül 3 FastAPI (Swagger)       : http://127.0.0.1:8000/docs"
+Write-Host "  - Modül 2 FastAPI (Swagger)       : http://127.0.0.1:8001/docs"
 Write-Host ""
 & docker compose ps

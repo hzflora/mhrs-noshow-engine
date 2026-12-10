@@ -23,6 +23,8 @@ from mhrs_noshow.api.schemas import (
     RecommendationResponse,
     RiskLabels,
     RiskResponse,
+    ScheduleDateEntry,
+    ScheduleDatesResponse,
     ScheduleResponse,
     SimulationPlanResponse,
     SimulationRequest,
@@ -250,6 +252,55 @@ class ApiService:
             reason_code="PREDICTION_AVAILABLE",
             reason="Mevcut modelin 24 saatlik sözleşmesiyle hesaplandı.",
             provenance=self.provenance(when, "model"),
+        )
+
+    def schedule_dates(self, doctor_id: int) -> ScheduleDatesResponse:
+        with self.database() as connection:
+            connection.row_factory = sqlite3.Row
+            when = snapshot_time(connection).to_pydatetime()
+            doc = connection.execute(
+                "SELECT doktor_id, brans_id, aktif FROM doktorlar WHERE doktor_id=?",
+                (doctor_id,),
+            ).fetchone()
+            if doc is None:
+                raise ApiError(404, "DOCTOR_NOT_FOUND", "Doktor bulunamadı.")
+            rows = connection.execute(
+                """
+                SELECT dt.tarih, dt.calisiyor, dt.toplam_slot, dt.slot_dk,
+                       t.tur AS tatil_turu
+                FROM doktor_takvimi dt
+                LEFT JOIN tatiller t ON t.tarih = dt.tarih
+                WHERE dt.doktor_id = ? AND dt.tarih >= ?
+                ORDER BY dt.tarih ASC
+                """,
+                (doctor_id, when.date().isoformat()),
+            ).fetchall()
+        doc_active = bool(doc["aktif"])
+        entries = []
+        for row in rows:
+            working = bool(row["calisiyor"])
+            total_slots = int(row["toplam_slot"] or 0)
+            slot_minutes = int(row["slot_dk"] or 0)
+            holiday_closed = row["tatil_turu"] in ("RESMI", "BAYRAM")
+            bookable = doc_active and working and not holiday_closed and total_slots > 0
+            entries.append(
+                ScheduleDateEntry(
+                    date=date.fromisoformat(row["tarih"]),
+                    working=working,
+                    active=doc_active,
+                    total_slots=total_slots,
+                    slot_minutes=slot_minutes,
+                    holiday_closed=holiday_closed,
+                    bookable=bookable,
+                )
+            )
+        return ScheduleDatesResponse(
+            doctor_id=int(doc["doktor_id"]),
+            branch_id=int(doc["brans_id"]),
+            active=doc_active,
+            data_snapshot_time=aware(when),
+            dates=entries,
+            provenance=self.provenance(when),
         )
 
     def state(self, doctor_id: int, day: date, enrich: bool = False) -> DayState:

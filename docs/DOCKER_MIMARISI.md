@@ -8,9 +8,10 @@ Bu belge, Modül 2 ve Modül 3 servislerinin izole container'larda nasıl çalı
 
 ```mermaid
 flowchart LR
-    U["Kullanıcı Tarayıcısı<br/>127.0.0.1:8501"] --> UI["streamlit-ui<br/>Python 3.12.10 · Streamlit"]
-    UI -->|"HTTP (Docker DNS)<br/>POST /triyaj/analiz"| M2["mhrs-module2-api<br/>127.0.0.1:8001<br/>triyaj.api:app"]
-    UI -->|"HTTP (Docker DNS)<br/>GET /health, /schedule<br/>POST /recommendations"| M3["mhrs-module3-api<br/>127.0.0.1:8000<br/>create_demo_app"]
+    U["Kullanıcı Tarayıcısı<br/>Ana Giriş: 127.0.0.1:8501 (Modül 2)<br/>Randevu Planlama: 127.0.0.1:8502 (Modül 3)"] --> M2["mhrs-module2-api<br/>127.0.0.1:8501 + 8001<br/>triyaj.api:app"]
+    U --> UI["streamlit-ui<br/>127.0.0.1:8502 -> :8501<br/>Python 3.12.10 · Streamlit"]
+    UI -->|"HTTP (Docker DNS)<br/>GET /triyaj/handoff/{token}<br/>POST /triyaj/analiz"| M2
+    UI -->|"HTTP (Docker DNS)<br/>GET /health, /schedule-dates, /schedule<br/>POST /recommendations"| M3["mhrs-module3-api<br/>127.0.0.1:8000<br/>create_demo_app"]
     INIT["mhrs-module2-init<br/>(tek seferlik)"] -->|"DOĞRULA + KOPYALA + EĞİT"| M2DATA["scripts/docker-data/module2/cikti/<br/>mhrs.db + triyaj_model.joblib<br/>+ module2_manifest.json"]
     SRCDB["./data/mhrs.db<br/>(salt okunur)"] -.->|"ro mount"| INIT
     SRCDB -.->|"ro mount"| M3
