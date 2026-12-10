@@ -381,6 +381,31 @@ ve dışa aktarılmış `integration/` örneklerini gerektirir. Önce `demo_e2e.
 çalıştırın. Asıl 137 test korunur; yeni 20 test mevcut modelle gerçek akışı da
 doğrular. Kod, veri, önceki raporlar ve model koruma kanıtları yeni rapordadır.
 
+## Streamlit canlı demo arayüzü (isteğe bağlı)
+
+Modül 3'ün mevcut FastAPI uç noktalarını HTTP üzerinden sunan isteğe bağlı
+Streamlit arayüzü `ui/streamlit_app.py` altındadır. Ayrıntılar için
+[Streamlit demo rehberi](docs/STREAMLIT_DEMO.md) dosyasına bakın.
+
+İsteğe bağlı arayüz bağımlılıklarını kurma (`requirements-lock.txt` değiştirilmez):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-ui.txt
+```
+
+İki ayrı PowerShell terminalinde yalnızca `127.0.0.1` üzerinde çalıştırma:
+
+```powershell
+# Terminal 1 — FastAPI bağımsız demo servisi:
+.\.venv\Scripts\python.exe -m uvicorn mhrs_noshow.demo.app:create_demo_app --factory --host 127.0.0.1 --port 8000 --workers 1
+
+# Terminal 2 — Streamlit arayüzü (varsayılan API: http://127.0.0.1:8000, MHRS_API_BASE_URL desteklenir):
+.\.venv\Scripts\python.exe -m streamlit run ui/streamlit_app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Arayüz model yüklemez, SQLite'a doğrudan bağlanmaz ve FastAPI'yi kendiliğinden
+başlatmaz; yalnızca gerçek HTTP API yanıtlarını gösterir.
+
 ## Kalan teknik riskler
 
 - Sentetik ve tek coğrafyalı veri gerçek hasta davranışını doğrulamaz.
