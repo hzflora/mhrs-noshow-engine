@@ -233,7 +233,20 @@ Temiz yerel ortamda veri, model, demo ve doğrulama adımları (mevcut raporlar�
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-## 9. Dokümantasyon ve Raporlar
+## 9. Statik Sunum Prova Web Sitesi (GitHub Pages)
+
+Beş ekip üyesinin Docker kurmadan veya arka uç servislerini çalıştırmadan kendi sunum bölümlerini prova edebilmesi için `presentation/` altında tamamen statik bir sunum rehberi sitesi bulunur.
+
+- **Ne yapar / Ne yapmaz:** `ui/presentation.py` içindeki kanonik `PRESENTATION_SECTIONS` kaynağından üretilen bu site, her sunucu için ekran yönlendirmesi, işlem sırası, beklenen çıktı, önemli değerler, konuşmacı notları, kontrol listesi ve teknik uyarıları sunar. **Tamamen statiktir;** canlı MHRS uygulaması değildir, FastAPI/Streamlit/Docker çalıştırmaz ve gerçek API isteği göndermez.
+- **Yayın Adresi (GitHub Pages):** `https://hzflora.github.io/mhrs-noshow-engine/`
+- **Otomatik Yayın Akışı:** [deploy-pages.yml](.github/workflows/deploy-pages.yml) iş akışı, ilgili sunum dosyaları `main` dalına gönderildiğinde veya Actions sekmesinden manuel `workflow_dispatch` ile tetiklendiğinde `python scripts/build_presentation_site.py` komutunu çalıştırıp `presentation/` çıktısını resmi GitHub Pages adımlarıyla yayınlar.
+- **İçerik Güncelleme:** Konuşmacı metinleri, başlıklar veya vurgular değiştirildiğinde tek doğruluk kaynağı olan [ui/presentation.py](ui/presentation.py) güncellenir ve ardından aşağıdaki komutla statik JSON ile HTML sayfaları yeniden üretilir:
+
+```powershell
+python scripts/build_presentation_site.py
+```
+
+## 10. Dokümantasyon ve Raporlar
 
 Ayrıntılı teknik analizler, deney metrikleri ve entegrasyon rehberleri ilgili dosyalarda tutulur:
 

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="No-Show olasılığı %70&#x27;in üzerine çıktığında (probability &gt; 0.70) çakışma kontrollerinden geçen aday için insan onayına tabi deneysel yedek kontenjan taslağının nasıl üretildiğini göstermek." />
+    <title>Bölüm 4 — Deneysel Yedek Kontenjan (Ebrar Yapıcı) — MHRS Modül 3</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-prev-href="./duru.html" data-next-href="./bedirhan.html">
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="disclaimer-bar" role="note">
+        <div class="container disclaimer-inner">
+          <span class="disclaimer-pill">STATİK PROVA REHBERİ</span>
+          <span>Canlı MHRS uygulaması değildir — Docker, FastAPI veya gerçek API isteği çalıştırmaz.</span>
+        </div>
+      </div>
+      <div class="brand-bar">
+        <div class="container brand-inner">
+          <a class="brand-title" href="./index.html">
+            <img src="./assets/favicon.svg" alt="" width="34" height="34" class="brand-icon" />
+            <span>
+              <strong>MHRS Modül 3</strong>
+              <small>5 Kişilik Sunum Prova Rehberi</small>
+            </span>
+          </a>
+          <button type="button" class="nav-toggle"
+            aria-expanded="false" aria-controls="primary-nav"
+            data-nav-toggle>Menü</button>
+          <nav id="primary-nav" class="primary-nav"
+            aria-label="Sunum bölümleri">
+          <a class="nav-link" href="./index.html">Genel Bakış</a>
+          <a class="nav-link" href="./atakan.html">1. Atakan</a>
+          <a class="nav-link" href="./zeynep.html">2. Zeynep</a>
+          <a class="nav-link" href="./duru.html">3. Duru</a>
+          <a class="nav-link is-active" href="./ebrar.html" aria-current="page">4. Ebrar</a>
+          <a class="nav-link" href="./bedirhan.html">5. Bedirhan</a>
+          <a class="nav-link" href="./full-flow.html">Tam Sunum Akışı</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="container main-content">
+      <section class="timeline-panel"
+        aria-label="Beş adımlı sunum zaman çizelgesi">
+        <div class="progress-header">
+          <span>Sunum İlerlemesi: <strong>Bölüm 4 / 5</strong></span>
+          <span>%80</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="4" aria-valuemin="1" aria-valuemax="5">
+          <div class="progress-fill" style="width: 80%;"></div>
+        </div>
+        <ol class="timeline-list">
+          <li class="timeline-item is-complete">
+            <a href="./atakan.html" class="timeline-link">
+              <span class="timeline-step">1/5</span>
+              <span class="timeline-presenter">Atakan Mergen</span>
+              <span class="timeline-topic">1. Veri &amp; Eğitim (Atakan)</span>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </a>
+          </li>
+          <li class="timeline-item is-complete">
+            <a href="./zeynep.html" class="timeline-link">
+              <span class="timeline-step">2/5</span>
+              <span class="timeline-presenter">Zeynep Berra Ürün</span>
+              <span class="timeline-topic">2. Risk Tahmini (Zeynep)</span>
+              <span class="badge badge-synthetic">Bağımsız Sentetik Demo</span>
+            </a>
+          </li>
+          <li class="timeline-item is-complete">
+            <a href="./duru.html" class="timeline-link">
+              <span class="timeline-step">3/5</span>
+              <span class="timeline-presenter">Duru Rençber</span>
+              <span class="timeline-topic">3. API Entegrasyonu (Duru)</span>
+              <span class="badge badge-live">Canlı HTTP API</span>
+            </a>
+          </li>
+          <li class="timeline-item is-current">
+            <a href="./ebrar.html" class="timeline-link">
+              <span class="timeline-step">4/5</span>
+              <span class="timeline-presenter">Ebrar Yapıcı</span>
+              <span class="timeline-topic">4. Yedek Kontenjan (Ebrar)</span>
+              <span class="badge badge-simulation">Deneysel Simülasyon</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./bedirhan.html" class="timeline-link">
+              <span class="timeline-step">5/5</span>
+              <span class="timeline-presenter">Bedirhan Çetin</span>
+              <span class="timeline-topic">5. Performans (Bedirhan)</span>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <nav class="pager no-print" aria-label="Bölümler arası gezinme">
+        <a class="btn btn-secondary" href="./duru.html">← Önceki: 3. API Entegrasyonu (Duru)</a>
+        <a class="btn btn-ghost" href="./full-flow.html">Tam Sunum Akışı</a>
+        <a class="btn btn-primary" href="./bedirhan.html">Sonraki: 5. Performans (Bedirhan) →</a>
+      </nav>
+      <article class="presenter-article" id="section-ebrar">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="step-pill">Bölüm 4 / 5 · ~1 dakika</span>
+            <span class="badge badge-simulation">Deneysel Simülasyon</span>
+          </div>
+          <h1>Bölüm 4 — Deneysel Yedek Kontenjan</h1>
+          <p class="presenter-line">
+            <strong>Sunan:</strong> Ebrar Yapıcı
+            <span class="dot-sep">·</span>
+            <span>Sekme: <code>4. Yedek Kontenjan (Ebrar)</code></span>
+          </p>
+        </div>
+        <section class="card highlight-cue" aria-label="Konuşmacı notları">
+          <h2>Konuşmacı Notları (ui/presentation.py)</h2>
+          <p class="cue-text">Vurgulanacak nokta: Boş slota değil mevcut saatle aynı aralığa önerilen deneysel yedek taslağıdır; simulation_only=true, requires_human_approval=true, automatically_approved=false.</p>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h2>Bu Bölüm Ne Gösterir?</h2>
+            <p>No-Show olasılığı %70&#x27;in üzerine çıktığında (probability &gt; 0.70) çakışma kontrollerinden geçen aday için insan onayına tabi deneysel yedek kontenjan taslağının nasıl üretildiğini göstermek.</p>
+            <div class="inline-callout">
+              <strong>Veri Kapsamı:</strong>
+              <span class="badge badge-simulation">Deneysel Simülasyon</span>
+            </div>
+          </section>
+          <section class="card">
+            <h2>Uygulamada Hangi Ekran / Sekme Açılır?</h2>
+            <dl class="nav-dl">
+              <dt>Uygulama Girişi</dt>
+              <dd><code>http://127.0.0.1:8502 (ui/streamlit_app.py)</code></dd>
+              <dt>Sunum Modu (Önerilen)</dt>
+              <dd>Sunum Modu → &#x27;Sonraki Bölüm →&#x27; veya üst seçicide &#x27;4/5 · 4. Yedek Kontenjan (Ebrar)&#x27;.</dd>
+              <dt>Normal Mod Yolu</dt>
+              <dd>Ana sekme &#x27;Teknik Sunum / Geliştirici Paneli&#x27; → Alt sekme &#x27;4. Yedek Kontenjan (Ebrar)&#x27;.</dd>
+            </dl>
+          </section>
+        </div>
+        <section class="card schematic-card"
+          aria-label="Şematik Arayüz Diyagramı — Bölüm 4 (ui/streamlit_app.py)">
+          <div class="card-head">
+            <h2>Şematik Arayüz Diyagramı — Bölüm 4 (ui/streamlit_app.py)</h2>
+            <span class="schematic-tag">Şematik Diyagram · Ekran Görüntüsü Değildir</span>
+          </div>
+          <p class="muted-note">
+            Bu diyagram gerçek uygulama ekran görüntüsü değildir;
+            <code>ui/streamlit_app.py</code> içindeki gerçek sekme
+            ve kontrol yerleşiminin sunum provası için şematik özetidir.
+          </p>
+          <div class="wireframe">
+            <div class="wire-topbar">
+              <span>MHRS Akıllı Otomasyon — Modül 3 (127.0.0.1:8502)</span>
+              <span class="wire-tab">Teknik Sunum / Geliştirici Paneli → 4. Yedek Kontenjan (Ebrar)</span>
+            </div>
+            <div class="wire-grid">
+            <div class="wire-block">
+              <span class="wire-step">1</span>
+              <div>
+                <strong>Kural Kutusu + Yedek Senaryolarını Yükle</strong>
+                <p>BONUS_BACKUP_THRESHOLD = 0.70 (kesin koşul: probability &gt; 0.70)</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">2</span>
+              <div>
+                <strong>Vaka Seçici + Yedek Kuralını Değerlendir</strong>
+                <p>case-9021-yuksek-bonus (%87.67) → EŞİK AŞILDI</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">3</span>
+              <div>
+                <strong>Aday Çakışma Karşılaştırması</strong>
+                <p>YEDEK-9051 (HASTA_CAKISMASI red) · YEDEK-9050 (09:00–09:15 taslak)</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">4</span>
+              <div>
+                <strong>Güvenlik Bayrakları + A/B/C Simülasyon</strong>
+                <p>İnsan onayı zorunlu · Otomatik onay yok · POST /simulations/compare</p>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h2>Yapılacak İşlem Sırası</h2>
+            <p class="summary-lead"><strong>Özet (Kanonik):</strong> &#x27;Yedek Senaryolarını Yükle&#x27; ardından &#x27;case-9021-yuksek-bonus&#x27; vakasını seçip &#x27;Yedek Kuralını Değerlendir&#x27; butonuna basın.</p>
+            <ol class="action-list">
+            <li>Vaka listesi henüz yüklenmediyse &#x27;Yedek Senaryolarını Yükle&#x27; butonuna basın (`GET /api/v1/demo/cases`).</li>
+            <li>Seçicide `case-9021-yuksek-bonus` (#9021) vakasının seçili olduğunu doğrulayın ve &#x27;Yedek Kuralını Değerlendir&#x27; butonuna basın.</li>
+            <li>%87.67 &gt; %70 (kesin koşul: `probability &gt; 0.70`) kuralının tetiklendiğini gösterin.</li>
+            <li>Yan yana aday çakışma denetimini açıklayın: `YEDEK-9051` adayı `HASTA_CAKISMASI` nedeniyle reddedilir; `YEDEK-9050` adayı için `09:00–09:15` aralığında `YEDEK_SIMULASYON` taslağı oluşturulur.</li>
+            <li>İsteğe bağlı olarak &#x27;Eşik Sınır Davranışları (Kesin Kural: probability &gt; 0.70)&#x27; ve &#x27;Ek Görünüm — A/B/C Monte Carlo Strateji Simülasyonu&#x27; açılır kutularını özetleyin.</li>
+            </ol>
+          </section>
+          <section class="card">
+            <h2>Beklenen Çıktı</h2>
+            <p class="expected-box">%87.67 &gt; %70 koşulu sağlanır; YEDEK-9051 HASTA_CAKISMASI ile reddedilir, YEDEK-9050 için 09:00–09:15 aralığında YEDEK_SIMULASYON taslağı üretilir (otomatik onay yok).</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kaynak / Yöntem</th>
+                    <th>Uç Nokta veya Dosya</th>
+                    <th>Rolü</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/demo/cases</code></td>
+                <td>Yedek senaryo listesi</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/demo/cases/{case_id}</code></td>
+                <td>%70 yedek kuralı ve aday çakışma değerlendirmesi</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">POST</span></td>
+                <td><code>/api/v1/simulations/compare</code></td>
+                <td>A/B/C Monte Carlo strateji karşılaştırması (ek görünüm)</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <section class="card">
+          <h2>Vurgulanacak Önemli Değerler</h2>
+          <div class="metric-grid">
+            <div class="metric-chip">
+              <span class="metric-label">Kesin Yedek Eşiği</span>
+              <strong class="metric-value">probability &gt; 0.70 (0.7000 tetiklenmez, 0.7001 tetiklenir)</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Örnek Yüksek Risk (#9021)</span>
+              <strong class="metric-value">%87.67 &gt; %70 → Eşik aşıldı</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Reddedilen Aday</span>
+              <strong class="metric-value">YEDEK-9051 → HASTA_CAKISMASI</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Önerilen Yedek Taslağı</span>
+              <strong class="metric-value">YEDEK-9050 · 09:00–09:15 · YEDEK_SIMULASYON</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Güvenlik Bayrakları</span>
+              <strong class="metric-value">simulation_only=true · requires_human_approval=true · automatically_approved=false</strong>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card caveat-card">
+            <h2>Teknik Uyarılar ve Sınırlar</h2>
+            <ul class="bullet-list">
+            <li>Yedek önerisi boş bir slota değil, yüksek riskli mevcut randevuyla aynı saat aralığına (`09:00–09:15`) önerilen deneysel bir yedek taslağıdır.</li>
+            <li>`0.70` yedek kuralı; `0.30 / 0.65` demo risk bantlarından ve `0.19` değerlendirme eşiğinden tamamen bağımsızdır.</li>
+            <li>Üretilen çıktı hiçbir zaman otomatik onaylanmaz ve veritabanına yazılmaz; mutlaka insan onayı gerektirir.</li>
+            </ul>
+          </section>
+          <section class="card forbidden-card">
+            <h2>Söylenmemesi Gereken İddialar</h2>
+            <ul class="bullet-list">
+            <li>Sistemin otomatik çifte randevu (overbooking) onayladığı veya DB&#x27;ye kayıt yazdığı söylenmemeli.</li>
+            <li>%70 eşiğinde (`0.7000`) kuralın tetiklendiği iddia edilmemeli (kesin eşitsizlik `&gt;` uygulanır).</li>
+            <li>Monte Carlo A/B/C simülasyonunun gerçek hastane klinik başarısı kanıtladığı iddia edilmemeli.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="card checklist-card" data-checklist-group="ebrar">
+          <div class="card-head">
+            <h2>Sunum Öncesi Kontrol Listesi (Ebrar Yapıcı)</h2>
+            <button type="button" class="btn btn-ghost btn-sm no-print" data-reset-checks="ebrar">Sıfırla</button>
+          </div>
+          <ul class="checklist">
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="ebrar-1" />
+                <span>`case-9021-yuksek-bonus` (%87.67 &gt; %70) değerlendirildi.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="ebrar-2" />
+                <span>YEDEK-9051 (`HASTA_CAKISMASI`) vs YEDEK-9050 (`09:00–09:15`) farkı gösterildi.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="ebrar-3" />
+                <span>`simulation_only=true`, `requires_human_approval=true`, `automatically_approved=false` vurgulandı.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="ebrar-4" />
+                <span>Boş slot değil mevcut saat aralığı için deneysel yedek taslağı olduğu belirtildi.</span>
+              </label>
+            </li>
+          </ul>
+        </section>
+      </article>
+      <nav class="pager no-print" aria-label="Bölümler arası gezinme">
+        <a class="btn btn-secondary" href="./duru.html">← Önceki: 3. API Entegrasyonu (Duru)</a>
+        <a class="btn btn-ghost" href="./full-flow.html">Tam Sunum Akışı</a>
+        <a class="btn btn-primary" href="./bedirhan.html">Sonraki: 5. Performans (Bedirhan) →</a>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>MHRS Modül 3 — Statik Sunum Prova Rehberi</strong>
+          <p>
+            Kanonik kaynak: <code>ui/presentation.py</code> · Gerçek UI:
+            <code>ui/streamlit_app.py</code> · Statik JSON:
+            <a href="./data/presentation.json">data/presentation.json</a>
+          </p>
+        </div>
+        <div class="footer-links no-print">
+          <button type="button" class="btn btn-secondary btn-sm" data-print-page>Sayfayı Yazdır / PDF</button>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/hzflora/mhrs-noshow-engine" target="_blank" rel="noopener noreferrer">GitHub Deposu</a>
+        </div>
+      </div>
+    </footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Streamlit arayüzünün kendi başına tahmin üretmediğini, tüm verileri HTTP üzerinden FastAPI servisinden aldığını canlı istek/yanıt akışıyla kanıtlamak." />
+    <title>Bölüm 3 — Streamlit / FastAPI Entegrasyonu (Duru Rençber) — MHRS Modül 3</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-prev-href="./zeynep.html" data-next-href="./ebrar.html">
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="disclaimer-bar" role="note">
+        <div class="container disclaimer-inner">
+          <span class="disclaimer-pill">STATİK PROVA REHBERİ</span>
+          <span>Canlı MHRS uygulaması değildir — Docker, FastAPI veya gerçek API isteği çalıştırmaz.</span>
+        </div>
+      </div>
+      <div class="brand-bar">
+        <div class="container brand-inner">
+          <a class="brand-title" href="./index.html">
+            <img src="./assets/favicon.svg" alt="" width="34" height="34" class="brand-icon" />
+            <span>
+              <strong>MHRS Modül 3</strong>
+              <small>5 Kişilik Sunum Prova Rehberi</small>
+            </span>
+          </a>
+          <button type="button" class="nav-toggle"
+            aria-expanded="false" aria-controls="primary-nav"
+            data-nav-toggle>Menü</button>
+          <nav id="primary-nav" class="primary-nav"
+            aria-label="Sunum bölümleri">
+          <a class="nav-link" href="./index.html">Genel Bakış</a>
+          <a class="nav-link" href="./atakan.html">1. Atakan</a>
+          <a class="nav-link" href="./zeynep.html">2. Zeynep</a>
+          <a class="nav-link is-active" href="./duru.html" aria-current="page">3. Duru</a>
+          <a class="nav-link" href="./ebrar.html">4. Ebrar</a>
+          <a class="nav-link" href="./bedirhan.html">5. Bedirhan</a>
+          <a class="nav-link" href="./full-flow.html">Tam Sunum Akışı</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="container main-content">
+      <section class="timeline-panel"
+        aria-label="Beş adımlı sunum zaman çizelgesi">
+        <div class="progress-header">
+          <span>Sunum İlerlemesi: <strong>Bölüm 3 / 5</strong></span>
+          <span>%60</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="3" aria-valuemin="1" aria-valuemax="5">
+          <div class="progress-fill" style="width: 60%;"></div>
+        </div>
+        <ol class="timeline-list">
+          <li class="timeline-item is-complete">
+            <a href="./atakan.html" class="timeline-link">
+              <span class="timeline-step">1/5</span>
+              <span class="timeline-presenter">Atakan Mergen</span>
+              <span class="timeline-topic">1. Veri &amp; Eğitim (Atakan)</span>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </a>
+          </li>
+          <li class="timeline-item is-complete">
+            <a href="./zeynep.html" class="timeline-link">
+              <span class="timeline-step">2/5</span>
+              <span class="timeline-presenter">Zeynep Berra Ürün</span>
+              <span class="timeline-topic">2. Risk Tahmini (Zeynep)</span>
+              <span class="badge badge-synthetic">Bağımsız Sentetik Demo</span>
+            </a>
+          </li>
+          <li class="timeline-item is-current">
+            <a href="./duru.html" class="timeline-link">
+              <span class="timeline-step">3/5</span>
+              <span class="timeline-presenter">Duru Rençber</span>
+              <span class="timeline-topic">3. API Entegrasyonu (Duru)</span>
+              <span class="badge badge-live">Canlı HTTP API</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./ebrar.html" class="timeline-link">
+              <span class="timeline-step">4/5</span>
+              <span class="timeline-presenter">Ebrar Yapıcı</span>
+              <span class="timeline-topic">4. Yedek Kontenjan (Ebrar)</span>
+              <span class="badge badge-simulation">Deneysel Simülasyon</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./bedirhan.html" class="timeline-link">
+              <span class="timeline-step">5/5</span>
+              <span class="timeline-presenter">Bedirhan Çetin</span>
+              <span class="timeline-topic">5. Performans (Bedirhan)</span>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <nav class="pager no-print" aria-label="Bölümler arası gezinme">
+        <a class="btn btn-secondary" href="./zeynep.html">← Önceki: 2. Risk Tahmini (Zeynep)</a>
+        <a class="btn btn-ghost" href="./full-flow.html">Tam Sunum Akışı</a>
+        <a class="btn btn-primary" href="./ebrar.html">Sonraki: 4. Yedek Kontenjan (Ebrar) →</a>
+      </nav>
+      <article class="presenter-article" id="section-duru">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="step-pill">Bölüm 3 / 5 · ~1 dakika</span>
+            <span class="badge badge-live">Canlı HTTP API</span>
+          </div>
+          <h1>Bölüm 3 — Streamlit / FastAPI Entegrasyonu</h1>
+          <p class="presenter-line">
+            <strong>Sunan:</strong> Duru Rençber
+            <span class="dot-sep">·</span>
+            <span>Sekme: <code>3. API Entegrasyonu (Duru)</code></span>
+          </p>
+        </div>
+        <section class="card highlight-cue" aria-label="Konuşmacı notları">
+          <h2>Konuşmacı Notları (ui/presentation.py)</h2>
+          <p class="cue-text">Vurgulanacak nokta: Streamlit içinde model/SQLite yoktur; tüm hesaplar api_client.py üzerinden FastAPI&#x27;ye HTTP isteği ile gider ve gerçek JSON yanıtı döner.</p>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h2>Bu Bölüm Ne Gösterir?</h2>
+            <p>Streamlit arayüzünün kendi başına tahmin üretmediğini, tüm verileri HTTP üzerinden FastAPI servisinden aldığını canlı istek/yanıt akışıyla kanıtlamak.</p>
+            <div class="inline-callout">
+              <strong>Veri Kapsamı:</strong>
+              <span class="badge badge-live">Canlı HTTP API</span>
+            </div>
+          </section>
+          <section class="card">
+            <h2>Uygulamada Hangi Ekran / Sekme Açılır?</h2>
+            <dl class="nav-dl">
+              <dt>Uygulama Girişi</dt>
+              <dd><code>http://127.0.0.1:8502 (ui/streamlit_app.py)</code></dd>
+              <dt>Sunum Modu (Önerilen)</dt>
+              <dd>Sunum Modu → &#x27;Sonraki Bölüm →&#x27; veya üst seçicide &#x27;3/5 · 3. API Entegrasyonu (Duru)&#x27;.</dd>
+              <dt>Normal Mod Yolu</dt>
+              <dd>Ana sekme &#x27;Teknik Sunum / Geliştirici Paneli&#x27; → Alt sekme &#x27;3. API Entegrasyonu (Duru)&#x27;.</dd>
+            </dl>
+          </section>
+        </div>
+        <section class="card schematic-card"
+          aria-label="Şematik Arayüz Diyagramı — Bölüm 3 (ui/streamlit_app.py)">
+          <div class="card-head">
+            <h2>Şematik Arayüz Diyagramı — Bölüm 3 (ui/streamlit_app.py)</h2>
+            <span class="schematic-tag">Şematik Diyagram · Ekran Görüntüsü Değildir</span>
+          </div>
+          <p class="muted-note">
+            Bu diyagram gerçek uygulama ekran görüntüsü değildir;
+            <code>ui/streamlit_app.py</code> içindeki gerçek sekme
+            ve kontrol yerleşiminin sunum provası için şematik özetidir.
+          </p>
+          <div class="wireframe">
+            <div class="wire-topbar">
+              <span>MHRS Akıllı Otomasyon — Modül 3 (127.0.0.1:8502)</span>
+              <span class="wire-tab">Teknik Sunum / Geliştirici Paneli → 3. API Entegrasyonu (Duru)</span>
+            </div>
+            <div class="wire-grid">
+            <div class="wire-block">
+              <span class="wire-step">1</span>
+              <div>
+                <strong>API Sağlık ve Model Özeti</strong>
+                <p>GET /health + GET /api/v1/model/info canlı durum kartları</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">2</span>
+              <div>
+                <strong>Seçici + Buton: Canlı HTTP İsteği Gönder</strong>
+                <p>GET /api/v1/demo/cases/case-9021-yuksek-bonus tetiklenir</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">3</span>
+              <div>
+                <strong>Mimari Veri Akışı Şeridi + 4 Ölçüm Kartı</strong>
+                <p>HTTP 200 · Ölçülen ms · Dönen Olasılık · API Risk Etiketi</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">4</span>
+              <div>
+                <strong>İki Sütunlu JSON Önizleme + Endpoint Kataloğu</strong>
+                <p>Sol: Gönderilen HTTP İsteği · Sağ: FastAPI JSON Yanıtı</p>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h2>Yapılacak İşlem Sırası</h2>
+            <p class="summary-lead"><strong>Özet (Kanonik):</strong> API sağlık durumunu inceleyin, bir demo vaka seçin ve &#x27;Canlı HTTP İsteği Gönder&#x27; butonuna basarak gerçek uçtan uca iletişimi tetikleyin.</p>
+            <ol class="action-list">
+            <li>Üstteki Genel Bakış alanında canlı `/health` ve `/api/v1/model/info` durum kartlarını (sistem zamanı, sabit veri anı, model yüklü/DB hazır bilgisi) gösterin.</li>
+            <li>Alt bölümdeki &#x27;Canlı HTTP İstek / Yanıt İletişim Kanıtı&#x27; alanında &#x27;Test Edilecek Demo Vakası&#x27; seçicisini (varsayılan: `case-9021-yuksek-bonus`) kontrol edin.</li>
+            <li>&#x27;Canlı HTTP İsteği Gönder&#x27; butonuna basarak gerçek `GET /api/v1/demo/cases/{case_id}` çağrısını tetikleyin.</li>
+            <li>Mimari akış şeridini (Streamlit UI → ui/api_client.py → HTTP GET → FastAPI → Model / Prediction → HTTP JSON Yanıtı → Streamlit), HTTP 200 kodunu, ölçülen yanıt süresini (ms) ve sol/sağ istek-yanıt JSON önizlemelerini gösterin.</li>
+            <li>İsteğe bağlı olarak &#x27;Kullanılan Demo FastAPI Endpoint Kataloğu&#x27; açılır kutusunu açıp 9 uç noktayı özetleyin.</li>
+            </ol>
+          </section>
+          <section class="card">
+            <h2>Beklenen Çıktı</h2>
+            <p class="expected-box">HTTP 200 durum kodu, ölçülen yanıt süresi (ms), mimari veri akışı diyagramı ve gerçek istek/yanıt JSON önizlemesi görünür.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kaynak / Yöntem</th>
+                    <th>Uç Nokta veya Dosya</th>
+                    <th>Rolü</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/health</code></td>
+                <td>Canlılık, model/DB durumu, sistem ve veri zamanı</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/model/info</code></td>
+                <td>Model sürümü, 14 özellik, risk bantları</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/demo/cases/{case_id}</code></td>
+                <td>Canlı HTTP istek/yanıt ve süre (ms) kanıtı</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <section class="card">
+          <h2>Vurgulanacak Önemli Değerler</h2>
+          <div class="metric-grid">
+            <div class="metric-chip">
+              <span class="metric-label">Mimari Zincir</span>
+              <strong class="metric-value">Streamlit → ui/api_client.py → HTTP GET → FastAPI → Model → JSON</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Beklenen HTTP Durumu</span>
+              <strong class="metric-value">HTTP 200 OK</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Ölçülen Yanıt Süresi</span>
+              <strong class="metric-value">Canlı ortamda gerçek ölçüm (ms)</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Katalogdaki Uç Nokta</span>
+              <strong class="metric-value">9 FastAPI uç noktası</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Ayrım Kuralı</span>
+              <strong class="metric-value">Streamlit içinde model yükleme / SQLite erişimi yok</strong>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card caveat-card">
+            <h2>Teknik Uyarılar ve Sınırlar</h2>
+            <ul class="bullet-list">
+            <li>Bu statik prova sitesi canlı API çağrısı yapmaz; HTTP 200 ve yanıt süresi (ms) gerçek sunum sırasında çalışan FastAPI/Streamlit ortamında canlı ölçülür.</li>
+            <li>`/health` yanıtındaki `system_time` bilgisayar saatidir, `data_snapshot_time` ise sabit sentetik veri anıdır (2026-11-06T09:00:00+03:00).</li>
+            <li>Docker içinde Streamlit, FastAPI&#x27;ye iç DNS üzerinden `http://mhrs-module3-api:8000` adresinden bağlanır; yerel host üzerinde Swagger `http://127.0.0.1:8000/docs` adresindedir.</li>
+            </ul>
+          </section>
+          <section class="card forbidden-card">
+            <h2>Söylenmemesi Gereken İddialar</h2>
+            <ul class="bullet-list">
+            <li>Streamlit arayüzünün doğrudan veritabanına bağlandığı veya modeli belleğe yüklediği söylenmemeli.</li>
+            <li>Canlı ölçüm yapmadan sabit bir milisaniye (ms) değeri varmış gibi sunulmamalı.</li>
+            <li>Kimlik doğrulama veya dış internete açık üretim API&#x27;si olduğu iddia edilmemeli (yalnız 127.0.0.1 yerel demo).</li>
+            </ul>
+          </section>
+        </div>
+        <section class="card checklist-card" data-checklist-group="duru">
+          <div class="card-head">
+            <h2>Sunum Öncesi Kontrol Listesi (Duru Rençber)</h2>
+            <button type="button" class="btn btn-ghost btn-sm no-print" data-reset-checks="duru">Sıfırla</button>
+          </div>
+          <ul class="checklist">
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="duru-1" />
+                <span>Canlı `/health` ve `/api/v1/model/info` kartları gösterildi.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="duru-2" />
+                <span>&#x27;Canlı HTTP İsteği Gönder&#x27; butonuyla gerçek HTTP 200 yanıtı alındı.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="duru-3" />
+                <span>Ölçülen yanıt süresi (ms) ve ham istek/yanıt JSON blokları gösterildi.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="duru-4" />
+                <span>Streamlit içinde model/SQLite olmadığı açıkça vurgulandı.</span>
+              </label>
+            </li>
+          </ul>
+        </section>
+      </article>
+      <nav class="pager no-print" aria-label="Bölümler arası gezinme">
+        <a class="btn btn-secondary" href="./zeynep.html">← Önceki: 2. Risk Tahmini (Zeynep)</a>
+        <a class="btn btn-ghost" href="./full-flow.html">Tam Sunum Akışı</a>
+        <a class="btn btn-primary" href="./ebrar.html">Sonraki: 4. Yedek Kontenjan (Ebrar) →</a>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>MHRS Modül 3 — Statik Sunum Prova Rehberi</strong>
+          <p>
+            Kanonik kaynak: <code>ui/presentation.py</code> · Gerçek UI:
+            <code>ui/streamlit_app.py</code> · Statik JSON:
+            <a href="./data/presentation.json">data/presentation.json</a>
+          </p>
+        </div>
+        <div class="footer-links no-print">
+          <button type="button" class="btn btn-secondary btn-sm" data-print-page>Sayfayı Yazdır / PDF</button>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/hzflora/mhrs-noshow-engine" target="_blank" rel="noopener noreferrer">GitHub Deposu</a>
+        </div>
+      </div>
+    </footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

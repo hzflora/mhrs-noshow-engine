@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Farklı sentetik demo hastaları seçerek mevcut LogisticRegression modelinin gerçek No-Show olasılığını ve 24 saat kuralındaki bilinmeyen risk (null) davranışını göstermek." />
+    <title>Bölüm 2 — Hasta Risk Tahmini (Zeynep Berra Ürün) — MHRS Modül 3</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-prev-href="./atakan.html" data-next-href="./duru.html">
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="disclaimer-bar" role="note">
+        <div class="container disclaimer-inner">
+          <span class="disclaimer-pill">STATİK PROVA REHBERİ</span>
+          <span>Canlı MHRS uygulaması değildir — Docker, FastAPI veya gerçek API isteği çalıştırmaz.</span>
+        </div>
+      </div>
+      <div class="brand-bar">
+        <div class="container brand-inner">
+          <a class="brand-title" href="./index.html">
+            <img src="./assets/favicon.svg" alt="" width="34" height="34" class="brand-icon" />
+            <span>
+              <strong>MHRS Modül 3</strong>
+              <small>5 Kişilik Sunum Prova Rehberi</small>
+            </span>
+          </a>
+          <button type="button" class="nav-toggle"
+            aria-expanded="false" aria-controls="primary-nav"
+            data-nav-toggle>Menü</button>
+          <nav id="primary-nav" class="primary-nav"
+            aria-label="Sunum bölümleri">
+          <a class="nav-link" href="./index.html">Genel Bakış</a>
+          <a class="nav-link" href="./atakan.html">1. Atakan</a>
+          <a class="nav-link is-active" href="./zeynep.html" aria-current="page">2. Zeynep</a>
+          <a class="nav-link" href="./duru.html">3. Duru</a>
+          <a class="nav-link" href="./ebrar.html">4. Ebrar</a>
+          <a class="nav-link" href="./bedirhan.html">5. Bedirhan</a>
+          <a class="nav-link" href="./full-flow.html">Tam Sunum Akışı</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="container main-content">
+      <section class="timeline-panel"
+        aria-label="Beş adımlı sunum zaman çizelgesi">
+        <div class="progress-header">
+          <span>Sunum İlerlemesi: <strong>Bölüm 2 / 5</strong></span>
+          <span>%40</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="2" aria-valuemin="1" aria-valuemax="5">
+          <div class="progress-fill" style="width: 40%;"></div>
+        </div>
+        <ol class="timeline-list">
+          <li class="timeline-item is-complete">
+            <a href="./atakan.html" class="timeline-link">
+              <span class="timeline-step">1/5</span>
+              <span class="timeline-presenter">Atakan Mergen</span>
+              <span class="timeline-topic">1. Veri &amp; Eğitim (Atakan)</span>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </a>
+          </li>
+          <li class="timeline-item is-current">
+            <a href="./zeynep.html" class="timeline-link">
+              <span class="timeline-step">2/5</span>
+              <span class="timeline-presenter">Zeynep Berra Ürün</span>
+              <span class="timeline-topic">2. Risk Tahmini (Zeynep)</span>
+              <span class="badge badge-synthetic">Bağımsız Sentetik Demo</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./duru.html" class="timeline-link">
+              <span class="timeline-step">3/5</span>
+              <span class="timeline-presenter">Duru Rençber</span>
+              <span class="timeline-topic">3. API Entegrasyonu (Duru)</span>
+              <span class="badge badge-live">Canlı HTTP API</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./ebrar.html" class="timeline-link">
+              <span class="timeline-step">4/5</span>
+              <span class="timeline-presenter">Ebrar Yapıcı</span>
+              <span class="timeline-topic">4. Yedek Kontenjan (Ebrar)</span>
+              <span class="badge badge-simulation">Deneysel Simülasyon</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./bedirhan.html" class="timeline-link">
+              <span class="timeline-step">5/5</span>
+              <span class="timeline-presenter">Bedirhan Çetin</span>
+              <span class="timeline-topic">5. Performans (Bedirhan)</span>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <nav class="pager no-print" aria-label="Bölümler arası gezinme">
+        <a class="btn btn-secondary" href="./atakan.html">← Önceki: 1. Veri &amp; Eğitim (Atakan)</a>
+        <a class="btn btn-ghost" href="./full-flow.html">Tam Sunum Akışı</a>
+        <a class="btn btn-primary" href="./duru.html">Sonraki: 3. API Entegrasyonu (Duru) →</a>
+      </nav>
+      <article class="presenter-article" id="section-zeynep">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="step-pill">Bölüm 2 / 5 · ~1 dakika</span>
+            <span class="badge badge-synthetic">Bağımsız Sentetik Demo</span>
+          </div>
+          <h1>Bölüm 2 — Hasta Risk Tahmini</h1>
+          <p class="presenter-line">
+            <strong>Sunan:</strong> Zeynep Berra Ürün
+            <span class="dot-sep">·</span>
+            <span>Sekme: <code>2. Risk Tahmini (Zeynep)</code></span>
+          </p>
+        </div>
+        <section class="card highlight-cue" aria-label="Konuşmacı notları">
+          <h2>Konuşmacı Notları (ui/presentation.py)</h2>
+          <p class="cue-text">Vurgulanacak değerler: #9021 → %87.67 (yuksek) · #9010 → %54.35 (orta) · #9001 → %24.04 (dusuk) · #9030 → null (Bilinmiyor risk sıfır risk değildir).</p>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h2>Bu Bölüm Ne Gösterir?</h2>
+            <p>Farklı sentetik demo hastaları seçerek mevcut LogisticRegression modelinin gerçek No-Show olasılığını ve 24 saat kuralındaki bilinmeyen risk (null) davranışını göstermek.</p>
+            <div class="inline-callout">
+              <strong>Veri Kapsamı:</strong>
+              <span class="badge badge-synthetic">Bağımsız Sentetik Demo</span>
+            </div>
+          </section>
+          <section class="card">
+            <h2>Uygulamada Hangi Ekran / Sekme Açılır?</h2>
+            <dl class="nav-dl">
+              <dt>Uygulama Girişi</dt>
+              <dd><code>http://127.0.0.1:8502 (ui/streamlit_app.py)</code></dd>
+              <dt>Sunum Modu (Önerilen)</dt>
+              <dd>Sunum Modu → &#x27;Sonraki Bölüm →&#x27; veya üst seçicide &#x27;2/5 · 2. Risk Tahmini (Zeynep)&#x27;.</dd>
+              <dt>Normal Mod Yolu</dt>
+              <dd>Ana sekme &#x27;Teknik Sunum / Geliştirici Paneli&#x27; → Alt sekme &#x27;2. Risk Tahmini (Zeynep)&#x27;.</dd>
+            </dl>
+          </section>
+        </div>
+        <section class="card schematic-card"
+          aria-label="Şematik Arayüz Diyagramı — Bölüm 2 (ui/streamlit_app.py)">
+          <div class="card-head">
+            <h2>Şematik Arayüz Diyagramı — Bölüm 2 (ui/streamlit_app.py)</h2>
+            <span class="schematic-tag">Şematik Diyagram · Ekran Görüntüsü Değildir</span>
+          </div>
+          <p class="muted-note">
+            Bu diyagram gerçek uygulama ekran görüntüsü değildir;
+            <code>ui/streamlit_app.py</code> içindeki gerçek sekme
+            ve kontrol yerleşiminin sunum provası için şematik özetidir.
+          </p>
+          <div class="wireframe">
+            <div class="wire-topbar">
+              <span>MHRS Akıllı Otomasyon — Modül 3 (127.0.0.1:8502)</span>
+              <span class="wire-tab">Teknik Sunum / Geliştirici Paneli → 2. Risk Tahmini (Zeynep)</span>
+            </div>
+            <div class="wire-grid">
+            <div class="wire-block">
+              <span class="wire-step">1</span>
+              <div>
+                <strong>Buton: Sentetik Vakaları Yükle</strong>
+                <p>GET /api/v1/demo/cases ile 5 bağımsız sentetik vaka gelir</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">2</span>
+              <div>
+                <strong>Seçici + Buton: Tahmini Getir</strong>
+                <p>case-9021-yuksek-bonus · case-9010-orta · case-9001-dusuk · case-9030-bilinmiyor</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">3</span>
+              <div>
+                <strong>API Tahmin Kartları</strong>
+                <p>Olasılık (%) · API Risk Etiketi · Model Sürümü · 24 Saat Kesimi</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">4</span>
+              <div>
+                <strong>Ek Görünüm — Kaynak SQLite (#5512)</strong>
+                <p>GET /api/v1/appointments/5512/risk → risk_unknown / null</p>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h2>Yapılacak İşlem Sırası</h2>
+            <p class="summary-lead"><strong>Özet (Kanonik):</strong> Önce &#x27;Sentetik Vakaları Yükle&#x27; butonuna basın, listeden bir hasta seçin ve &#x27;Tahmini Getir&#x27; ile gerçek API tahminini alın.</p>
+            <ol class="action-list">
+            <li>Önce &#x27;Sentetik Vakaları Yükle&#x27; butonuna basarak `GET /api/v1/demo/cases` listesini yükleyin.</li>
+            <li>Açılan &#x27;Sentetik Demo Hastası / Randevu Seçin&#x27; listesinden yüksek riskli `case-9021-yuksek-bonus` (#9021) vakasını seçip &#x27;Tahmini Getir&#x27; butonuna basın.</li>
+            <li>Karşılaştırma için düşük riskli `case-9001-dusuk` (#9001) ve orta riskli `case-9010-orta` (#9010) vakalarını gösterin.</li>
+            <li>Son olarak `case-9030-bilinmiyor` (#9030) vakasını seçip &#x27;Tahmini Getir&#x27; ile `probability=null` (Bilinmiyor) davranışını açıklayın.</li>
+            <li>İsteğe bağlı olarak &#x27;Ek Görünüm — Kaynak SQLite Bilinmeyen Risk Örneği (#5512)&#x27; kutusunu açıp 24 saat kesim kuralını gerçek kaynak DB üzerinden de gösterin.</li>
+            </ol>
+          </section>
+          <section class="card">
+            <h2>Beklenen Çıktı</h2>
+            <p class="expected-box">Yüksek riskli #9021 vakasında %87.67 (yuksek), #9001 vakasında %24.04 (dusuk) ve #9030 vakasında probability=null (Bilinmiyor) doğrudan API yanıtından gösterilir.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kaynak / Yöntem</th>
+                    <th>Uç Nokta veya Dosya</th>
+                    <th>Rolü</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/demo/cases</code></td>
+                <td>5 seçilebilir sentetik demo vakası</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/demo/cases/{case_id}</code></td>
+                <td>Seçili vakanın gerçek model tahmini</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/appointments/{id}/risk</code></td>
+                <td>Kaynak SQLite #5512 için 24 saat kuralı (ek görünüm)</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <section class="card">
+          <h2>Vurgulanacak Önemli Değerler</h2>
+          <div class="metric-grid">
+            <div class="metric-chip">
+              <span class="metric-label">#9021 (case-9021-yuksek-bonus)</span>
+              <strong class="metric-value">%87.67 · yuksek</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">#9010 (case-9010-orta)</span>
+              <strong class="metric-value">%54.35 · orta</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">#9001 (case-9001-dusuk)</span>
+              <strong class="metric-value">%24.04 · dusuk</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">#9030 (case-9030-bilinmiyor)</span>
+              <strong class="metric-value">probability = null (Bilinmiyor)</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Demo Risk Bantları</span>
+              <strong class="metric-value">&lt; 0.30 düşük · 0.30–0.65 orta · &gt;= 0.65 yüksek</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Kaynak DB Örneği (#5512)</span>
+              <strong class="metric-value">status = risk_unknown, probability = null</strong>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card caveat-card">
+            <h2>Teknik Uyarılar ve Sınırlar</h2>
+            <ul class="bullet-list">
+            <li>Demo vakaları (`independent-cases-v1`) bağımsız sentetik girdilerdir; gerçek hasta kaydı değildir ve eğitim/test kohortundan kopyalanmaz.</li>
+            <li>`probability = null` (Bilinmiyor) sonucu asla `%0` veya &#x27;düşük risk&#x27; demek değildir; 24 saatlik özellik kesimi sağlanmadığı için tahmin üretilmediğini belirtir.</li>
+            <li>Arayüz risk etiketini kendisi hesaplamaz; `dusuk / orta / yuksek` etiketi doğrudan FastAPI yanıtından gösterilir.</li>
+            </ul>
+          </section>
+          <section class="card forbidden-card">
+            <h2>Söylenmemesi Gereken İddialar</h2>
+            <ul class="bullet-list">
+            <li>`null` olasılık için &#x27;risk sıfır&#x27; veya &#x27;hasta kesin gelir&#x27; denmemeli.</li>
+            <li>Demo vakalarındaki olasılıkların sabit/elle yazıldığı söylenmemeli (mevcut LogisticRegression pipeline&#x27;ı çalıştırılır).</li>
+            <li>0.30 / 0.65 demo risk bantlarının klinik doğrulamalı karar eşiği olduğu iddia edilmemeli.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="card checklist-card" data-checklist-group="zeynep">
+          <div class="card-head">
+            <h2>Sunum Öncesi Kontrol Listesi (Zeynep Berra Ürün)</h2>
+            <button type="button" class="btn btn-ghost btn-sm no-print" data-reset-checks="zeynep">Sıfırla</button>
+          </div>
+          <ul class="checklist">
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="zeynep-1" />
+                <span>&#x27;Sentetik Vakaları Yükle&#x27; butonu ile 5 vaka listelendi.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="zeynep-2" />
+                <span>#9021 (%87.67), #9010 (%54.35) ve #9001 (%24.04) gösterildi.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="zeynep-3" />
+                <span>#9030 vakasında `probability = null` (Bilinmiyor ≠ sıfır risk) vurgulandı.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="zeynep-4" />
+                <span>Bağımsız sentetik demo olduğu ve gerçek hasta verisi olmadığı belirtildi.</span>
+              </label>
+            </li>
+          </ul>
+        </section>
+      </article>
+      <nav class="pager no-print" aria-label="Bölümler arası gezinme">
+        <a class="btn btn-secondary" href="./atakan.html">← Önceki: 1. Veri &amp; Eğitim (Atakan)</a>
+        <a class="btn btn-ghost" href="./full-flow.html">Tam Sunum Akışı</a>
+        <a class="btn btn-primary" href="./duru.html">Sonraki: 3. API Entegrasyonu (Duru) →</a>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>MHRS Modül 3 — Statik Sunum Prova Rehberi</strong>
+          <p>
+            Kanonik kaynak: <code>ui/presentation.py</code> · Gerçek UI:
+            <code>ui/streamlit_app.py</code> · Statik JSON:
+            <a href="./data/presentation.json">data/presentation.json</a>
+          </p>
+        </div>
+        <div class="footer-links no-print">
+          <button type="button" class="btn btn-secondary btn-sm" data-print-page>Sayfayı Yazdır / PDF</button>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/hzflora/mhrs-noshow-engine" target="_blank" rel="noopener noreferrer">GitHub Deposu</a>
+        </div>
+      </div>
+    </footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

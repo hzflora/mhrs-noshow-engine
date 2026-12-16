@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="MHRS Modül 3 beş kişilik sunumunun tüm bölümleri sırayla." />
+    <title>Tam Sunum Akışı (1–5) — MHRS Modül 3</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-prev-href="./bedirhan.html" data-next-href="./index.html">
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="disclaimer-bar" role="note">
+        <div class="container disclaimer-inner">
+          <span class="disclaimer-pill">STATİK PROVA REHBERİ</span>
+          <span>Canlı MHRS uygulaması değildir — Docker, FastAPI veya gerçek API isteği çalıştırmaz.</span>
+        </div>
+      </div>
+      <div class="brand-bar">
+        <div class="container brand-inner">
+          <a class="brand-title" href="./index.html">
+            <img src="./assets/favicon.svg" alt="" width="34" height="34" class="brand-icon" />
+            <span>
+              <strong>MHRS Modül 3</strong>
+              <small>5 Kişilik Sunum Prova Rehberi</small>
+            </span>
+          </a>
+          <button type="button" class="nav-toggle"
+            aria-expanded="false" aria-controls="primary-nav"
+            data-nav-toggle>Menü</button>
+          <nav id="primary-nav" class="primary-nav"
+            aria-label="Sunum bölümleri">
+          <a class="nav-link" href="./index.html">Genel Bakış</a>
+          <a class="nav-link" href="./atakan.html">1. Atakan</a>
+          <a class="nav-link" href="./zeynep.html">2. Zeynep</a>
+          <a class="nav-link" href="./duru.html">3. Duru</a>
+          <a class="nav-link" href="./ebrar.html">4. Ebrar</a>
+          <a class="nav-link" href="./bedirhan.html">5. Bedirhan</a>
+          <a class="nav-link is-active" href="./full-flow.html" aria-current="page">Tam Sunum Akışı</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="container main-content">
+      <section class="hero-card">
+        <div class="hero-meta">
+          <span class="step-pill">Tam Sunum Akışı · Bölüm 1–5</span>
+          <span class="badge badge-historical">Yazdırmaya Uygun Tek Sayfa</span>
+        </div>
+        <h1>Tam Sunum Akışı (5 Ekip Üyesi)</h1>
+        <p class="hero-lead">
+          Beş bölümün tamamını sırayla prova etmek veya tek seferde
+          yazdırmak / PDF almak için birleşik akış sayfası.
+        </p>
+        <div class="hero-actions no-print">
+          <a class="btn btn-secondary btn-sm" href="#section-atakan">1. Atakan</a>
+          <a class="btn btn-secondary btn-sm" href="#section-zeynep">2. Zeynep</a>
+          <a class="btn btn-secondary btn-sm" href="#section-duru">3. Duru</a>
+          <a class="btn btn-secondary btn-sm" href="#section-ebrar">4. Ebrar</a>
+          <a class="btn btn-secondary btn-sm" href="#section-bedirhan">5. Bedirhan</a>
+          <button type="button" class="btn btn-primary btn-sm" data-print-page>Tüm Akışı Yazdır / PDF</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Veri Kaynağı ve Kapsam Ayrımı Özeti</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Etiket</th>
+                <th>İlgili Bölümler</th>
+                <th>Kaynaklar</th>
+                <th>Açıklama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-historical">Tarihsel Kilitli Rapor</span></td>
+                <td>Bölüm 1 (Atakan Mergen), Bölüm 5 (Bedirhan Çetin)</td>
+                <td><code>reports/veri_uretimi.json, reports/egitim.json, reports/degerlendirme/nihai_sonuc.json</code></td>
+                <td>Önceden üretilmiş ve kilitlenmiş veri/eğitim/değerlendirme ölçümleri. Canlı demo sırasında yeniden eğitim veya test yapılmaz.</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-synthetic">Bağımsız Sentetik Demo</span></td>
+                <td>Bölüm 2 (Zeynep Berra Ürün)</td>
+                <td><code>independent-cases-v1, independent-e2e-v1</code></td>
+                <td>Eğitim/test kohortundan kopyalanmayan sentetik hasta girdileri üzerinde mevcut LogisticRegression modelinin gerçek tahmini (ve 24 saat kuralındaki null davranışı).</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-live">Canlı HTTP API</span></td>
+                <td>Bölüm 3 (Duru Rençber)</td>
+                <td><code>GET /health, /api/v1/model/info, /api/v1/demo/cases/{id}</code></td>
+                <td>Canlı uygulamada Streamlit&#x27;in ui/api_client.py üzerinden FastAPI&#x27;ye gönderdiği gerçek HTTP isteği, HTTP 200 kodu ve ölçülen yanıt süresi (ms). Bu statik sitede canlı istek atılmaz.</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-simulation">Deneysel Simülasyon</span></td>
+                <td>Bölüm 4 (Ebrar Yapıcı)</td>
+                <td><code>probability &gt; 0.70 yedek kuralı · independent-day-v1 (A/B/C)</code></td>
+                <td>İnsan onayına tabi taslak yedek kontenjan ve Monte Carlo karşılaştırması. Tüm çıktılar simulation_only=true, requires_human_approval=true, automatically_approved=false sınırındadır.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <article class="presenter-article" id="section-atakan">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="step-pill">Bölüm 1 / 5 · ~1 dakika</span>
+            <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+          </div>
+          <h2>Bölüm 1 — Veri Seti ve Model Eğitimi</h2>
+          <p class="presenter-line">
+            <strong>Sunan:</strong> Atakan Mergen
+            <span class="dot-sep">·</span>
+            <span>Sekme: <code>1. Veri &amp; Eğitim (Atakan)</code></span>
+          </p>
+          <a class="btn btn-secondary btn-sm no-print" href="./atakan.html">Tekil Sunucu Sayfasını Aç →</a>
+        </div>
+        <section class="card highlight-cue" aria-label="Konuşmacı notları">
+          <h3>Konuşmacı Notları (ui/presentation.py)</h3>
+          <p class="cue-text">Vurgulanacak değerler: 1.000 hasta · 5.696 randevu · 4.066 aday · 3.231 eğitim / 814 test / 21 gap · LogisticRegression AP 0.321824 · 14 özellik (yeniden eğitim yapılmaz).</p>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h3>Bu Bölüm Ne Gösterir?</h3>
+            <p>Sentetik veri setinin büyüklüğünü, randevu durum dağılımını, zaman bazlı eğitim/test ayrımını ve LogisticRegression modelinin neden seçildiğini göstermek.</p>
+            <div class="inline-callout">
+              <strong>Veri Kapsamı:</strong>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </div>
+          </section>
+          <section class="card">
+            <h3>Uygulamada Hangi Ekran / Sekme Açılır?</h3>
+            <dl class="nav-dl">
+              <dt>Uygulama Girişi</dt>
+              <dd><code>http://127.0.0.1:8502 (ui/streamlit_app.py)</code></dd>
+              <dt>Sunum Modu (Önerilen)</dt>
+              <dd>Sol yan menü → &#x27;Sunum Modu (5 Dakikalık Akış)&#x27; anahtarını açın → Üst seçicide &#x27;1/5 · 1. Veri &amp; Eğitim (Atakan)&#x27; adımını açın.</dd>
+              <dt>Normal Mod Yolu</dt>
+              <dd>Ana sekme &#x27;Teknik Sunum / Geliştirici Paneli&#x27; → Alt sekme &#x27;1. Veri &amp; Eğitim (Atakan)&#x27;.</dd>
+            </dl>
+          </section>
+        </div>
+        <section class="card schematic-card"
+          aria-label="Şematik Arayüz Diyagramı — Bölüm 1 (ui/streamlit_app.py)">
+          <div class="card-head">
+            <h2>Şematik Arayüz Diyagramı — Bölüm 1 (ui/streamlit_app.py)</h2>
+            <span class="schematic-tag">Şematik Diyagram · Ekran Görüntüsü Değildir</span>
+          </div>
+          <p class="muted-note">
+            Bu diyagram gerçek uygulama ekran görüntüsü değildir;
+            <code>ui/streamlit_app.py</code> içindeki gerçek sekme
+            ve kontrol yerleşiminin sunum provası için şematik özetidir.
+          </p>
+          <div class="wireframe">
+            <div class="wire-topbar">
+              <span>MHRS Akıllı Otomasyon — Modül 3 (127.0.0.1:8502)</span>
+              <span class="wire-tab">Teknik Sunum / Geliştirici Paneli → 1. Veri &amp; Eğitim (Atakan)</span>
+            </div>
+            <div class="wire-grid">
+            <div class="wire-block">
+              <span class="wire-step">1</span>
+              <div>
+                <strong>Üç KPI Kartı</strong>
+                <p>1.000 hasta · 5.696 randevu · 4.066 kullanılabilir kayıt</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">2</span>
+              <div>
+                <strong>Sol Grafik — Randevu Durumu Dağılımı</strong>
+                <p>GELDI 3.936 · IPTAL 888 · GELMEDI 691 · BEKLIYOR 181</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">3</span>
+              <div>
+                <strong>Sağ Grafik — Model Karşılaştırması (AP)</strong>
+                <p>LogisticRegression 0.321824 &gt; RandomForest 0.311616</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">4</span>
+              <div>
+                <strong>Zaman Bazlı Veri Ayrımı + Açılır Detaylar</strong>
+                <p>3.231 eğitim / 814 test / 21 gap · İç doğrulama (2.553 / 647 / 31) ve 14 model özelliği</p>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h3>Yapılacak İşlem Sırası</h3>
+            <p class="summary-lead"><strong>Özet (Kanonik):</strong> KPI kartlarını, durum dağılımı grafiğini, zaman bazlı ayrımı ve model karşılaştırma grafiğini inceleyin.</p>
+            <ol class="action-list">
+            <li>Üst bölümde yer alan üç KPI kartını gösterin: 1.000 sentetik hasta, 5.696 toplam randevu ve 4.066 kullanılabilir kayıt.</li>
+            <li>Sol grafikte Randevu Durumu Dağılımını açıklayın (GELDI 3.936, IPTAL 888, GELMEDI 691, BEKLIYOR 181).</li>
+            <li>Sağ grafikte iç doğrulama PR-AUC (AP) karşılaştırmasını vurgulayın: LogisticRegression (0.321824) &gt; RandomForestClassifier (0.311616).</li>
+            <li>Alt bölümdeki zaman bazlı veri ayrımını gösterin: 3.231 eğitim, 814 test ve 21 kayıt 24 saat boşluk (gap).</li>
+            <li>İsteğe bağlı olarak &#x27;İç Doğrulama Ayrımı Detayı (2.553 / 647 / 31)&#x27; ve &#x27;Kullanılan 14 Model Özelliği&#x27; açılır kutularını açıp kapatın.</li>
+            </ol>
+          </section>
+          <section class="card">
+            <h3>Beklenen Çıktı</h3>
+            <p class="expected-box">1.000 hasta, 5.696 randevu, 4.066 kullanılabilir kayıt, 3.231/814/21 ayrımı ve LogisticRegression AP (0.321824) &gt; RandomForest AP (0.311616) seçimi görünür.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kaynak / Yöntem</th>
+                    <th>Uç Nokta veya Dosya</th>
+                    <th>Rolü</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr>
+                <td><span class="method-pill">Kilitli Dosya</span></td>
+                <td><code>reports/veri_uretimi.json</code></td>
+                <td>Sentetik veri özeti</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">Kilitli Dosya</span></td>
+                <td><code>reports/egitim.json</code></td>
+                <td>Eğitim ve doğrulama özeti</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/doctors/{id}/schedule</code></td>
+                <td>Ek görünüm açılır kutusundaki doktor takvimi (Dr. #15)</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <section class="card">
+          <h3>Vurgulanacak Önemli Değerler</h3>
+          <div class="metric-grid">
+            <div class="metric-chip">
+              <span class="metric-label">Sentetik Hasta</span>
+              <strong class="metric-value">1.000 hasta</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Toplam Randevu</span>
+              <strong class="metric-value">5.696 adet</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Kullanılabilir Kayıt</span>
+              <strong class="metric-value">4.066 kayıt</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Zaman Bazlı Ayrım</span>
+              <strong class="metric-value">3.231 eğitim / 814 test / 21 gap</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Seçilen Model (İç Doğrulama AP)</span>
+              <strong class="metric-value">LogisticRegression: 0.321824 (RF: 0.311616)</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Özellik Sayısı &amp; Şema</span>
+              <strong class="metric-value">14 özellik · Şema v1.2 (user_version=102)</strong>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card caveat-card">
+            <h3>Teknik Uyarılar ve Sınırlar</h3>
+            <ul class="bullet-list">
+            <li>Bu ekran kilitli rapor dosyalarından okuma yapar (reports/veri_uretimi.json, reports/egitim.json); canlı arayüzde yeniden eğitim butonu yoktur.</li>
+            <li>Veri seti tamamen sentetiktir (1.000 hasta, 12 ay, tohum 42, veri anı 2026-11-06 09:00:00).</li>
+            <li>IPTAL, BEKLIYOR, çifte randevular ve 24 saat önce oluşturulmamış kayıtlar eğitim kümesi dışında bırakılmıştır.</li>
+            </ul>
+          </section>
+          <section class="card forbidden-card">
+            <h3>Söylenmemesi Gereken İddialar</h3>
+            <ul class="bullet-list">
+            <li>Gerçek MHRS veya gerçek hasta verisi kullanıldığı iddia edilmemeli.</li>
+            <li>Ekranda canlı olarak modelin yeniden eğitildiği söylenmemeli.</li>
+            <li>İç doğrulama AP değerleri (0.321824) final test sonucu gibi sunulmamalı.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="card checklist-card" data-checklist-group="atakan">
+          <div class="card-head">
+            <h3>Sunum Öncesi Kontrol Listesi (Atakan Mergen)</h3>
+            <button type="button" class="btn btn-ghost btn-sm no-print" data-reset-checks="atakan">Sıfırla</button>
+          </div>
+          <ul class="checklist">
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="atakan-1" />
+                <span>Sunum Modu açık veya &#x27;1. Veri &amp; Eğitim (Atakan)&#x27; sekmesi hazır.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="atakan-2" />
+                <span>1.000 / 5.696 / 4.066 sayıları ve 3.231 / 814 / 21 ayrımı vurgulandı.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="atakan-3" />
+                <span>LogisticRegression AP (0.321824) &gt; RandomForest AP (0.311616) açıklandı.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="atakan-4" />
+                <span>14 özellik ve yeniden eğitim yapılmadığı net biçimde belirtildi.</span>
+              </label>
+            </li>
+          </ul>
+        </section>
+      </article>
+<hr class="flow-divider" />
+      <article class="presenter-article" id="section-zeynep">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="step-pill">Bölüm 2 / 5 · ~1 dakika</span>
+            <span class="badge badge-synthetic">Bağımsız Sentetik Demo</span>
+          </div>
+          <h2>Bölüm 2 — Hasta Risk Tahmini</h2>
+          <p class="presenter-line">
+            <strong>Sunan:</strong> Zeynep Berra Ürün
+            <span class="dot-sep">·</span>
+            <span>Sekme: <code>2. Risk Tahmini (Zeynep)</code></span>
+          </p>
+          <a class="btn btn-secondary btn-sm no-print" href="./zeynep.html">Tekil Sunucu Sayfasını Aç →</a>
+        </div>
+        <section class="card highlight-cue" aria-label="Konuşmacı notları">
+          <h3>Konuşmacı Notları (ui/presentation.py)</h3>
+          <p class="cue-text">Vurgulanacak değerler: #9021 → %87.67 (yuksek) · #9010 → %54.35 (orta) · #9001 → %24.04 (dusuk) · #9030 → null (Bilinmiyor risk sıfır risk değildir).</p>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h3>Bu Bölüm Ne Gösterir?</h3>
+            <p>Farklı sentetik demo hastaları seçerek mevcut LogisticRegression modelinin gerçek No-Show olasılığını ve 24 saat kuralındaki bilinmeyen risk (null) davranışını göstermek.</p>
+            <div class="inline-callout">
+              <strong>Veri Kapsamı:</strong>
+              <span class="badge badge-synthetic">Bağımsız Sentetik Demo</span>
+            </div>
+          </section>
+          <section class="card">
+            <h3>Uygulamada Hangi Ekran / Sekme Açılır?</h3>
+            <dl class="nav-dl">
+              <dt>Uygulama Girişi</dt>
+              <dd><code>http://127.0.0.1:8502 (ui/streamlit_app.py)</code></dd>
+              <dt>Sunum Modu (Önerilen)</dt>
+              <dd>Sunum Modu → &#x27;Sonraki Bölüm →&#x27; veya üst seçicide &#x27;2/5 · 2. Risk Tahmini (Zeynep)&#x27;.</dd>
+              <dt>Normal Mod Yolu</dt>
+              <dd>Ana sekme &#x27;Teknik Sunum / Geliştirici Paneli&#x27; → Alt sekme &#x27;2. Risk Tahmini (Zeynep)&#x27;.</dd>
+            </dl>
+          </section>
+        </div>
+        <section class="card schematic-card"
+          aria-label="Şematik Arayüz Diyagramı — Bölüm 2 (ui/streamlit_app.py)">
+          <div class="card-head">
+            <h2>Şematik Arayüz Diyagramı — Bölüm 2 (ui/streamlit_app.py)</h2>
+            <span class="schematic-tag">Şematik Diyagram · Ekran Görüntüsü Değildir</span>
+          </div>
+          <p class="muted-note">
+            Bu diyagram gerçek uygulama ekran görüntüsü değildir;
+            <code>ui/streamlit_app.py</code> içindeki gerçek sekme
+            ve kontrol yerleşiminin sunum provası için şematik özetidir.
+          </p>
+          <div class="wireframe">
+            <div class="wire-topbar">
+              <span>MHRS Akıllı Otomasyon — Modül 3 (127.0.0.1:8502)</span>
+              <span class="wire-tab">Teknik Sunum / Geliştirici Paneli → 2. Risk Tahmini (Zeynep)</span>
+            </div>
+            <div class="wire-grid">
+            <div class="wire-block">
+              <span class="wire-step">1</span>
+              <div>
+                <strong>Buton: Sentetik Vakaları Yükle</strong>
+                <p>GET /api/v1/demo/cases ile 5 bağımsız sentetik vaka gelir</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">2</span>
+              <div>
+                <strong>Seçici + Buton: Tahmini Getir</strong>
+                <p>case-9021-yuksek-bonus · case-9010-orta · case-9001-dusuk · case-9030-bilinmiyor</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">3</span>
+              <div>
+                <strong>API Tahmin Kartları</strong>
+                <p>Olasılık (%) · API Risk Etiketi · Model Sürümü · 24 Saat Kesimi</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">4</span>
+              <div>
+                <strong>Ek Görünüm — Kaynak SQLite (#5512)</strong>
+                <p>GET /api/v1/appointments/5512/risk → risk_unknown / null</p>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h3>Yapılacak İşlem Sırası</h3>
+            <p class="summary-lead"><strong>Özet (Kanonik):</strong> Önce &#x27;Sentetik Vakaları Yükle&#x27; butonuna basın, listeden bir hasta seçin ve &#x27;Tahmini Getir&#x27; ile gerçek API tahminini alın.</p>
+            <ol class="action-list">
+            <li>Önce &#x27;Sentetik Vakaları Yükle&#x27; butonuna basarak `GET /api/v1/demo/cases` listesini yükleyin.</li>
+            <li>Açılan &#x27;Sentetik Demo Hastası / Randevu Seçin&#x27; listesinden yüksek riskli `case-9021-yuksek-bonus` (#9021) vakasını seçip &#x27;Tahmini Getir&#x27; butonuna basın.</li>
+            <li>Karşılaştırma için düşük riskli `case-9001-dusuk` (#9001) ve orta riskli `case-9010-orta` (#9010) vakalarını gösterin.</li>
+            <li>Son olarak `case-9030-bilinmiyor` (#9030) vakasını seçip &#x27;Tahmini Getir&#x27; ile `probability=null` (Bilinmiyor) davranışını açıklayın.</li>
+            <li>İsteğe bağlı olarak &#x27;Ek Görünüm — Kaynak SQLite Bilinmeyen Risk Örneği (#5512)&#x27; kutusunu açıp 24 saat kesim kuralını gerçek kaynak DB üzerinden de gösterin.</li>
+            </ol>
+          </section>
+          <section class="card">
+            <h3>Beklenen Çıktı</h3>
+            <p class="expected-box">Yüksek riskli #9021 vakasında %87.67 (yuksek), #9001 vakasında %24.04 (dusuk) ve #9030 vakasında probability=null (Bilinmiyor) doğrudan API yanıtından gösterilir.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kaynak / Yöntem</th>
+                    <th>Uç Nokta veya Dosya</th>
+                    <th>Rolü</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/demo/cases</code></td>
+                <td>5 seçilebilir sentetik demo vakası</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/demo/cases/{case_id}</code></td>
+                <td>Seçili vakanın gerçek model tahmini</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/appointments/{id}/risk</code></td>
+                <td>Kaynak SQLite #5512 için 24 saat kuralı (ek görünüm)</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <section class="card">
+          <h3>Vurgulanacak Önemli Değerler</h3>
+          <div class="metric-grid">
+            <div class="metric-chip">
+              <span class="metric-label">#9021 (case-9021-yuksek-bonus)</span>
+              <strong class="metric-value">%87.67 · yuksek</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">#9010 (case-9010-orta)</span>
+              <strong class="metric-value">%54.35 · orta</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">#9001 (case-9001-dusuk)</span>
+              <strong class="metric-value">%24.04 · dusuk</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">#9030 (case-9030-bilinmiyor)</span>
+              <strong class="metric-value">probability = null (Bilinmiyor)</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Demo Risk Bantları</span>
+              <strong class="metric-value">&lt; 0.30 düşük · 0.30–0.65 orta · &gt;= 0.65 yüksek</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Kaynak DB Örneği (#5512)</span>
+              <strong class="metric-value">status = risk_unknown, probability = null</strong>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card caveat-card">
+            <h3>Teknik Uyarılar ve Sınırlar</h3>
+            <ul class="bullet-list">
+            <li>Demo vakaları (`independent-cases-v1`) bağımsız sentetik girdilerdir; gerçek hasta kaydı değildir ve eğitim/test kohortundan kopyalanmaz.</li>
+            <li>`probability = null` (Bilinmiyor) sonucu asla `%0` veya &#x27;düşük risk&#x27; demek değildir; 24 saatlik özellik kesimi sağlanmadığı için tahmin üretilmediğini belirtir.</li>
+            <li>Arayüz risk etiketini kendisi hesaplamaz; `dusuk / orta / yuksek` etiketi doğrudan FastAPI yanıtından gösterilir.</li>
+            </ul>
+          </section>
+          <section class="card forbidden-card">
+            <h3>Söylenmemesi Gereken İddialar</h3>
+            <ul class="bullet-list">
+            <li>`null` olasılık için &#x27;risk sıfır&#x27; veya &#x27;hasta kesin gelir&#x27; denmemeli.</li>
+            <li>Demo vakalarındaki olasılıkların sabit/elle yazıldığı söylenmemeli (mevcut LogisticRegression pipeline&#x27;ı çalıştırılır).</li>
+            <li>0.30 / 0.65 demo risk bantlarının klinik doğrulamalı karar eşiği olduğu iddia edilmemeli.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="card checklist-card" data-checklist-group="zeynep">
+          <div class="card-head">
+            <h3>Sunum Öncesi Kontrol Listesi (Zeynep Berra Ürün)</h3>
+            <button type="button" class="btn btn-ghost btn-sm no-print" data-reset-checks="zeynep">Sıfırla</button>
+          </div>
+          <ul class="checklist">
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="zeynep-1" />
+                <span>&#x27;Sentetik Vakaları Yükle&#x27; butonu ile 5 vaka listelendi.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="zeynep-2" />
+                <span>#9021 (%87.67), #9010 (%54.35) ve #9001 (%24.04) gösterildi.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="zeynep-3" />
+                <span>#9030 vakasında `probability = null` (Bilinmiyor ≠ sıfır risk) vurgulandı.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="zeynep-4" />
+                <span>Bağımsız sentetik demo olduğu ve gerçek hasta verisi olmadığı belirtildi.</span>
+              </label>
+            </li>
+          </ul>
+        </section>
+      </article>
+<hr class="flow-divider" />
+      <article class="presenter-article" id="section-duru">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="step-pill">Bölüm 3 / 5 · ~1 dakika</span>
+            <span class="badge badge-live">Canlı HTTP API</span>
+          </div>
+          <h2>Bölüm 3 — Streamlit / FastAPI Entegrasyonu</h2>
+          <p class="presenter-line">
+            <strong>Sunan:</strong> Duru Rençber
+            <span class="dot-sep">·</span>
+            <span>Sekme: <code>3. API Entegrasyonu (Duru)</code></span>
+          </p>
+          <a class="btn btn-secondary btn-sm no-print" href="./duru.html">Tekil Sunucu Sayfasını Aç →</a>
+        </div>
+        <section class="card highlight-cue" aria-label="Konuşmacı notları">
+          <h3>Konuşmacı Notları (ui/presentation.py)</h3>
+          <p class="cue-text">Vurgulanacak nokta: Streamlit içinde model/SQLite yoktur; tüm hesaplar api_client.py üzerinden FastAPI&#x27;ye HTTP isteği ile gider ve gerçek JSON yanıtı döner.</p>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h3>Bu Bölüm Ne Gösterir?</h3>
+            <p>Streamlit arayüzünün kendi başına tahmin üretmediğini, tüm verileri HTTP üzerinden FastAPI servisinden aldığını canlı istek/yanıt akışıyla kanıtlamak.</p>
+            <div class="inline-callout">
+              <strong>Veri Kapsamı:</strong>
+              <span class="badge badge-live">Canlı HTTP API</span>
+            </div>
+          </section>
+          <section class="card">
+            <h3>Uygulamada Hangi Ekran / Sekme Açılır?</h3>
+            <dl class="nav-dl">
+              <dt>Uygulama Girişi</dt>
+              <dd><code>http://127.0.0.1:8502 (ui/streamlit_app.py)</code></dd>
+              <dt>Sunum Modu (Önerilen)</dt>
+              <dd>Sunum Modu → &#x27;Sonraki Bölüm →&#x27; veya üst seçicide &#x27;3/5 · 3. API Entegrasyonu (Duru)&#x27;.</dd>
+              <dt>Normal Mod Yolu</dt>
+              <dd>Ana sekme &#x27;Teknik Sunum / Geliştirici Paneli&#x27; → Alt sekme &#x27;3. API Entegrasyonu (Duru)&#x27;.</dd>
+            </dl>
+          </section>
+        </div>
+        <section class="card schematic-card"
+          aria-label="Şematik Arayüz Diyagramı — Bölüm 3 (ui/streamlit_app.py)">
+          <div class="card-head">
+            <h2>Şematik Arayüz Diyagramı — Bölüm 3 (ui/streamlit_app.py)</h2>
+            <span class="schematic-tag">Şematik Diyagram · Ekran Görüntüsü Değildir</span>
+          </div>
+          <p class="muted-note">
+            Bu diyagram gerçek uygulama ekran görüntüsü değildir;
+            <code>ui/streamlit_app.py</code> içindeki gerçek sekme
+            ve kontrol yerleşiminin sunum provası için şematik özetidir.
+          </p>
+          <div class="wireframe">
+            <div class="wire-topbar">
+              <span>MHRS Akıllı Otomasyon — Modül 3 (127.0.0.1:8502)</span>
+              <span class="wire-tab">Teknik Sunum / Geliştirici Paneli → 3. API Entegrasyonu (Duru)</span>
+            </div>
+            <div class="wire-grid">
+            <div class="wire-block">
+              <span class="wire-step">1</span>
+              <div>
+                <strong>API Sağlık ve Model Özeti</strong>
+                <p>GET /health + GET /api/v1/model/info canlı durum kartları</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">2</span>
+              <div>
+                <strong>Seçici + Buton: Canlı HTTP İsteği Gönder</strong>
+                <p>GET /api/v1/demo/cases/case-9021-yuksek-bonus tetiklenir</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">3</span>
+              <div>
+                <strong>Mimari Veri Akışı Şeridi + 4 Ölçüm Kartı</strong>
+                <p>HTTP 200 · Ölçülen ms · Dönen Olasılık · API Risk Etiketi</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">4</span>
+              <div>
+                <strong>İki Sütunlu JSON Önizleme + Endpoint Kataloğu</strong>
+                <p>Sol: Gönderilen HTTP İsteği · Sağ: FastAPI JSON Yanıtı</p>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h3>Yapılacak İşlem Sırası</h3>
+            <p class="summary-lead"><strong>Özet (Kanonik):</strong> API sağlık durumunu inceleyin, bir demo vaka seçin ve &#x27;Canlı HTTP İsteği Gönder&#x27; butonuna basarak gerçek uçtan uca iletişimi tetikleyin.</p>
+            <ol class="action-list">
+            <li>Üstteki Genel Bakış alanında canlı `/health` ve `/api/v1/model/info` durum kartlarını (sistem zamanı, sabit veri anı, model yüklü/DB hazır bilgisi) gösterin.</li>
+            <li>Alt bölümdeki &#x27;Canlı HTTP İstek / Yanıt İletişim Kanıtı&#x27; alanında &#x27;Test Edilecek Demo Vakası&#x27; seçicisini (varsayılan: `case-9021-yuksek-bonus`) kontrol edin.</li>
+            <li>&#x27;Canlı HTTP İsteği Gönder&#x27; butonuna basarak gerçek `GET /api/v1/demo/cases/{case_id}` çağrısını tetikleyin.</li>
+            <li>Mimari akış şeridini (Streamlit UI → ui/api_client.py → HTTP GET → FastAPI → Model / Prediction → HTTP JSON Yanıtı → Streamlit), HTTP 200 kodunu, ölçülen yanıt süresini (ms) ve sol/sağ istek-yanıt JSON önizlemelerini gösterin.</li>
+            <li>İsteğe bağlı olarak &#x27;Kullanılan Demo FastAPI Endpoint Kataloğu&#x27; açılır kutusunu açıp 9 uç noktayı özetleyin.</li>
+            </ol>
+          </section>
+          <section class="card">
+            <h3>Beklenen Çıktı</h3>
+            <p class="expected-box">HTTP 200 durum kodu, ölçülen yanıt süresi (ms), mimari veri akışı diyagramı ve gerçek istek/yanıt JSON önizlemesi görünür.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kaynak / Yöntem</th>
+                    <th>Uç Nokta veya Dosya</th>
+                    <th>Rolü</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/health</code></td>
+                <td>Canlılık, model/DB durumu, sistem ve veri zamanı</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/model/info</code></td>
+                <td>Model sürümü, 14 özellik, risk bantları</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/demo/cases/{case_id}</code></td>
+                <td>Canlı HTTP istek/yanıt ve süre (ms) kanıtı</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <section class="card">
+          <h3>Vurgulanacak Önemli Değerler</h3>
+          <div class="metric-grid">
+            <div class="metric-chip">
+              <span class="metric-label">Mimari Zincir</span>
+              <strong class="metric-value">Streamlit → ui/api_client.py → HTTP GET → FastAPI → Model → JSON</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Beklenen HTTP Durumu</span>
+              <strong class="metric-value">HTTP 200 OK</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Ölçülen Yanıt Süresi</span>
+              <strong class="metric-value">Canlı ortamda gerçek ölçüm (ms)</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Katalogdaki Uç Nokta</span>
+              <strong class="metric-value">9 FastAPI uç noktası</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Ayrım Kuralı</span>
+              <strong class="metric-value">Streamlit içinde model yükleme / SQLite erişimi yok</strong>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card caveat-card">
+            <h3>Teknik Uyarılar ve Sınırlar</h3>
+            <ul class="bullet-list">
+            <li>Bu statik prova sitesi canlı API çağrısı yapmaz; HTTP 200 ve yanıt süresi (ms) gerçek sunum sırasında çalışan FastAPI/Streamlit ortamında canlı ölçülür.</li>
+            <li>`/health` yanıtındaki `system_time` bilgisayar saatidir, `data_snapshot_time` ise sabit sentetik veri anıdır (2026-11-06T09:00:00+03:00).</li>
+            <li>Docker içinde Streamlit, FastAPI&#x27;ye iç DNS üzerinden `http://mhrs-module3-api:8000` adresinden bağlanır; yerel host üzerinde Swagger `http://127.0.0.1:8000/docs` adresindedir.</li>
+            </ul>
+          </section>
+          <section class="card forbidden-card">
+            <h3>Söylenmemesi Gereken İddialar</h3>
+            <ul class="bullet-list">
+            <li>Streamlit arayüzünün doğrudan veritabanına bağlandığı veya modeli belleğe yüklediği söylenmemeli.</li>
+            <li>Canlı ölçüm yapmadan sabit bir milisaniye (ms) değeri varmış gibi sunulmamalı.</li>
+            <li>Kimlik doğrulama veya dış internete açık üretim API&#x27;si olduğu iddia edilmemeli (yalnız 127.0.0.1 yerel demo).</li>
+            </ul>
+          </section>
+        </div>
+        <section class="card checklist-card" data-checklist-group="duru">
+          <div class="card-head">
+            <h3>Sunum Öncesi Kontrol Listesi (Duru Rençber)</h3>
+            <button type="button" class="btn btn-ghost btn-sm no-print" data-reset-checks="duru">Sıfırla</button>
+          </div>
+          <ul class="checklist">
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="duru-1" />
+                <span>Canlı `/health` ve `/api/v1/model/info` kartları gösterildi.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="duru-2" />
+                <span>&#x27;Canlı HTTP İsteği Gönder&#x27; butonuyla gerçek HTTP 200 yanıtı alındı.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="duru-3" />
+                <span>Ölçülen yanıt süresi (ms) ve ham istek/yanıt JSON blokları gösterildi.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="duru-4" />
+                <span>Streamlit içinde model/SQLite olmadığı açıkça vurgulandı.</span>
+              </label>
+            </li>
+          </ul>
+        </section>
+      </article>
+<hr class="flow-divider" />
+      <article class="presenter-article" id="section-ebrar">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="step-pill">Bölüm 4 / 5 · ~1 dakika</span>
+            <span class="badge badge-simulation">Deneysel Simülasyon</span>
+          </div>
+          <h2>Bölüm 4 — Deneysel Yedek Kontenjan</h2>
+          <p class="presenter-line">
+            <strong>Sunan:</strong> Ebrar Yapıcı
+            <span class="dot-sep">·</span>
+            <span>Sekme: <code>4. Yedek Kontenjan (Ebrar)</code></span>
+          </p>
+          <a class="btn btn-secondary btn-sm no-print" href="./ebrar.html">Tekil Sunucu Sayfasını Aç →</a>
+        </div>
+        <section class="card highlight-cue" aria-label="Konuşmacı notları">
+          <h3>Konuşmacı Notları (ui/presentation.py)</h3>
+          <p class="cue-text">Vurgulanacak nokta: Boş slota değil mevcut saatle aynı aralığa önerilen deneysel yedek taslağıdır; simulation_only=true, requires_human_approval=true, automatically_approved=false.</p>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h3>Bu Bölüm Ne Gösterir?</h3>
+            <p>No-Show olasılığı %70&#x27;in üzerine çıktığında (probability &gt; 0.70) çakışma kontrollerinden geçen aday için insan onayına tabi deneysel yedek kontenjan taslağının nasıl üretildiğini göstermek.</p>
+            <div class="inline-callout">
+              <strong>Veri Kapsamı:</strong>
+              <span class="badge badge-simulation">Deneysel Simülasyon</span>
+            </div>
+          </section>
+          <section class="card">
+            <h3>Uygulamada Hangi Ekran / Sekme Açılır?</h3>
+            <dl class="nav-dl">
+              <dt>Uygulama Girişi</dt>
+              <dd><code>http://127.0.0.1:8502 (ui/streamlit_app.py)</code></dd>
+              <dt>Sunum Modu (Önerilen)</dt>
+              <dd>Sunum Modu → &#x27;Sonraki Bölüm →&#x27; veya üst seçicide &#x27;4/5 · 4. Yedek Kontenjan (Ebrar)&#x27;.</dd>
+              <dt>Normal Mod Yolu</dt>
+              <dd>Ana sekme &#x27;Teknik Sunum / Geliştirici Paneli&#x27; → Alt sekme &#x27;4. Yedek Kontenjan (Ebrar)&#x27;.</dd>
+            </dl>
+          </section>
+        </div>
+        <section class="card schematic-card"
+          aria-label="Şematik Arayüz Diyagramı — Bölüm 4 (ui/streamlit_app.py)">
+          <div class="card-head">
+            <h2>Şematik Arayüz Diyagramı — Bölüm 4 (ui/streamlit_app.py)</h2>
+            <span class="schematic-tag">Şematik Diyagram · Ekran Görüntüsü Değildir</span>
+          </div>
+          <p class="muted-note">
+            Bu diyagram gerçek uygulama ekran görüntüsü değildir;
+            <code>ui/streamlit_app.py</code> içindeki gerçek sekme
+            ve kontrol yerleşiminin sunum provası için şematik özetidir.
+          </p>
+          <div class="wireframe">
+            <div class="wire-topbar">
+              <span>MHRS Akıllı Otomasyon — Modül 3 (127.0.0.1:8502)</span>
+              <span class="wire-tab">Teknik Sunum / Geliştirici Paneli → 4. Yedek Kontenjan (Ebrar)</span>
+            </div>
+            <div class="wire-grid">
+            <div class="wire-block">
+              <span class="wire-step">1</span>
+              <div>
+                <strong>Kural Kutusu + Yedek Senaryolarını Yükle</strong>
+                <p>BONUS_BACKUP_THRESHOLD = 0.70 (kesin koşul: probability &gt; 0.70)</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">2</span>
+              <div>
+                <strong>Vaka Seçici + Yedek Kuralını Değerlendir</strong>
+                <p>case-9021-yuksek-bonus (%87.67) → EŞİK AŞILDI</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">3</span>
+              <div>
+                <strong>Aday Çakışma Karşılaştırması</strong>
+                <p>YEDEK-9051 (HASTA_CAKISMASI red) · YEDEK-9050 (09:00–09:15 taslak)</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">4</span>
+              <div>
+                <strong>Güvenlik Bayrakları + A/B/C Simülasyon</strong>
+                <p>İnsan onayı zorunlu · Otomatik onay yok · POST /simulations/compare</p>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h3>Yapılacak İşlem Sırası</h3>
+            <p class="summary-lead"><strong>Özet (Kanonik):</strong> &#x27;Yedek Senaryolarını Yükle&#x27; ardından &#x27;case-9021-yuksek-bonus&#x27; vakasını seçip &#x27;Yedek Kuralını Değerlendir&#x27; butonuna basın.</p>
+            <ol class="action-list">
+            <li>Vaka listesi henüz yüklenmediyse &#x27;Yedek Senaryolarını Yükle&#x27; butonuna basın (`GET /api/v1/demo/cases`).</li>
+            <li>Seçicide `case-9021-yuksek-bonus` (#9021) vakasının seçili olduğunu doğrulayın ve &#x27;Yedek Kuralını Değerlendir&#x27; butonuna basın.</li>
+            <li>%87.67 &gt; %70 (kesin koşul: `probability &gt; 0.70`) kuralının tetiklendiğini gösterin.</li>
+            <li>Yan yana aday çakışma denetimini açıklayın: `YEDEK-9051` adayı `HASTA_CAKISMASI` nedeniyle reddedilir; `YEDEK-9050` adayı için `09:00–09:15` aralığında `YEDEK_SIMULASYON` taslağı oluşturulur.</li>
+            <li>İsteğe bağlı olarak &#x27;Eşik Sınır Davranışları (Kesin Kural: probability &gt; 0.70)&#x27; ve &#x27;Ek Görünüm — A/B/C Monte Carlo Strateji Simülasyonu&#x27; açılır kutularını özetleyin.</li>
+            </ol>
+          </section>
+          <section class="card">
+            <h3>Beklenen Çıktı</h3>
+            <p class="expected-box">%87.67 &gt; %70 koşulu sağlanır; YEDEK-9051 HASTA_CAKISMASI ile reddedilir, YEDEK-9050 için 09:00–09:15 aralığında YEDEK_SIMULASYON taslağı üretilir (otomatik onay yok).</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kaynak / Yöntem</th>
+                    <th>Uç Nokta veya Dosya</th>
+                    <th>Rolü</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/demo/cases</code></td>
+                <td>Yedek senaryo listesi</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/demo/cases/{case_id}</code></td>
+                <td>%70 yedek kuralı ve aday çakışma değerlendirmesi</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">POST</span></td>
+                <td><code>/api/v1/simulations/compare</code></td>
+                <td>A/B/C Monte Carlo strateji karşılaştırması (ek görünüm)</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <section class="card">
+          <h3>Vurgulanacak Önemli Değerler</h3>
+          <div class="metric-grid">
+            <div class="metric-chip">
+              <span class="metric-label">Kesin Yedek Eşiği</span>
+              <strong class="metric-value">probability &gt; 0.70 (0.7000 tetiklenmez, 0.7001 tetiklenir)</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Örnek Yüksek Risk (#9021)</span>
+              <strong class="metric-value">%87.67 &gt; %70 → Eşik aşıldı</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Reddedilen Aday</span>
+              <strong class="metric-value">YEDEK-9051 → HASTA_CAKISMASI</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Önerilen Yedek Taslağı</span>
+              <strong class="metric-value">YEDEK-9050 · 09:00–09:15 · YEDEK_SIMULASYON</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Güvenlik Bayrakları</span>
+              <strong class="metric-value">simulation_only=true · requires_human_approval=true · automatically_approved=false</strong>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card caveat-card">
+            <h3>Teknik Uyarılar ve Sınırlar</h3>
+            <ul class="bullet-list">
+            <li>Yedek önerisi boş bir slota değil, yüksek riskli mevcut randevuyla aynı saat aralığına (`09:00–09:15`) önerilen deneysel bir yedek taslağıdır.</li>
+            <li>`0.70` yedek kuralı; `0.30 / 0.65` demo risk bantlarından ve `0.19` değerlendirme eşiğinden tamamen bağımsızdır.</li>
+            <li>Üretilen çıktı hiçbir zaman otomatik onaylanmaz ve veritabanına yazılmaz; mutlaka insan onayı gerektirir.</li>
+            </ul>
+          </section>
+          <section class="card forbidden-card">
+            <h3>Söylenmemesi Gereken İddialar</h3>
+            <ul class="bullet-list">
+            <li>Sistemin otomatik çifte randevu (overbooking) onayladığı veya DB&#x27;ye kayıt yazdığı söylenmemeli.</li>
+            <li>%70 eşiğinde (`0.7000`) kuralın tetiklendiği iddia edilmemeli (kesin eşitsizlik `&gt;` uygulanır).</li>
+            <li>Monte Carlo A/B/C simülasyonunun gerçek hastane klinik başarısı kanıtladığı iddia edilmemeli.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="card checklist-card" data-checklist-group="ebrar">
+          <div class="card-head">
+            <h3>Sunum Öncesi Kontrol Listesi (Ebrar Yapıcı)</h3>
+            <button type="button" class="btn btn-ghost btn-sm no-print" data-reset-checks="ebrar">Sıfırla</button>
+          </div>
+          <ul class="checklist">
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="ebrar-1" />
+                <span>`case-9021-yuksek-bonus` (%87.67 &gt; %70) değerlendirildi.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="ebrar-2" />
+                <span>YEDEK-9051 (`HASTA_CAKISMASI`) vs YEDEK-9050 (`09:00–09:15`) farkı gösterildi.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="ebrar-3" />
+                <span>`simulation_only=true`, `requires_human_approval=true`, `automatically_approved=false` vurgulandı.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="ebrar-4" />
+                <span>Boş slot değil mevcut saat aralığı için deneysel yedek taslağı olduğu belirtildi.</span>
+              </label>
+            </li>
+          </ul>
+        </section>
+      </article>
+<hr class="flow-divider" />
+      <article class="presenter-article" id="section-bedirhan">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="step-pill">Bölüm 5 / 5 · ~1 dakika</span>
+            <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+          </div>
+          <h2>Bölüm 5 — Model Performansı</h2>
+          <p class="presenter-line">
+            <strong>Sunan:</strong> Bedirhan Çetin
+            <span class="dot-sep">·</span>
+            <span>Sekme: <code>5. Performans (Bedirhan)</code></span>
+          </p>
+          <a class="btn btn-secondary btn-sm no-print" href="./bedirhan.html">Tekil Sunucu Sayfasını Aç →</a>
+        </div>
+        <section class="card highlight-cue" aria-label="Konuşmacı notları">
+          <h3>Konuşmacı Notları (ui/presentation.py)</h3>
+          <p class="cue-text">Vurgulanacak nokta: Accuracy/F1/Precision/Recall 0.19 eşiğinde; ROC-AUC (0.7009), AP (0.3385) ve Brier (0.1315) eşikten bağımsızdır. 0.19 operasyonel veya klinik karar eşiği değildir.</p>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h3>Bu Bölüm Ne Gösterir?</h3>
+            <p>Kilitli test kümesindeki (n=814) Accuracy (%77.15), F1-Score (%40.76), Confusion Matrix ve eşikten bağımsız olasılık metriklerini model sürümü karşılaştırmasıyla birlikte sunmak.</p>
+            <div class="inline-callout">
+              <strong>Veri Kapsamı:</strong>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </div>
+          </section>
+          <section class="card">
+            <h3>Uygulamada Hangi Ekran / Sekme Açılır?</h3>
+            <dl class="nav-dl">
+              <dt>Uygulama Girişi</dt>
+              <dd><code>http://127.0.0.1:8502 (ui/streamlit_app.py)</code></dd>
+              <dt>Sunum Modu (Önerilen)</dt>
+              <dd>Sunum Modu → &#x27;Sonraki Bölüm →&#x27; veya üst seçicide &#x27;5/5 · 5. Performans (Bedirhan)&#x27;.</dd>
+              <dt>Normal Mod Yolu</dt>
+              <dd>Ana sekme &#x27;Teknik Sunum / Geliştirici Paneli&#x27; → Alt sekme &#x27;5. Performans (Bedirhan)&#x27;.</dd>
+            </dl>
+          </section>
+        </div>
+        <section class="card schematic-card"
+          aria-label="Şematik Arayüz Diyagramı — Bölüm 5 (ui/streamlit_app.py)">
+          <div class="card-head">
+            <h2>Şematik Arayüz Diyagramı — Bölüm 5 (ui/streamlit_app.py)</h2>
+            <span class="schematic-tag">Şematik Diyagram · Ekran Görüntüsü Değildir</span>
+          </div>
+          <p class="muted-note">
+            Bu diyagram gerçek uygulama ekran görüntüsü değildir;
+            <code>ui/streamlit_app.py</code> içindeki gerçek sekme
+            ve kontrol yerleşiminin sunum provası için şematik özetidir.
+          </p>
+          <div class="wireframe">
+            <div class="wire-topbar">
+              <span>MHRS Akıllı Otomasyon — Modül 3 (127.0.0.1:8502)</span>
+              <span class="wire-tab">Teknik Sunum / Geliştirici Paneli → 5. Performans (Bedirhan)</span>
+            </div>
+            <div class="wire-grid">
+            <div class="wire-block">
+              <span class="wire-step">1</span>
+              <div>
+                <strong>Buton: Performans Raporunu Getir</strong>
+                <p>GET /api/v1/demo/model-performance çağrısı yapılır</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">2</span>
+              <div>
+                <strong>Model Sürümü Uyum Bandı</strong>
+                <p>Kilitli rapor sürümü ile aktif API model sürümü karşılaştırması</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">3</span>
+              <div>
+                <strong>Ana KPI Kartları + Confusion Matrix</strong>
+                <p>Accuracy %77.15 · F1 %40.76 · [[564, 111], [75, 64]] (n=814)</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">4</span>
+              <div>
+                <strong>Eşikten Bağımsız Metrikler + 0.19 Eşik Uyarısı</strong>
+                <p>ROC-AUC 0.7009 · AP 0.3385 · Brier 0.1315 (klinik eşik değildir)</p>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h3>Yapılacak İşlem Sırası</h3>
+            <p class="summary-lead"><strong>Özet (Kanonik):</strong> &#x27;Performans Raporunu Getir&#x27; butonuna basarak kilitli değerlendirme grafiklerini, eşik ayrımını ve sürüm uyarısını gösterin.</p>
+            <ol class="action-list">
+            <li>Sağ üstteki &#x27;Performans Raporunu Getir&#x27; butonuna basarak `GET /api/v1/demo/model-performance` yanıtını yükleyin.</li>
+            <li>Üstteki sürüm uyumu bildirimini gösterin (kilitli rapor model sürümü ile çalışan API model sürümü karşılaştırması).</li>
+            <li>Ana KPI kartlarında kilitli test kümesi (n = 814) sonuçlarını okuyun: Accuracy %77.15, F1-Score %40.76 (Precision %36.57, Recall %46.04).</li>
+            <li>Confusion Matrix değerlerini açıklayın: [[564, 111], [75, 64]] (TN=564, FP=111, FN=75, TP=64).</li>
+            <li>&#x27;Diğer Test Metrikleri (Eşikten Bağımsız Olasılık Ölçüleri)&#x27; açılır kutusunu açıp ROC-AUC (0.7009), AP (0.3385) ve Brier Score (0.1315) değerlerini gösterin.</li>
+            </ol>
+          </section>
+          <section class="card">
+            <h3>Beklenen Çıktı</h3>
+            <p class="expected-box">Accuracy %77.15 ve F1 %40.76 grafiği, [[564, 111], [75, 64]] matrisi, 0.19 eşik uyarısı ve rapor/API sürüm farkı görünür.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kaynak / Yöntem</th>
+                    <th>Uç Nokta veya Dosya</th>
+                    <th>Rolü</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/demo/model-performance</code></td>
+                <td>Kilitli değerlendirme raporlarından Accuracy/F1 ve sürüm uyumu</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">Kilitli Dosya</span></td>
+                <td><code>reports/degerlendirme/nihai_sonuc.json</code></td>
+                <td>Kilitli final test metrikleri ve politika kilidi</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <section class="card">
+          <h3>Vurgulanacak Önemli Değerler</h3>
+          <div class="metric-grid">
+            <div class="metric-chip">
+              <span class="metric-label">Kilitli Test Kümesi</span>
+              <strong class="metric-value">n = 814 randevu</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Accuracy (Eşik: 0.19)</span>
+              <strong class="metric-value">%77.15</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">F1-Score (Eşik: 0.19)</span>
+              <strong class="metric-value">%40.76</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Precision / Recall (0.19)</span>
+              <strong class="metric-value">%36.57 / %46.04</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Confusion Matrix [[TN, FP], [FN, TP]]</span>
+              <strong class="metric-value">[[564, 111], [75, 64]]</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Eşikten Bağımsız Metrikler</span>
+              <strong class="metric-value">ROC-AUC 0.7009 · AP 0.3385 · Brier 0.1315</strong>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card caveat-card">
+            <h3>Teknik Uyarılar ve Sınırlar</h3>
+            <ul class="bullet-list">
+            <li>Accuracy (%77.15), F1-Score (%40.76), Precision (%36.57) ve Recall (%46.04) değerleri doğrulama kümesinde F1 için seçilen `0.19` değerlendirme eşiğinde ölçülmüştür.</li>
+            <li>ROC-AUC (0.7009), Average Precision (0.3385) ve Brier Score (0.1315) eşikten bağımsız olasılık kalitesi metrikleridir.</li>
+            <li>Rapor model sürümü ile çalışan API model sürümü farklı platform/yeniden kurulumda ayrışabilir; arayüz bu farkı gizlemeden açık uyarı bandıyla gösterir.</li>
+            </ul>
+          </section>
+          <section class="card forbidden-card">
+            <h3>Söylenmemesi Gereken İddialar</h3>
+            <ul class="bullet-list">
+            <li>`0.19` değerlendirme eşiğinin operasyonel veya klinik karar eşiği olduğu söylenmemeli.</li>
+            <li>Metriklerin canlı sunum sırasında yeniden hesaplandığı veya yeni veri üzerinde test edildiği iddia edilmemeli.</li>
+            <li>Accuracy (%77.15) tek başına model başarısı olarak sunulmamalı (sınıf dengesizliği nedeniyle F1, AP ve Brier birlikte okunmalı).</li>
+            </ul>
+          </section>
+        </div>
+        <section class="card checklist-card" data-checklist-group="bedirhan">
+          <div class="card-head">
+            <h3>Sunum Öncesi Kontrol Listesi (Bedirhan Çetin)</h3>
+            <button type="button" class="btn btn-ghost btn-sm no-print" data-reset-checks="bedirhan">Sıfırla</button>
+          </div>
+          <ul class="checklist">
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="bedirhan-1" />
+                <span>&#x27;Performans Raporunu Getir&#x27; butonuyla kilitli test sonuçları yüklendi.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="bedirhan-2" />
+                <span>Accuracy %77.15, F1 %40.76 ve [[564, 111], [75, 64]] matrisi açıklandı.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="bedirhan-3" />
+                <span>0.19 eşiği ile eşikten bağımsız metrikler (ROC-AUC 0.7009, AP 0.3385, Brier 0.1315) ayrıştırıldı.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="bedirhan-4" />
+                <span>0.19 eşiğinin operasyonel/klinik karar eşiği olmadığı ve sürüm uyumu uyarısı vurgulandı.</span>
+              </label>
+            </li>
+          </ul>
+        </section>
+      </article>
+      <nav class="pager no-print" aria-label="Akış sonu gezinme">
+        <a class="btn btn-secondary" href="./index.html">← Genel Bakışa Dön</a>
+        <a class="btn btn-primary" href="./atakan.html">Bölüm 1 ile Yeniden Başla →</a>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>MHRS Modül 3 — Statik Sunum Prova Rehberi</strong>
+          <p>
+            Kanonik kaynak: <code>ui/presentation.py</code> · Gerçek UI:
+            <code>ui/streamlit_app.py</code> · Statik JSON:
+            <a href="./data/presentation.json">data/presentation.json</a>
+          </p>
+        </div>
+        <div class="footer-links no-print">
+          <button type="button" class="btn btn-secondary btn-sm" data-print-page>Sayfayı Yazdır / PDF</button>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/hzflora/mhrs-noshow-engine" target="_blank" rel="noopener noreferrer">GitHub Deposu</a>
+        </div>
+      </div>
+    </footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

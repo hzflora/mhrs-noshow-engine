@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Sentetik veri setinin büyüklüğünü, randevu durum dağılımını, zaman bazlı eğitim/test ayrımını ve LogisticRegression modelinin neden seçildiğini göstermek." />
+    <title>Bölüm 1 — Veri Seti ve Model Eğitimi (Atakan Mergen) — MHRS Modül 3</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-prev-href="./index.html" data-next-href="./zeynep.html">
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="disclaimer-bar" role="note">
+        <div class="container disclaimer-inner">
+          <span class="disclaimer-pill">STATİK PROVA REHBERİ</span>
+          <span>Canlı MHRS uygulaması değildir — Docker, FastAPI veya gerçek API isteği çalıştırmaz.</span>
+        </div>
+      </div>
+      <div class="brand-bar">
+        <div class="container brand-inner">
+          <a class="brand-title" href="./index.html">
+            <img src="./assets/favicon.svg" alt="" width="34" height="34" class="brand-icon" />
+            <span>
+              <strong>MHRS Modül 3</strong>
+              <small>5 Kişilik Sunum Prova Rehberi</small>
+            </span>
+          </a>
+          <button type="button" class="nav-toggle"
+            aria-expanded="false" aria-controls="primary-nav"
+            data-nav-toggle>Menü</button>
+          <nav id="primary-nav" class="primary-nav"
+            aria-label="Sunum bölümleri">
+          <a class="nav-link" href="./index.html">Genel Bakış</a>
+          <a class="nav-link is-active" href="./atakan.html" aria-current="page">1. Atakan</a>
+          <a class="nav-link" href="./zeynep.html">2. Zeynep</a>
+          <a class="nav-link" href="./duru.html">3. Duru</a>
+          <a class="nav-link" href="./ebrar.html">4. Ebrar</a>
+          <a class="nav-link" href="./bedirhan.html">5. Bedirhan</a>
+          <a class="nav-link" href="./full-flow.html">Tam Sunum Akışı</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="container main-content">
+      <section class="timeline-panel"
+        aria-label="Beş adımlı sunum zaman çizelgesi">
+        <div class="progress-header">
+          <span>Sunum İlerlemesi: <strong>Bölüm 1 / 5</strong></span>
+          <span>%20</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="5">
+          <div class="progress-fill" style="width: 20%;"></div>
+        </div>
+        <ol class="timeline-list">
+          <li class="timeline-item is-current">
+            <a href="./atakan.html" class="timeline-link">
+              <span class="timeline-step">1/5</span>
+              <span class="timeline-presenter">Atakan Mergen</span>
+              <span class="timeline-topic">1. Veri &amp; Eğitim (Atakan)</span>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./zeynep.html" class="timeline-link">
+              <span class="timeline-step">2/5</span>
+              <span class="timeline-presenter">Zeynep Berra Ürün</span>
+              <span class="timeline-topic">2. Risk Tahmini (Zeynep)</span>
+              <span class="badge badge-synthetic">Bağımsız Sentetik Demo</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./duru.html" class="timeline-link">
+              <span class="timeline-step">3/5</span>
+              <span class="timeline-presenter">Duru Rençber</span>
+              <span class="timeline-topic">3. API Entegrasyonu (Duru)</span>
+              <span class="badge badge-live">Canlı HTTP API</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./ebrar.html" class="timeline-link">
+              <span class="timeline-step">4/5</span>
+              <span class="timeline-presenter">Ebrar Yapıcı</span>
+              <span class="timeline-topic">4. Yedek Kontenjan (Ebrar)</span>
+              <span class="badge badge-simulation">Deneysel Simülasyon</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./bedirhan.html" class="timeline-link">
+              <span class="timeline-step">5/5</span>
+              <span class="timeline-presenter">Bedirhan Çetin</span>
+              <span class="timeline-topic">5. Performans (Bedirhan)</span>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <nav class="pager no-print" aria-label="Bölümler arası gezinme">
+        <a class="btn btn-secondary" href="./index.html">← Genel Bakış</a>
+        <a class="btn btn-ghost" href="./full-flow.html">Tam Sunum Akışı</a>
+        <a class="btn btn-primary" href="./zeynep.html">Sonraki: 2. Risk Tahmini (Zeynep) →</a>
+      </nav>
+      <article class="presenter-article" id="section-atakan">
+        <div class="hero-card">
+          <div class="hero-meta">
+            <span class="step-pill">Bölüm 1 / 5 · ~1 dakika</span>
+            <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+          </div>
+          <h1>Bölüm 1 — Veri Seti ve Model Eğitimi</h1>
+          <p class="presenter-line">
+            <strong>Sunan:</strong> Atakan Mergen
+            <span class="dot-sep">·</span>
+            <span>Sekme: <code>1. Veri &amp; Eğitim (Atakan)</code></span>
+          </p>
+        </div>
+        <section class="card highlight-cue" aria-label="Konuşmacı notları">
+          <h2>Konuşmacı Notları (ui/presentation.py)</h2>
+          <p class="cue-text">Vurgulanacak değerler: 1.000 hasta · 5.696 randevu · 4.066 aday · 3.231 eğitim / 814 test / 21 gap · LogisticRegression AP 0.321824 · 14 özellik (yeniden eğitim yapılmaz).</p>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h2>Bu Bölüm Ne Gösterir?</h2>
+            <p>Sentetik veri setinin büyüklüğünü, randevu durum dağılımını, zaman bazlı eğitim/test ayrımını ve LogisticRegression modelinin neden seçildiğini göstermek.</p>
+            <div class="inline-callout">
+              <strong>Veri Kapsamı:</strong>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </div>
+          </section>
+          <section class="card">
+            <h2>Uygulamada Hangi Ekran / Sekme Açılır?</h2>
+            <dl class="nav-dl">
+              <dt>Uygulama Girişi</dt>
+              <dd><code>http://127.0.0.1:8502 (ui/streamlit_app.py)</code></dd>
+              <dt>Sunum Modu (Önerilen)</dt>
+              <dd>Sol yan menü → &#x27;Sunum Modu (5 Dakikalık Akış)&#x27; anahtarını açın → Üst seçicide &#x27;1/5 · 1. Veri &amp; Eğitim (Atakan)&#x27; adımını açın.</dd>
+              <dt>Normal Mod Yolu</dt>
+              <dd>Ana sekme &#x27;Teknik Sunum / Geliştirici Paneli&#x27; → Alt sekme &#x27;1. Veri &amp; Eğitim (Atakan)&#x27;.</dd>
+            </dl>
+          </section>
+        </div>
+        <section class="card schematic-card"
+          aria-label="Şematik Arayüz Diyagramı — Bölüm 1 (ui/streamlit_app.py)">
+          <div class="card-head">
+            <h2>Şematik Arayüz Diyagramı — Bölüm 1 (ui/streamlit_app.py)</h2>
+            <span class="schematic-tag">Şematik Diyagram · Ekran Görüntüsü Değildir</span>
+          </div>
+          <p class="muted-note">
+            Bu diyagram gerçek uygulama ekran görüntüsü değildir;
+            <code>ui/streamlit_app.py</code> içindeki gerçek sekme
+            ve kontrol yerleşiminin sunum provası için şematik özetidir.
+          </p>
+          <div class="wireframe">
+            <div class="wire-topbar">
+              <span>MHRS Akıllı Otomasyon — Modül 3 (127.0.0.1:8502)</span>
+              <span class="wire-tab">Teknik Sunum / Geliştirici Paneli → 1. Veri &amp; Eğitim (Atakan)</span>
+            </div>
+            <div class="wire-grid">
+            <div class="wire-block">
+              <span class="wire-step">1</span>
+              <div>
+                <strong>Üç KPI Kartı</strong>
+                <p>1.000 hasta · 5.696 randevu · 4.066 kullanılabilir kayıt</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">2</span>
+              <div>
+                <strong>Sol Grafik — Randevu Durumu Dağılımı</strong>
+                <p>GELDI 3.936 · IPTAL 888 · GELMEDI 691 · BEKLIYOR 181</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">3</span>
+              <div>
+                <strong>Sağ Grafik — Model Karşılaştırması (AP)</strong>
+                <p>LogisticRegression 0.321824 &gt; RandomForest 0.311616</p>
+              </div>
+            </div>
+            <div class="wire-block">
+              <span class="wire-step">4</span>
+              <div>
+                <strong>Zaman Bazlı Veri Ayrımı + Açılır Detaylar</strong>
+                <p>3.231 eğitim / 814 test / 21 gap · İç doğrulama (2.553 / 647 / 31) ve 14 model özelliği</p>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card">
+            <h2>Yapılacak İşlem Sırası</h2>
+            <p class="summary-lead"><strong>Özet (Kanonik):</strong> KPI kartlarını, durum dağılımı grafiğini, zaman bazlı ayrımı ve model karşılaştırma grafiğini inceleyin.</p>
+            <ol class="action-list">
+            <li>Üst bölümde yer alan üç KPI kartını gösterin: 1.000 sentetik hasta, 5.696 toplam randevu ve 4.066 kullanılabilir kayıt.</li>
+            <li>Sol grafikte Randevu Durumu Dağılımını açıklayın (GELDI 3.936, IPTAL 888, GELMEDI 691, BEKLIYOR 181).</li>
+            <li>Sağ grafikte iç doğrulama PR-AUC (AP) karşılaştırmasını vurgulayın: LogisticRegression (0.321824) &gt; RandomForestClassifier (0.311616).</li>
+            <li>Alt bölümdeki zaman bazlı veri ayrımını gösterin: 3.231 eğitim, 814 test ve 21 kayıt 24 saat boşluk (gap).</li>
+            <li>İsteğe bağlı olarak &#x27;İç Doğrulama Ayrımı Detayı (2.553 / 647 / 31)&#x27; ve &#x27;Kullanılan 14 Model Özelliği&#x27; açılır kutularını açıp kapatın.</li>
+            </ol>
+          </section>
+          <section class="card">
+            <h2>Beklenen Çıktı</h2>
+            <p class="expected-box">1.000 hasta, 5.696 randevu, 4.066 kullanılabilir kayıt, 3.231/814/21 ayrımı ve LogisticRegression AP (0.321824) &gt; RandomForest AP (0.311616) seçimi görünür.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kaynak / Yöntem</th>
+                    <th>Uç Nokta veya Dosya</th>
+                    <th>Rolü</th>
+                  </tr>
+                </thead>
+                <tbody>
+              <tr>
+                <td><span class="method-pill">Kilitli Dosya</span></td>
+                <td><code>reports/veri_uretimi.json</code></td>
+                <td>Sentetik veri özeti</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">Kilitli Dosya</span></td>
+                <td><code>reports/egitim.json</code></td>
+                <td>Eğitim ve doğrulama özeti</td>
+              </tr>
+              <tr>
+                <td><span class="method-pill">GET</span></td>
+                <td><code>/api/v1/doctors/{id}/schedule</code></td>
+                <td>Ek görünüm açılır kutusundaki doktor takvimi (Dr. #15)</td>
+              </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <section class="card">
+          <h2>Vurgulanacak Önemli Değerler</h2>
+          <div class="metric-grid">
+            <div class="metric-chip">
+              <span class="metric-label">Sentetik Hasta</span>
+              <strong class="metric-value">1.000 hasta</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Toplam Randevu</span>
+              <strong class="metric-value">5.696 adet</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Kullanılabilir Kayıt</span>
+              <strong class="metric-value">4.066 kayıt</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Zaman Bazlı Ayrım</span>
+              <strong class="metric-value">3.231 eğitim / 814 test / 21 gap</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Seçilen Model (İç Doğrulama AP)</span>
+              <strong class="metric-value">LogisticRegression: 0.321824 (RF: 0.311616)</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Özellik Sayısı &amp; Şema</span>
+              <strong class="metric-value">14 özellik · Şema v1.2 (user_version=102)</strong>
+            </div>
+          </div>
+        </section>
+        <div class="two-col">
+          <section class="card caveat-card">
+            <h2>Teknik Uyarılar ve Sınırlar</h2>
+            <ul class="bullet-list">
+            <li>Bu ekran kilitli rapor dosyalarından okuma yapar (reports/veri_uretimi.json, reports/egitim.json); canlı arayüzde yeniden eğitim butonu yoktur.</li>
+            <li>Veri seti tamamen sentetiktir (1.000 hasta, 12 ay, tohum 42, veri anı 2026-11-06 09:00:00).</li>
+            <li>IPTAL, BEKLIYOR, çifte randevular ve 24 saat önce oluşturulmamış kayıtlar eğitim kümesi dışında bırakılmıştır.</li>
+            </ul>
+          </section>
+          <section class="card forbidden-card">
+            <h2>Söylenmemesi Gereken İddialar</h2>
+            <ul class="bullet-list">
+            <li>Gerçek MHRS veya gerçek hasta verisi kullanıldığı iddia edilmemeli.</li>
+            <li>Ekranda canlı olarak modelin yeniden eğitildiği söylenmemeli.</li>
+            <li>İç doğrulama AP değerleri (0.321824) final test sonucu gibi sunulmamalı.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="card checklist-card" data-checklist-group="atakan">
+          <div class="card-head">
+            <h2>Sunum Öncesi Kontrol Listesi (Atakan Mergen)</h2>
+            <button type="button" class="btn btn-ghost btn-sm no-print" data-reset-checks="atakan">Sıfırla</button>
+          </div>
+          <ul class="checklist">
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="atakan-1" />
+                <span>Sunum Modu açık veya &#x27;1. Veri &amp; Eğitim (Atakan)&#x27; sekmesi hazır.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="atakan-2" />
+                <span>1.000 / 5.696 / 4.066 sayıları ve 3.231 / 814 / 21 ayrımı vurgulandı.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="atakan-3" />
+                <span>LogisticRegression AP (0.321824) &gt; RandomForest AP (0.311616) açıklandı.</span>
+              </label>
+            </li>
+            <li>
+              <label class="check-row">
+                <input type="checkbox" data-check-id="atakan-4" />
+                <span>14 özellik ve yeniden eğitim yapılmadığı net biçimde belirtildi.</span>
+              </label>
+            </li>
+          </ul>
+        </section>
+      </article>
+      <nav class="pager no-print" aria-label="Bölümler arası gezinme">
+        <a class="btn btn-secondary" href="./index.html">← Genel Bakış</a>
+        <a class="btn btn-ghost" href="./full-flow.html">Tam Sunum Akışı</a>
+        <a class="btn btn-primary" href="./zeynep.html">Sonraki: 2. Risk Tahmini (Zeynep) →</a>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>MHRS Modül 3 — Statik Sunum Prova Rehberi</strong>
+          <p>
+            Kanonik kaynak: <code>ui/presentation.py</code> · Gerçek UI:
+            <code>ui/streamlit_app.py</code> · Statik JSON:
+            <a href="./data/presentation.json">data/presentation.json</a>
+          </p>
+        </div>
+        <div class="footer-links no-print">
+          <button type="button" class="btn btn-secondary btn-sm" data-print-page>Sayfayı Yazdır / PDF</button>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/hzflora/mhrs-noshow-engine" target="_blank" rel="noopener noreferrer">GitHub Deposu</a>
+        </div>
+      </div>
+    </footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

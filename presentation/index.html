@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Akıllı Randevu Çizelgeleme ve No-Show Tahmin Motoru · 5 Kişilik Ekip Sunumu Statik Rehberi" />
+    <title>MHRS Modül 3 — Sunum Prova Rehberi</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-next-href="./atakan.html">
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="disclaimer-bar" role="note">
+        <div class="container disclaimer-inner">
+          <span class="disclaimer-pill">STATİK PROVA REHBERİ</span>
+          <span>Canlı MHRS uygulaması değildir — Docker, FastAPI veya gerçek API isteği çalıştırmaz.</span>
+        </div>
+      </div>
+      <div class="brand-bar">
+        <div class="container brand-inner">
+          <a class="brand-title" href="./index.html">
+            <img src="./assets/favicon.svg" alt="" width="34" height="34" class="brand-icon" />
+            <span>
+              <strong>MHRS Modül 3</strong>
+              <small>5 Kişilik Sunum Prova Rehberi</small>
+            </span>
+          </a>
+          <button type="button" class="nav-toggle"
+            aria-expanded="false" aria-controls="primary-nav"
+            data-nav-toggle>Menü</button>
+          <nav id="primary-nav" class="primary-nav"
+            aria-label="Sunum bölümleri">
+          <a class="nav-link is-active" href="./index.html" aria-current="page">Genel Bakış</a>
+          <a class="nav-link" href="./atakan.html">1. Atakan</a>
+          <a class="nav-link" href="./zeynep.html">2. Zeynep</a>
+          <a class="nav-link" href="./duru.html">3. Duru</a>
+          <a class="nav-link" href="./ebrar.html">4. Ebrar</a>
+          <a class="nav-link" href="./bedirhan.html">5. Bedirhan</a>
+          <a class="nav-link" href="./full-flow.html">Tam Sunum Akışı</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="container main-content">
+      <section class="hero-card hero-landing">
+        <div class="hero-meta">
+          <span class="step-pill">5 Kişilik Ekip Sunumu · ~5 Dakika</span>
+          <span class="badge badge-historical">Statik Prova Sitesi</span>
+        </div>
+        <h1>MHRS Modül 3 — Sunum Prova Rehberi</h1>
+        <p class="hero-lead">Akıllı Randevu Çizelgeleme ve No-Show Tahmin Motoru · 5 Kişilik Ekip Sunumu Statik Rehberi</p>
+        <p class="hero-notice">Bu web sitesi yalnızca ekip sunumu provası için hazırlanmış statik bir rehberdir. Canlı MHRS uygulaması değildir; Docker, FastAPI veya Streamlit arka ucu çalıştırmaz ve gerçek API isteği göndermez.</p>
+        <div class="hero-actions no-print">
+          <a class="btn btn-primary" href="./atakan.html">1. Bölüm ile Başla (Atakan) →</a>
+          <a class="btn btn-secondary" href="./full-flow.html">Tam Sunum Akışını Gör (1–5)</a>
+        </div>
+      </section>
+      <section class="timeline-panel"
+        aria-label="Beş adımlı sunum zaman çizelgesi">
+        <ol class="timeline-list">
+          <li class="timeline-item">
+            <a href="./atakan.html" class="timeline-link">
+              <span class="timeline-step">1/5</span>
+              <span class="timeline-presenter">Atakan Mergen</span>
+              <span class="timeline-topic">1. Veri &amp; Eğitim (Atakan)</span>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./zeynep.html" class="timeline-link">
+              <span class="timeline-step">2/5</span>
+              <span class="timeline-presenter">Zeynep Berra Ürün</span>
+              <span class="timeline-topic">2. Risk Tahmini (Zeynep)</span>
+              <span class="badge badge-synthetic">Bağımsız Sentetik Demo</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./duru.html" class="timeline-link">
+              <span class="timeline-step">3/5</span>
+              <span class="timeline-presenter">Duru Rençber</span>
+              <span class="timeline-topic">3. API Entegrasyonu (Duru)</span>
+              <span class="badge badge-live">Canlı HTTP API</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./ebrar.html" class="timeline-link">
+              <span class="timeline-step">4/5</span>
+              <span class="timeline-presenter">Ebrar Yapıcı</span>
+              <span class="timeline-topic">4. Yedek Kontenjan (Ebrar)</span>
+              <span class="badge badge-simulation">Deneysel Simülasyon</span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <a href="./bedirhan.html" class="timeline-link">
+              <span class="timeline-step">5/5</span>
+              <span class="timeline-presenter">Bedirhan Çetin</span>
+              <span class="timeline-topic">5. Performans (Bedirhan)</span>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <section class="section-block" aria-labelledby="presenters-heading">
+        <div class="section-head">
+          <h2 id="presenters-heading">Ekip Üyeleri ve Sunum Bölümleri</h2>
+          <p>
+            Her sayfa <code>ui/presentation.py</code> dosyasındaki
+            kanonik <code>PRESENTATION_SECTIONS</code> kaydından
+            otomatik üretilir.
+          </p>
+        </div>
+        <div class="presenter-grid">
+          <article class="presenter-card">
+            <div class="presenter-card-top">
+              <span class="step-pill">Bölüm 1 / 5</span>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </div>
+            <h3>Atakan Mergen</h3>
+            <p class="card-subtitle">Bölüm 1 — Veri Seti ve Model Eğitimi</p>
+            <p class="card-desc">Sentetik veri setinin büyüklüğünü, randevu durum dağılımını, zaman bazlı eğitim/test ayrımını ve LogisticRegression modelinin neden seçildiğini göstermek.</p>
+            <p class="card-cue"><strong>Vurgu:</strong> Vurgulanacak değerler: 1.000 hasta · 5.696 randevu · 4.066 aday · 3.231 eğitim / 814 test / 21 gap · LogisticRegression AP 0.321824 · 14 özellik (yeniden eğitim yapılmaz).</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="./atakan.html">Bölüm 1 Provasını Aç →</a>
+            </div>
+          </article>
+          <article class="presenter-card">
+            <div class="presenter-card-top">
+              <span class="step-pill">Bölüm 2 / 5</span>
+              <span class="badge badge-synthetic">Bağımsız Sentetik Demo</span>
+            </div>
+            <h3>Zeynep Berra Ürün</h3>
+            <p class="card-subtitle">Bölüm 2 — Hasta Risk Tahmini</p>
+            <p class="card-desc">Farklı sentetik demo hastaları seçerek mevcut LogisticRegression modelinin gerçek No-Show olasılığını ve 24 saat kuralındaki bilinmeyen risk (null) davranışını göstermek.</p>
+            <p class="card-cue"><strong>Vurgu:</strong> Vurgulanacak değerler: #9021 → %87.67 (yuksek) · #9010 → %54.35 (orta) · #9001 → %24.04 (dusuk) · #9030 → null (Bilinmiyor risk sıfır risk değildir).</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="./zeynep.html">Bölüm 2 Provasını Aç →</a>
+            </div>
+          </article>
+          <article class="presenter-card">
+            <div class="presenter-card-top">
+              <span class="step-pill">Bölüm 3 / 5</span>
+              <span class="badge badge-live">Canlı HTTP API</span>
+            </div>
+            <h3>Duru Rençber</h3>
+            <p class="card-subtitle">Bölüm 3 — Streamlit / FastAPI Entegrasyonu</p>
+            <p class="card-desc">Streamlit arayüzünün kendi başına tahmin üretmediğini, tüm verileri HTTP üzerinden FastAPI servisinden aldığını canlı istek/yanıt akışıyla kanıtlamak.</p>
+            <p class="card-cue"><strong>Vurgu:</strong> Vurgulanacak nokta: Streamlit içinde model/SQLite yoktur; tüm hesaplar api_client.py üzerinden FastAPI&#x27;ye HTTP isteği ile gider ve gerçek JSON yanıtı döner.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="./duru.html">Bölüm 3 Provasını Aç →</a>
+            </div>
+          </article>
+          <article class="presenter-card">
+            <div class="presenter-card-top">
+              <span class="step-pill">Bölüm 4 / 5</span>
+              <span class="badge badge-simulation">Deneysel Simülasyon</span>
+            </div>
+            <h3>Ebrar Yapıcı</h3>
+            <p class="card-subtitle">Bölüm 4 — Deneysel Yedek Kontenjan</p>
+            <p class="card-desc">No-Show olasılığı %70&#x27;in üzerine çıktığında (probability &gt; 0.70) çakışma kontrollerinden geçen aday için insan onayına tabi deneysel yedek kontenjan taslağının nasıl üretildiğini göstermek.</p>
+            <p class="card-cue"><strong>Vurgu:</strong> Vurgulanacak nokta: Boş slota değil mevcut saatle aynı aralığa önerilen deneysel yedek taslağıdır; simulation_only=true, requires_human_approval=true, automatically_approved=false.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="./ebrar.html">Bölüm 4 Provasını Aç →</a>
+            </div>
+          </article>
+          <article class="presenter-card">
+            <div class="presenter-card-top">
+              <span class="step-pill">Bölüm 5 / 5</span>
+              <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            </div>
+            <h3>Bedirhan Çetin</h3>
+            <p class="card-subtitle">Bölüm 5 — Model Performansı</p>
+            <p class="card-desc">Kilitli test kümesindeki (n=814) Accuracy (%77.15), F1-Score (%40.76), Confusion Matrix ve eşikten bağımsız olasılık metriklerini model sürümü karşılaştırmasıyla birlikte sunmak.</p>
+            <p class="card-cue"><strong>Vurgu:</strong> Vurgulanacak nokta: Accuracy/F1/Precision/Recall 0.19 eşiğinde; ROC-AUC (0.7009), AP (0.3385) ve Brier (0.1315) eşikten bağımsızdır. 0.19 operasyonel veya klinik karar eşiği değildir.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="./bedirhan.html">Bölüm 5 Provasını Aç →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section-block" aria-labelledby="taxonomy-heading">
+        <div class="section-head">
+          <h2 id="taxonomy-heading">Veri Kaynağı ve Kapsam Ayrımı</h2>
+          <p>
+            Sunum boyunca dört farklı veri/çalışma kaynağı birbirinden
+            açıkça ayrılır; kilitli rapor metrikleri canlı API yanıtı
+            veya gerçek hasta verisi gibi sunulmaz.
+          </p>
+        </div>
+        <div class="taxonomy-grid">
+          <div class="taxonomy-card taxonomy-historical">
+            <span class="badge badge-historical">Tarihsel Kilitli Rapor</span>
+            <h3>Bölüm 1 (Atakan Mergen), Bölüm 5 (Bedirhan Çetin)</h3>
+            <p class="tax-source"><strong>Kaynak:</strong> <code>reports/veri_uretimi.json, reports/egitim.json, reports/degerlendirme/nihai_sonuc.json</code></p>
+            <p>Önceden üretilmiş ve kilitlenmiş veri/eğitim/değerlendirme ölçümleri. Canlı demo sırasında yeniden eğitim veya test yapılmaz.</p>
+          </div>
+          <div class="taxonomy-card taxonomy-synthetic">
+            <span class="badge badge-synthetic">Bağımsız Sentetik Demo</span>
+            <h3>Bölüm 2 (Zeynep Berra Ürün)</h3>
+            <p class="tax-source"><strong>Kaynak:</strong> <code>independent-cases-v1, independent-e2e-v1</code></p>
+            <p>Eğitim/test kohortundan kopyalanmayan sentetik hasta girdileri üzerinde mevcut LogisticRegression modelinin gerçek tahmini (ve 24 saat kuralındaki null davranışı).</p>
+          </div>
+          <div class="taxonomy-card taxonomy-live">
+            <span class="badge badge-live">Canlı HTTP API</span>
+            <h3>Bölüm 3 (Duru Rençber)</h3>
+            <p class="tax-source"><strong>Kaynak:</strong> <code>GET /health, /api/v1/model/info, /api/v1/demo/cases/{id}</code></p>
+            <p>Canlı uygulamada Streamlit&#x27;in ui/api_client.py üzerinden FastAPI&#x27;ye gönderdiği gerçek HTTP isteği, HTTP 200 kodu ve ölçülen yanıt süresi (ms). Bu statik sitede canlı istek atılmaz.</p>
+          </div>
+          <div class="taxonomy-card taxonomy-simulation">
+            <span class="badge badge-simulation">Deneysel Simülasyon</span>
+            <h3>Bölüm 4 (Ebrar Yapıcı)</h3>
+            <p class="tax-source"><strong>Kaynak:</strong> <code>probability &gt; 0.70 yedek kuralı · independent-day-v1 (A/B/C)</code></p>
+            <p>İnsan onayına tabi taslak yedek kontenjan ve Monte Carlo karşılaştırması. Tüm çıktılar simulation_only=true, requires_human_approval=true, automatically_approved=false sınırındadır.</p>
+          </div>
+        </div>
+      </section>
+      <section class="card rehearsal-tools no-print" aria-label="Prova yardımcısı">
+        <div class="card-head">
+          <h2>5 Dakikalık Prova Zamanlayıcısı (İsteğe Bağlı)</h2>
+          <span class="muted-note">Yalnızca tarayıcı içinde çalışır; sunucu gerektirmez.</span>
+        </div>
+        <div class="timer-row">
+          <div class="timer-display" data-timer-display>00:00</div>
+          <div class="timer-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-timer-start>Başlat</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-timer-pause>Duraklat</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-timer-reset>Sıfırla</button>
+          </div>
+          <p class="muted-note">Hedef: her sunucu ~1 dakika · toplam ~5 dakika.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>MHRS Modül 3 — Statik Sunum Prova Rehberi</strong>
+          <p>
+            Kanonik kaynak: <code>ui/presentation.py</code> · Gerçek UI:
+            <code>ui/streamlit_app.py</code> · Statik JSON:
+            <a href="./data/presentation.json">data/presentation.json</a>
+          </p>
+        </div>
+        <div class="footer-links no-print">
+          <button type="button" class="btn btn-secondary btn-sm" data-print-page>Sayfayı Yazdır / PDF</button>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/hzflora/mhrs-noshow-engine" target="_blank" rel="noopener noreferrer">GitHub Deposu</a>
+        </div>
+      </div>
+    </footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

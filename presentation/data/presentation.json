@@ -1,0 +1,663 @@
+{
+  "site": {
+    "title": "MHRS Modül 3 — Sunum Prova Rehberi",
+    "subtitle": "Akıllı Randevu Çizelgeleme ve No-Show Tahmin Motoru · 5 Kişilik Ekip Sunumu Statik Rehberi",
+    "published_url": "https://hzflora.github.io/mhrs-noshow-engine/",
+    "repository_url": "https://github.com/hzflora/mhrs-noshow-engine",
+    "canonical_sources": [
+      "ui/presentation.py",
+      "ui/streamlit_app.py",
+      "ui/training_summary.py",
+      "reports/veri_uretimi.json",
+      "reports/egitim.json",
+      "reports/degerlendirme/nihai_sonuc.json"
+    ],
+    "static_notice": "Bu web sitesi yalnızca ekip sunumu provası için hazırlanmış statik bir rehberdir. Canlı MHRS uygulaması değildir; Docker, FastAPI veya Streamlit arka ucu çalıştırmaz ve gerçek API isteği göndermez."
+  },
+  "data_source_taxonomy": [
+    {
+      "slug": "historical",
+      "badge": "Tarihsel Kilitli Rapor",
+      "presenters": "Bölüm 1 (Atakan Mergen), Bölüm 5 (Bedirhan Çetin)",
+      "sources": "reports/veri_uretimi.json, reports/egitim.json, reports/degerlendirme/nihai_sonuc.json",
+      "meaning": "Önceden üretilmiş ve kilitlenmiş veri/eğitim/değerlendirme ölçümleri. Canlı demo sırasında yeniden eğitim veya test yapılmaz."
+    },
+    {
+      "slug": "synthetic",
+      "badge": "Bağımsız Sentetik Demo",
+      "presenters": "Bölüm 2 (Zeynep Berra Ürün)",
+      "sources": "independent-cases-v1, independent-e2e-v1",
+      "meaning": "Eğitim/test kohortundan kopyalanmayan sentetik hasta girdileri üzerinde mevcut LogisticRegression modelinin gerçek tahmini (ve 24 saat kuralındaki null davranışı)."
+    },
+    {
+      "slug": "live",
+      "badge": "Canlı HTTP API",
+      "presenters": "Bölüm 3 (Duru Rençber)",
+      "sources": "GET /health, /api/v1/model/info, /api/v1/demo/cases/{id}",
+      "meaning": "Canlı uygulamada Streamlit'in ui/api_client.py üzerinden FastAPI'ye gönderdiği gerçek HTTP isteği, HTTP 200 kodu ve ölçülen yanıt süresi (ms). Bu statik sitede canlı istek atılmaz."
+    },
+    {
+      "slug": "simulation",
+      "badge": "Deneysel Simülasyon",
+      "presenters": "Bölüm 4 (Ebrar Yapıcı)",
+      "sources": "probability > 0.70 yedek kuralı · independent-day-v1 (A/B/C)",
+      "meaning": "İnsan onayına tabi taslak yedek kontenjan ve Monte Carlo karşılaştırması. Tüm çıktılar simulation_only=true, requires_human_approval=true, automatically_approved=false sınırındadır."
+    }
+  ],
+  "demo_api_endpoints": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "description": "Canlılık, model/DB durumu, sistem ve veri zamanı"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/model/info",
+      "description": "Model sürümü, 14 özellik ve demo risk bantları"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/doctors/{id}/schedule",
+      "description": "Sentetik SQLite doktor takvimi ve slotlar"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/appointments/{id}/risk",
+      "description": "24 saat kuralıyla bilinen veya null risk"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/cases",
+      "description": "Seçilebilir 5 bağımsız sentetik demo vakası"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/cases/{case_id}",
+      "description": "Seçili vaka tahmini + %70 yedek kontenjan değerlendirmesi"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/e2e",
+      "description": "Klasik bağımsız E2E demo (#9001) ve A/B öneri"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/model-performance",
+      "description": "Kilitli değerlendirme raporlarından Accuracy/F1 ve sürüm uyumu"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/simulations/compare",
+      "description": "Bağımsız A/B/C Monte Carlo simülasyonu"
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "key": "atakan",
+      "tab_label": "1. Veri & Eğitim (Atakan)",
+      "full_title": "Bölüm 1 — Veri Seti ve Model Eğitimi",
+      "presenter": "Atakan Mergen",
+      "data_badge": "Tarihsel Kilitli Rapor",
+      "purpose": "Sentetik veri setinin büyüklüğünü, randevu durum dağılımını, zaman bazlı eğitim/test ayrımını ve LogisticRegression modelinin neden seçildiğini göstermek.",
+      "user_action": "KPI kartlarını, durum dağılımı grafiğini, zaman bazlı ayrımı ve model karşılaştırma grafiğini inceleyin.",
+      "expected_result": "1.000 hasta, 5.696 randevu, 4.066 kullanılabilir kayıt, 3.231/814/21 ayrımı ve LogisticRegression AP (0.321824) > RandomForest AP (0.311616) seçimi görünür.",
+      "speaker_cue": "Vurgulanacak değerler: 1.000 hasta · 5.696 randevu · 4.066 aday · 3.231 eğitim / 814 test / 21 gap · LogisticRegression AP 0.321824 · 14 özellik (yeniden eğitim yapılmaz).",
+      "badge_slug": "historical",
+      "page_href": "./atakan.html",
+      "duration_hint": "~1 dakika",
+      "app_navigation": {
+        "entry_url": "http://127.0.0.1:8502 (ui/streamlit_app.py)",
+        "presentation_mode_path": "Sol yan menü → 'Sunum Modu (5 Dakikalık Akış)' anahtarını açın → Üst seçicide '1/5 · 1. Veri & Eğitim (Atakan)' adımını açın.",
+        "normal_mode_path": "Ana sekme 'Teknik Sunum / Geliştirici Paneli' → Alt sekme '1. Veri & Eğitim (Atakan)'."
+      },
+      "action_steps": [
+        "Üst bölümde yer alan üç KPI kartını gösterin: 1.000 sentetik hasta, 5.696 toplam randevu ve 4.066 kullanılabilir kayıt.",
+        "Sol grafikte Randevu Durumu Dağılımını açıklayın (GELDI 3.936, IPTAL 888, GELMEDI 691, BEKLIYOR 181).",
+        "Sağ grafikte iç doğrulama PR-AUC (AP) karşılaştırmasını vurgulayın: LogisticRegression (0.321824) > RandomForestClassifier (0.311616).",
+        "Alt bölümdeki zaman bazlı veri ayrımını gösterin: 3.231 eğitim, 814 test ve 21 kayıt 24 saat boşluk (gap).",
+        "İsteğe bağlı olarak 'İç Doğrulama Ayrımı Detayı (2.553 / 647 / 31)' ve 'Kullanılan 14 Model Özelliği' açılır kutularını açıp kapatın."
+      ],
+      "important_values": [
+        {
+          "label": "Sentetik Hasta",
+          "value": "1.000 hasta"
+        },
+        {
+          "label": "Toplam Randevu",
+          "value": "5.696 adet"
+        },
+        {
+          "label": "Kullanılabilir Kayıt",
+          "value": "4.066 kayıt"
+        },
+        {
+          "label": "Zaman Bazlı Ayrım",
+          "value": "3.231 eğitim / 814 test / 21 gap"
+        },
+        {
+          "label": "Seçilen Model (İç Doğrulama AP)",
+          "value": "LogisticRegression: 0.321824 (RF: 0.311616)"
+        },
+        {
+          "label": "Özellik Sayısı & Şema",
+          "value": "14 özellik · Şema v1.2 (user_version=102)"
+        }
+      ],
+      "endpoints_used": [
+        [
+          "Kilitli Dosya",
+          "reports/veri_uretimi.json",
+          "Sentetik veri özeti"
+        ],
+        [
+          "Kilitli Dosya",
+          "reports/egitim.json",
+          "Eğitim ve doğrulama özeti"
+        ],
+        [
+          "GET",
+          "/api/v1/doctors/{id}/schedule",
+          "Ek görünüm açılır kutusundaki doktor takvimi (Dr. #15)"
+        ]
+      ],
+      "caveats": [
+        "Bu ekran kilitli rapor dosyalarından okuma yapar (reports/veri_uretimi.json, reports/egitim.json); canlı arayüzde yeniden eğitim butonu yoktur.",
+        "Veri seti tamamen sentetiktir (1.000 hasta, 12 ay, tohum 42, veri anı 2026-11-06 09:00:00).",
+        "IPTAL, BEKLIYOR, çifte randevular ve 24 saat önce oluşturulmamış kayıtlar eğitim kümesi dışında bırakılmıştır."
+      ],
+      "claims_not_to_make": [
+        "Gerçek MHRS veya gerçek hasta verisi kullanıldığı iddia edilmemeli.",
+        "Ekranda canlı olarak modelin yeniden eğitildiği söylenmemeli.",
+        "İç doğrulama AP değerleri (0.321824) final test sonucu gibi sunulmamalı."
+      ],
+      "checklist": [
+        "Sunum Modu açık veya '1. Veri & Eğitim (Atakan)' sekmesi hazır.",
+        "1.000 / 5.696 / 4.066 sayıları ve 3.231 / 814 / 21 ayrımı vurgulandı.",
+        "LogisticRegression AP (0.321824) > RandomForest AP (0.311616) açıklandı.",
+        "14 özellik ve yeniden eğitim yapılmadığı net biçimde belirtildi."
+      ],
+      "schematic": {
+        "title": "Şematik Arayüz Diyagramı — Bölüm 1 (ui/streamlit_app.py)",
+        "tab_bar": "Teknik Sunum / Geliştirici Paneli → 1. Veri & Eğitim (Atakan)",
+        "blocks": [
+          {
+            "step": "1",
+            "title": "Üç KPI Kartı",
+            "detail": "1.000 hasta · 5.696 randevu · 4.066 kullanılabilir kayıt"
+          },
+          {
+            "step": "2",
+            "title": "Sol Grafik — Randevu Durumu Dağılımı",
+            "detail": "GELDI 3.936 · IPTAL 888 · GELMEDI 691 · BEKLIYOR 181"
+          },
+          {
+            "step": "3",
+            "title": "Sağ Grafik — Model Karşılaştırması (AP)",
+            "detail": "LogisticRegression 0.321824 > RandomForest 0.311616"
+          },
+          {
+            "step": "4",
+            "title": "Zaman Bazlı Veri Ayrımı + Açılır Detaylar",
+            "detail": "3.231 eğitim / 814 test / 21 gap · İç doğrulama (2.553 / 647 / 31) ve 14 model özelliği"
+          }
+        ]
+      },
+      "prev_href": null,
+      "prev_label": null,
+      "next_href": "./zeynep.html",
+      "next_label": "2. Risk Tahmini (Zeynep)"
+    },
+    {
+      "index": 2,
+      "key": "zeynep",
+      "tab_label": "2. Risk Tahmini (Zeynep)",
+      "full_title": "Bölüm 2 — Hasta Risk Tahmini",
+      "presenter": "Zeynep Berra Ürün",
+      "data_badge": "Bağımsız Sentetik Demo",
+      "purpose": "Farklı sentetik demo hastaları seçerek mevcut LogisticRegression modelinin gerçek No-Show olasılığını ve 24 saat kuralındaki bilinmeyen risk (null) davranışını göstermek.",
+      "user_action": "Önce 'Sentetik Vakaları Yükle' butonuna basın, listeden bir hasta seçin ve 'Tahmini Getir' ile gerçek API tahminini alın.",
+      "expected_result": "Yüksek riskli #9021 vakasında %87.67 (yuksek), #9001 vakasında %24.04 (dusuk) ve #9030 vakasında probability=null (Bilinmiyor) doğrudan API yanıtından gösterilir.",
+      "speaker_cue": "Vurgulanacak değerler: #9021 → %87.67 (yuksek) · #9010 → %54.35 (orta) · #9001 → %24.04 (dusuk) · #9030 → null (Bilinmiyor risk sıfır risk değildir).",
+      "badge_slug": "synthetic",
+      "page_href": "./zeynep.html",
+      "duration_hint": "~1 dakika",
+      "app_navigation": {
+        "entry_url": "http://127.0.0.1:8502 (ui/streamlit_app.py)",
+        "presentation_mode_path": "Sunum Modu → 'Sonraki Bölüm →' veya üst seçicide '2/5 · 2. Risk Tahmini (Zeynep)'.",
+        "normal_mode_path": "Ana sekme 'Teknik Sunum / Geliştirici Paneli' → Alt sekme '2. Risk Tahmini (Zeynep)'."
+      },
+      "action_steps": [
+        "Önce 'Sentetik Vakaları Yükle' butonuna basarak `GET /api/v1/demo/cases` listesini yükleyin.",
+        "Açılan 'Sentetik Demo Hastası / Randevu Seçin' listesinden yüksek riskli `case-9021-yuksek-bonus` (#9021) vakasını seçip 'Tahmini Getir' butonuna basın.",
+        "Karşılaştırma için düşük riskli `case-9001-dusuk` (#9001) ve orta riskli `case-9010-orta` (#9010) vakalarını gösterin.",
+        "Son olarak `case-9030-bilinmiyor` (#9030) vakasını seçip 'Tahmini Getir' ile `probability=null` (Bilinmiyor) davranışını açıklayın.",
+        "İsteğe bağlı olarak 'Ek Görünüm — Kaynak SQLite Bilinmeyen Risk Örneği (#5512)' kutusunu açıp 24 saat kesim kuralını gerçek kaynak DB üzerinden de gösterin."
+      ],
+      "important_values": [
+        {
+          "label": "#9021 (case-9021-yuksek-bonus)",
+          "value": "%87.67 · yuksek"
+        },
+        {
+          "label": "#9010 (case-9010-orta)",
+          "value": "%54.35 · orta"
+        },
+        {
+          "label": "#9001 (case-9001-dusuk)",
+          "value": "%24.04 · dusuk"
+        },
+        {
+          "label": "#9030 (case-9030-bilinmiyor)",
+          "value": "probability = null (Bilinmiyor)"
+        },
+        {
+          "label": "Demo Risk Bantları",
+          "value": "< 0.30 düşük · 0.30–0.65 orta · >= 0.65 yüksek"
+        },
+        {
+          "label": "Kaynak DB Örneği (#5512)",
+          "value": "status = risk_unknown, probability = null"
+        }
+      ],
+      "endpoints_used": [
+        [
+          "GET",
+          "/api/v1/demo/cases",
+          "5 seçilebilir sentetik demo vakası"
+        ],
+        [
+          "GET",
+          "/api/v1/demo/cases/{case_id}",
+          "Seçili vakanın gerçek model tahmini"
+        ],
+        [
+          "GET",
+          "/api/v1/appointments/{id}/risk",
+          "Kaynak SQLite #5512 için 24 saat kuralı (ek görünüm)"
+        ]
+      ],
+      "caveats": [
+        "Demo vakaları (`independent-cases-v1`) bağımsız sentetik girdilerdir; gerçek hasta kaydı değildir ve eğitim/test kohortundan kopyalanmaz.",
+        "`probability = null` (Bilinmiyor) sonucu asla `%0` veya 'düşük risk' demek değildir; 24 saatlik özellik kesimi sağlanmadığı için tahmin üretilmediğini belirtir.",
+        "Arayüz risk etiketini kendisi hesaplamaz; `dusuk / orta / yuksek` etiketi doğrudan FastAPI yanıtından gösterilir."
+      ],
+      "claims_not_to_make": [
+        "`null` olasılık için 'risk sıfır' veya 'hasta kesin gelir' denmemeli.",
+        "Demo vakalarındaki olasılıkların sabit/elle yazıldığı söylenmemeli (mevcut LogisticRegression pipeline'ı çalıştırılır).",
+        "0.30 / 0.65 demo risk bantlarının klinik doğrulamalı karar eşiği olduğu iddia edilmemeli."
+      ],
+      "checklist": [
+        "'Sentetik Vakaları Yükle' butonu ile 5 vaka listelendi.",
+        "#9021 (%87.67), #9010 (%54.35) ve #9001 (%24.04) gösterildi.",
+        "#9030 vakasında `probability = null` (Bilinmiyor ≠ sıfır risk) vurgulandı.",
+        "Bağımsız sentetik demo olduğu ve gerçek hasta verisi olmadığı belirtildi."
+      ],
+      "schematic": {
+        "title": "Şematik Arayüz Diyagramı — Bölüm 2 (ui/streamlit_app.py)",
+        "tab_bar": "Teknik Sunum / Geliştirici Paneli → 2. Risk Tahmini (Zeynep)",
+        "blocks": [
+          {
+            "step": "1",
+            "title": "Buton: Sentetik Vakaları Yükle",
+            "detail": "GET /api/v1/demo/cases ile 5 bağımsız sentetik vaka gelir"
+          },
+          {
+            "step": "2",
+            "title": "Seçici + Buton: Tahmini Getir",
+            "detail": "case-9021-yuksek-bonus · case-9010-orta · case-9001-dusuk · case-9030-bilinmiyor"
+          },
+          {
+            "step": "3",
+            "title": "API Tahmin Kartları",
+            "detail": "Olasılık (%) · API Risk Etiketi · Model Sürümü · 24 Saat Kesimi"
+          },
+          {
+            "step": "4",
+            "title": "Ek Görünüm — Kaynak SQLite (#5512)",
+            "detail": "GET /api/v1/appointments/5512/risk → risk_unknown / null"
+          }
+        ]
+      },
+      "prev_href": "./atakan.html",
+      "prev_label": "1. Veri & Eğitim (Atakan)",
+      "next_href": "./duru.html",
+      "next_label": "3. API Entegrasyonu (Duru)"
+    },
+    {
+      "index": 3,
+      "key": "duru",
+      "tab_label": "3. API Entegrasyonu (Duru)",
+      "full_title": "Bölüm 3 — Streamlit / FastAPI Entegrasyonu",
+      "presenter": "Duru Rençber",
+      "data_badge": "Canlı HTTP API",
+      "purpose": "Streamlit arayüzünün kendi başına tahmin üretmediğini, tüm verileri HTTP üzerinden FastAPI servisinden aldığını canlı istek/yanıt akışıyla kanıtlamak.",
+      "user_action": "API sağlık durumunu inceleyin, bir demo vaka seçin ve 'Canlı HTTP İsteği Gönder' butonuna basarak gerçek uçtan uca iletişimi tetikleyin.",
+      "expected_result": "HTTP 200 durum kodu, ölçülen yanıt süresi (ms), mimari veri akışı diyagramı ve gerçek istek/yanıt JSON önizlemesi görünür.",
+      "speaker_cue": "Vurgulanacak nokta: Streamlit içinde model/SQLite yoktur; tüm hesaplar api_client.py üzerinden FastAPI'ye HTTP isteği ile gider ve gerçek JSON yanıtı döner.",
+      "badge_slug": "live",
+      "page_href": "./duru.html",
+      "duration_hint": "~1 dakika",
+      "app_navigation": {
+        "entry_url": "http://127.0.0.1:8502 (ui/streamlit_app.py)",
+        "presentation_mode_path": "Sunum Modu → 'Sonraki Bölüm →' veya üst seçicide '3/5 · 3. API Entegrasyonu (Duru)'.",
+        "normal_mode_path": "Ana sekme 'Teknik Sunum / Geliştirici Paneli' → Alt sekme '3. API Entegrasyonu (Duru)'."
+      },
+      "action_steps": [
+        "Üstteki Genel Bakış alanında canlı `/health` ve `/api/v1/model/info` durum kartlarını (sistem zamanı, sabit veri anı, model yüklü/DB hazır bilgisi) gösterin.",
+        "Alt bölümdeki 'Canlı HTTP İstek / Yanıt İletişim Kanıtı' alanında 'Test Edilecek Demo Vakası' seçicisini (varsayılan: `case-9021-yuksek-bonus`) kontrol edin.",
+        "'Canlı HTTP İsteği Gönder' butonuna basarak gerçek `GET /api/v1/demo/cases/{case_id}` çağrısını tetikleyin.",
+        "Mimari akış şeridini (Streamlit UI → ui/api_client.py → HTTP GET → FastAPI → Model / Prediction → HTTP JSON Yanıtı → Streamlit), HTTP 200 kodunu, ölçülen yanıt süresini (ms) ve sol/sağ istek-yanıt JSON önizlemelerini gösterin.",
+        "İsteğe bağlı olarak 'Kullanılan Demo FastAPI Endpoint Kataloğu' açılır kutusunu açıp 9 uç noktayı özetleyin."
+      ],
+      "important_values": [
+        {
+          "label": "Mimari Zincir",
+          "value": "Streamlit → ui/api_client.py → HTTP GET → FastAPI → Model → JSON"
+        },
+        {
+          "label": "Beklenen HTTP Durumu",
+          "value": "HTTP 200 OK"
+        },
+        {
+          "label": "Ölçülen Yanıt Süresi",
+          "value": "Canlı ortamda gerçek ölçüm (ms)"
+        },
+        {
+          "label": "Katalogdaki Uç Nokta",
+          "value": "9 FastAPI uç noktası"
+        },
+        {
+          "label": "Ayrım Kuralı",
+          "value": "Streamlit içinde model yükleme / SQLite erişimi yok"
+        }
+      ],
+      "endpoints_used": [
+        [
+          "GET",
+          "/health",
+          "Canlılık, model/DB durumu, sistem ve veri zamanı"
+        ],
+        [
+          "GET",
+          "/api/v1/model/info",
+          "Model sürümü, 14 özellik, risk bantları"
+        ],
+        [
+          "GET",
+          "/api/v1/demo/cases/{case_id}",
+          "Canlı HTTP istek/yanıt ve süre (ms) kanıtı"
+        ]
+      ],
+      "caveats": [
+        "Bu statik prova sitesi canlı API çağrısı yapmaz; HTTP 200 ve yanıt süresi (ms) gerçek sunum sırasında çalışan FastAPI/Streamlit ortamında canlı ölçülür.",
+        "`/health` yanıtındaki `system_time` bilgisayar saatidir, `data_snapshot_time` ise sabit sentetik veri anıdır (2026-11-06T09:00:00+03:00).",
+        "Docker içinde Streamlit, FastAPI'ye iç DNS üzerinden `http://mhrs-module3-api:8000` adresinden bağlanır; yerel host üzerinde Swagger `http://127.0.0.1:8000/docs` adresindedir."
+      ],
+      "claims_not_to_make": [
+        "Streamlit arayüzünün doğrudan veritabanına bağlandığı veya modeli belleğe yüklediği söylenmemeli.",
+        "Canlı ölçüm yapmadan sabit bir milisaniye (ms) değeri varmış gibi sunulmamalı.",
+        "Kimlik doğrulama veya dış internete açık üretim API'si olduğu iddia edilmemeli (yalnız 127.0.0.1 yerel demo)."
+      ],
+      "checklist": [
+        "Canlı `/health` ve `/api/v1/model/info` kartları gösterildi.",
+        "'Canlı HTTP İsteği Gönder' butonuyla gerçek HTTP 200 yanıtı alındı.",
+        "Ölçülen yanıt süresi (ms) ve ham istek/yanıt JSON blokları gösterildi.",
+        "Streamlit içinde model/SQLite olmadığı açıkça vurgulandı."
+      ],
+      "schematic": {
+        "title": "Şematik Arayüz Diyagramı — Bölüm 3 (ui/streamlit_app.py)",
+        "tab_bar": "Teknik Sunum / Geliştirici Paneli → 3. API Entegrasyonu (Duru)",
+        "blocks": [
+          {
+            "step": "1",
+            "title": "API Sağlık ve Model Özeti",
+            "detail": "GET /health + GET /api/v1/model/info canlı durum kartları"
+          },
+          {
+            "step": "2",
+            "title": "Seçici + Buton: Canlı HTTP İsteği Gönder",
+            "detail": "GET /api/v1/demo/cases/case-9021-yuksek-bonus tetiklenir"
+          },
+          {
+            "step": "3",
+            "title": "Mimari Veri Akışı Şeridi + 4 Ölçüm Kartı",
+            "detail": "HTTP 200 · Ölçülen ms · Dönen Olasılık · API Risk Etiketi"
+          },
+          {
+            "step": "4",
+            "title": "İki Sütunlu JSON Önizleme + Endpoint Kataloğu",
+            "detail": "Sol: Gönderilen HTTP İsteği · Sağ: FastAPI JSON Yanıtı"
+          }
+        ]
+      },
+      "prev_href": "./zeynep.html",
+      "prev_label": "2. Risk Tahmini (Zeynep)",
+      "next_href": "./ebrar.html",
+      "next_label": "4. Yedek Kontenjan (Ebrar)"
+    },
+    {
+      "index": 4,
+      "key": "ebrar",
+      "tab_label": "4. Yedek Kontenjan (Ebrar)",
+      "full_title": "Bölüm 4 — Deneysel Yedek Kontenjan",
+      "presenter": "Ebrar Yapıcı",
+      "data_badge": "Deneysel Simülasyon",
+      "purpose": "No-Show olasılığı %70'in üzerine çıktığında (probability > 0.70) çakışma kontrollerinden geçen aday için insan onayına tabi deneysel yedek kontenjan taslağının nasıl üretildiğini göstermek.",
+      "user_action": "'Yedek Senaryolarını Yükle' ardından 'case-9021-yuksek-bonus' vakasını seçip 'Yedek Kuralını Değerlendir' butonuna basın.",
+      "expected_result": "%87.67 > %70 koşulu sağlanır; YEDEK-9051 HASTA_CAKISMASI ile reddedilir, YEDEK-9050 için 09:00–09:15 aralığında YEDEK_SIMULASYON taslağı üretilir (otomatik onay yok).",
+      "speaker_cue": "Vurgulanacak nokta: Boş slota değil mevcut saatle aynı aralığa önerilen deneysel yedek taslağıdır; simulation_only=true, requires_human_approval=true, automatically_approved=false.",
+      "badge_slug": "simulation",
+      "page_href": "./ebrar.html",
+      "duration_hint": "~1 dakika",
+      "app_navigation": {
+        "entry_url": "http://127.0.0.1:8502 (ui/streamlit_app.py)",
+        "presentation_mode_path": "Sunum Modu → 'Sonraki Bölüm →' veya üst seçicide '4/5 · 4. Yedek Kontenjan (Ebrar)'.",
+        "normal_mode_path": "Ana sekme 'Teknik Sunum / Geliştirici Paneli' → Alt sekme '4. Yedek Kontenjan (Ebrar)'."
+      },
+      "action_steps": [
+        "Vaka listesi henüz yüklenmediyse 'Yedek Senaryolarını Yükle' butonuna basın (`GET /api/v1/demo/cases`).",
+        "Seçicide `case-9021-yuksek-bonus` (#9021) vakasının seçili olduğunu doğrulayın ve 'Yedek Kuralını Değerlendir' butonuna basın.",
+        "%87.67 > %70 (kesin koşul: `probability > 0.70`) kuralının tetiklendiğini gösterin.",
+        "Yan yana aday çakışma denetimini açıklayın: `YEDEK-9051` adayı `HASTA_CAKISMASI` nedeniyle reddedilir; `YEDEK-9050` adayı için `09:00–09:15` aralığında `YEDEK_SIMULASYON` taslağı oluşturulur.",
+        "İsteğe bağlı olarak 'Eşik Sınır Davranışları (Kesin Kural: probability > 0.70)' ve 'Ek Görünüm — A/B/C Monte Carlo Strateji Simülasyonu' açılır kutularını özetleyin."
+      ],
+      "important_values": [
+        {
+          "label": "Kesin Yedek Eşiği",
+          "value": "probability > 0.70 (0.7000 tetiklenmez, 0.7001 tetiklenir)"
+        },
+        {
+          "label": "Örnek Yüksek Risk (#9021)",
+          "value": "%87.67 > %70 → Eşik aşıldı"
+        },
+        {
+          "label": "Reddedilen Aday",
+          "value": "YEDEK-9051 → HASTA_CAKISMASI"
+        },
+        {
+          "label": "Önerilen Yedek Taslağı",
+          "value": "YEDEK-9050 · 09:00–09:15 · YEDEK_SIMULASYON"
+        },
+        {
+          "label": "Güvenlik Bayrakları",
+          "value": "simulation_only=true · requires_human_approval=true · automatically_approved=false"
+        }
+      ],
+      "endpoints_used": [
+        [
+          "GET",
+          "/api/v1/demo/cases",
+          "Yedek senaryo listesi"
+        ],
+        [
+          "GET",
+          "/api/v1/demo/cases/{case_id}",
+          "%70 yedek kuralı ve aday çakışma değerlendirmesi"
+        ],
+        [
+          "POST",
+          "/api/v1/simulations/compare",
+          "A/B/C Monte Carlo strateji karşılaştırması (ek görünüm)"
+        ]
+      ],
+      "caveats": [
+        "Yedek önerisi boş bir slota değil, yüksek riskli mevcut randevuyla aynı saat aralığına (`09:00–09:15`) önerilen deneysel bir yedek taslağıdır.",
+        "`0.70` yedek kuralı; `0.30 / 0.65` demo risk bantlarından ve `0.19` değerlendirme eşiğinden tamamen bağımsızdır.",
+        "Üretilen çıktı hiçbir zaman otomatik onaylanmaz ve veritabanına yazılmaz; mutlaka insan onayı gerektirir."
+      ],
+      "claims_not_to_make": [
+        "Sistemin otomatik çifte randevu (overbooking) onayladığı veya DB'ye kayıt yazdığı söylenmemeli.",
+        "%70 eşiğinde (`0.7000`) kuralın tetiklendiği iddia edilmemeli (kesin eşitsizlik `>` uygulanır).",
+        "Monte Carlo A/B/C simülasyonunun gerçek hastane klinik başarısı kanıtladığı iddia edilmemeli."
+      ],
+      "checklist": [
+        "`case-9021-yuksek-bonus` (%87.67 > %70) değerlendirildi.",
+        "YEDEK-9051 (`HASTA_CAKISMASI`) vs YEDEK-9050 (`09:00–09:15`) farkı gösterildi.",
+        "`simulation_only=true`, `requires_human_approval=true`, `automatically_approved=false` vurgulandı.",
+        "Boş slot değil mevcut saat aralığı için deneysel yedek taslağı olduğu belirtildi."
+      ],
+      "schematic": {
+        "title": "Şematik Arayüz Diyagramı — Bölüm 4 (ui/streamlit_app.py)",
+        "tab_bar": "Teknik Sunum / Geliştirici Paneli → 4. Yedek Kontenjan (Ebrar)",
+        "blocks": [
+          {
+            "step": "1",
+            "title": "Kural Kutusu + Yedek Senaryolarını Yükle",
+            "detail": "BONUS_BACKUP_THRESHOLD = 0.70 (kesin koşul: probability > 0.70)"
+          },
+          {
+            "step": "2",
+            "title": "Vaka Seçici + Yedek Kuralını Değerlendir",
+            "detail": "case-9021-yuksek-bonus (%87.67) → EŞİK AŞILDI"
+          },
+          {
+            "step": "3",
+            "title": "Aday Çakışma Karşılaştırması",
+            "detail": "YEDEK-9051 (HASTA_CAKISMASI red) · YEDEK-9050 (09:00–09:15 taslak)"
+          },
+          {
+            "step": "4",
+            "title": "Güvenlik Bayrakları + A/B/C Simülasyon",
+            "detail": "İnsan onayı zorunlu · Otomatik onay yok · POST /simulations/compare"
+          }
+        ]
+      },
+      "prev_href": "./duru.html",
+      "prev_label": "3. API Entegrasyonu (Duru)",
+      "next_href": "./bedirhan.html",
+      "next_label": "5. Performans (Bedirhan)"
+    },
+    {
+      "index": 5,
+      "key": "bedirhan",
+      "tab_label": "5. Performans (Bedirhan)",
+      "full_title": "Bölüm 5 — Model Performansı",
+      "presenter": "Bedirhan Çetin",
+      "data_badge": "Tarihsel Kilitli Rapor",
+      "purpose": "Kilitli test kümesindeki (n=814) Accuracy (%77.15), F1-Score (%40.76), Confusion Matrix ve eşikten bağımsız olasılık metriklerini model sürümü karşılaştırmasıyla birlikte sunmak.",
+      "user_action": "'Performans Raporunu Getir' butonuna basarak kilitli değerlendirme grafiklerini, eşik ayrımını ve sürüm uyarısını gösterin.",
+      "expected_result": "Accuracy %77.15 ve F1 %40.76 grafiği, [[564, 111], [75, 64]] matrisi, 0.19 eşik uyarısı ve rapor/API sürüm farkı görünür.",
+      "speaker_cue": "Vurgulanacak nokta: Accuracy/F1/Precision/Recall 0.19 eşiğinde; ROC-AUC (0.7009), AP (0.3385) ve Brier (0.1315) eşikten bağımsızdır. 0.19 operasyonel veya klinik karar eşiği değildir.",
+      "badge_slug": "historical",
+      "page_href": "./bedirhan.html",
+      "duration_hint": "~1 dakika",
+      "app_navigation": {
+        "entry_url": "http://127.0.0.1:8502 (ui/streamlit_app.py)",
+        "presentation_mode_path": "Sunum Modu → 'Sonraki Bölüm →' veya üst seçicide '5/5 · 5. Performans (Bedirhan)'.",
+        "normal_mode_path": "Ana sekme 'Teknik Sunum / Geliştirici Paneli' → Alt sekme '5. Performans (Bedirhan)'."
+      },
+      "action_steps": [
+        "Sağ üstteki 'Performans Raporunu Getir' butonuna basarak `GET /api/v1/demo/model-performance` yanıtını yükleyin.",
+        "Üstteki sürüm uyumu bildirimini gösterin (kilitli rapor model sürümü ile çalışan API model sürümü karşılaştırması).",
+        "Ana KPI kartlarında kilitli test kümesi (n = 814) sonuçlarını okuyun: Accuracy %77.15, F1-Score %40.76 (Precision %36.57, Recall %46.04).",
+        "Confusion Matrix değerlerini açıklayın: [[564, 111], [75, 64]] (TN=564, FP=111, FN=75, TP=64).",
+        "'Diğer Test Metrikleri (Eşikten Bağımsız Olasılık Ölçüleri)' açılır kutusunu açıp ROC-AUC (0.7009), AP (0.3385) ve Brier Score (0.1315) değerlerini gösterin."
+      ],
+      "important_values": [
+        {
+          "label": "Kilitli Test Kümesi",
+          "value": "n = 814 randevu"
+        },
+        {
+          "label": "Accuracy (Eşik: 0.19)",
+          "value": "%77.15"
+        },
+        {
+          "label": "F1-Score (Eşik: 0.19)",
+          "value": "%40.76"
+        },
+        {
+          "label": "Precision / Recall (0.19)",
+          "value": "%36.57 / %46.04"
+        },
+        {
+          "label": "Confusion Matrix [[TN, FP], [FN, TP]]",
+          "value": "[[564, 111], [75, 64]]"
+        },
+        {
+          "label": "Eşikten Bağımsız Metrikler",
+          "value": "ROC-AUC 0.7009 · AP 0.3385 · Brier 0.1315"
+        }
+      ],
+      "endpoints_used": [
+        [
+          "GET",
+          "/api/v1/demo/model-performance",
+          "Kilitli değerlendirme raporlarından Accuracy/F1 ve sürüm uyumu"
+        ],
+        [
+          "Kilitli Dosya",
+          "reports/degerlendirme/nihai_sonuc.json",
+          "Kilitli final test metrikleri ve politika kilidi"
+        ]
+      ],
+      "caveats": [
+        "Accuracy (%77.15), F1-Score (%40.76), Precision (%36.57) ve Recall (%46.04) değerleri doğrulama kümesinde F1 için seçilen `0.19` değerlendirme eşiğinde ölçülmüştür.",
+        "ROC-AUC (0.7009), Average Precision (0.3385) ve Brier Score (0.1315) eşikten bağımsız olasılık kalitesi metrikleridir.",
+        "Rapor model sürümü ile çalışan API model sürümü farklı platform/yeniden kurulumda ayrışabilir; arayüz bu farkı gizlemeden açık uyarı bandıyla gösterir."
+      ],
+      "claims_not_to_make": [
+        "`0.19` değerlendirme eşiğinin operasyonel veya klinik karar eşiği olduğu söylenmemeli.",
+        "Metriklerin canlı sunum sırasında yeniden hesaplandığı veya yeni veri üzerinde test edildiği iddia edilmemeli.",
+        "Accuracy (%77.15) tek başına model başarısı olarak sunulmamalı (sınıf dengesizliği nedeniyle F1, AP ve Brier birlikte okunmalı)."
+      ],
+      "checklist": [
+        "'Performans Raporunu Getir' butonuyla kilitli test sonuçları yüklendi.",
+        "Accuracy %77.15, F1 %40.76 ve [[564, 111], [75, 64]] matrisi açıklandı.",
+        "0.19 eşiği ile eşikten bağımsız metrikler (ROC-AUC 0.7009, AP 0.3385, Brier 0.1315) ayrıştırıldı.",
+        "0.19 eşiğinin operasyonel/klinik karar eşiği olmadığı ve sürüm uyumu uyarısı vurgulandı."
+      ],
+      "schematic": {
+        "title": "Şematik Arayüz Diyagramı — Bölüm 5 (ui/streamlit_app.py)",
+        "tab_bar": "Teknik Sunum / Geliştirici Paneli → 5. Performans (Bedirhan)",
+        "blocks": [
+          {
+            "step": "1",
+            "title": "Buton: Performans Raporunu Getir",
+            "detail": "GET /api/v1/demo/model-performance çağrısı yapılır"
+          },
+          {
+            "step": "2",
+            "title": "Model Sürümü Uyum Bandı",
+            "detail": "Kilitli rapor sürümü ile aktif API model sürümü karşılaştırması"
+          },
+          {
+            "step": "3",
+            "title": "Ana KPI Kartları + Confusion Matrix",
+            "detail": "Accuracy %77.15 · F1 %40.76 · [[564, 111], [75, 64]] (n=814)"
+          },
+          {
+            "step": "4",
+            "title": "Eşikten Bağımsız Metrikler + 0.19 Eşik Uyarısı",
+            "detail": "ROC-AUC 0.7009 · AP 0.3385 · Brier 0.1315 (klinik eşik değildir)"
+          }
+        ]
+      },
+      "prev_href": "./ebrar.html",
+      "prev_label": "4. Yedek Kontenjan (Ebrar)",
+      "next_href": null,
+      "next_label": null
+    }
+  ]
+}
